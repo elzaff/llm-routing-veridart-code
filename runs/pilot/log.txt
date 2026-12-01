@@ -1,0 +1,8 @@
+300 tasks x 4 models x 3 runs
+spawned qwen3-1.7b: fc-01M65VJZT8619DPH7XSXPV3CSA
+spawned qwen3-4b: fc-01M65VK1BKQSJMABXZHMBSGHMG
+spawned qwen3-8b: fc-01M65VK3B29795X9H6151S5N0A
+spawned phi-4-mini: fc-01M65VK59TW6TBHECCSG68FVWZ
+executed 3600 samples
+runs\pilot\summary.csv
+exit 0

@@ -1,0 +1,3 @@
+scenario,strongest,strongest_q,strongest_cost_1k,direct_lambda_q,direct_lambda_cost_1k,joint_lambda_q,joint_lambda_cost_1k,frontier_improved,chain_fraction,escalation_rate,false_accept_rate,batch_lat_p50_ms,batch_lat_p95_ms
+gpu,qwen3-8b-think,0.8,8.117590097570906,0.8,8.096127277568689,0.7333333333333333,8.24624174646026,False,0.32,0.072,0.3333333333333333,6626.681468440545,56982.9230207728
+api,qwen3-8b-think,0.8,1.8950334866666663,0.8,1.8895767799999996,0.76,1.9660944866666665,False,0.24,0.064,0.3,6283.859738587685,55957.72272897156

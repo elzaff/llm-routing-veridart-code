@@ -1,0 +1,17 @@
+{
+  "id": "elzaff/llm-routing-week9-veridart-cpu",
+  "title": "LLM Routing Week 9-10 VeriDART CPU",
+  "code_file": "week9_veridart_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "elzaff/llm-routing-week9-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

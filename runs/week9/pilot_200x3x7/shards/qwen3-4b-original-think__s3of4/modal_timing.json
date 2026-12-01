@@ -1,0 +1,18 @@
+{
+  "qwen3-4b-original-think": {
+    "key": "qwen3-4b-original-think",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "max_tokens": 16384,
+    "load_seconds": 169.74515366400001,
+    "generate_seconds": 1534.1227804520001
+  }
+}

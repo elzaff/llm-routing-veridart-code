@@ -1,0 +1,18 @@
+{
+  "qwen3-4b": {
+    "key": "qwen3-4b",
+    "repo": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 142.25400586100002,
+    "generate_seconds": 610.045874521
+  }
+}

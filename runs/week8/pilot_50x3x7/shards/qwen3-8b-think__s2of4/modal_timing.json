@@ -1,0 +1,18 @@
+{
+  "qwen3-8b-think": {
+    "key": "qwen3-8b-think",
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu": "L40S",
+    "device": "NVIDIA L40S",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "max_tokens": 16384,
+    "load_seconds": 223.06434557900002,
+    "generate_seconds": 595.056592607
+  }
+}

@@ -1,0 +1,86 @@
+price_snapshot_date: "2026-10-20"
+
+# Prices are illustrative placeholders, not verified vendor quotes.
+# Replace them with the prices captured on the experiment date.
+models:
+  - model_id: demo-small
+    family: demo
+    hosting: api
+    version: "2026-10"
+    price_input_per_mtok: 0.05
+    price_output_per_mtok: 0.10
+    context_window: 32768
+    mock_quality:
+      function_writing: 0.35
+      algorithm: 0.40
+      code_reasoning: 0.45
+      data_science: 0.50
+      bug_fixing: 0.40
+
+  - model_id: demo-medium
+    family: demo
+    hosting: api
+    version: "2026-10"
+    price_input_per_mtok: 0.15
+    price_output_per_mtok: 0.30
+    context_window: 131072
+    mock_quality:
+      function_writing: 0.55
+      algorithm: 0.60
+      code_reasoning: 0.60
+      data_science: 0.65
+      bug_fixing: 0.60
+
+  - model_id: demo-large
+    family: demo
+    hosting: api
+    version: "2026-10"
+    price_input_per_mtok: 0.60
+    price_output_per_mtok: 1.20
+    context_window: 131072
+    mock_quality:
+      function_writing: 0.75
+      algorithm: 0.80
+      code_reasoning: 0.80
+      data_science: 0.85
+      bug_fixing: 0.80
+
+  - model_id: demo-reasoning
+    family: demo
+    hosting: api
+    version: "2026-10"
+    price_input_per_mtok: 1.00
+    price_output_per_mtok: 2.00
+    is_reasoning: true
+    reasoning_in_output: true
+    context_window: 131072
+    mock_quality:
+      function_writing: 0.82
+      algorithm: 0.86
+      code_reasoning: 0.88
+      data_science: 0.90
+      bug_fixing: 0.85
+
+  - model_id: demo-api
+    family: demo
+    hosting: api
+    version: "2026-10"
+    price_input_per_mtok: 0.25
+    price_output_per_mtok: 0.50
+    context_window: 131072
+    mock_quality:
+      function_writing: 0.65
+      algorithm: 0.70
+      code_reasoning: 0.72
+      data_science: 0.75
+      bug_fixing: 0.70
+
+  # Self-hosted example (uncomment and fill from `vllm bench serve --max-concurrency 4`):
+  # - model_id: qwen-8b-local
+  #   family: qwen
+  #   hosting: self_hosted
+  #   gpu_cost_per_second: 0.000222   # GPU price per second on the experiment date
+  #   gpu_utilization: 0.8
+  #   serving_concurrency: 4
+  #   selfhost_ttft_ms: 180.0         # median TTFT at that concurrency
+  #   selfhost_tpot_ms: 22.0          # median TPOT at that concurrency

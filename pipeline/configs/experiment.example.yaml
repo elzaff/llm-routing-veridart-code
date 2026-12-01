@@ -1,0 +1,29 @@
+seed: 42
+folds: 5
+repeats: 3
+temperature: 0.2
+top_p: 0.95
+max_tokens: 1024
+
+# Router
+k: 5
+kappa: 4.0
+tau: 0.75
+ragu_margin: 0.05
+# false: router guesses the task type (main setting); true: upper bound
+given_task_type: false
+
+# Statistics
+bootstrap_samples: 1000
+confidence: 0.95
+
+# Provenance
+price_snapshot_date: "2026-10-20"
+# Optional: define the "strongest" baseline explicitly. If omitted, the model
+# with the highest mean training pass rate is used. "best_single" is always the
+# highest-mean-quality model.
+# strongest_model_id: "demo-reasoning"
+output_dir: "runs/experiment"
+
+# Execution
+execution_timeout_seconds: 10.0

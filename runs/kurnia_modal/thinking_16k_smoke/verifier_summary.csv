@@ -1,0 +1,4 @@
+split,policy,quality_mean,quality_std,mean_cost_mean,mean_cost_std,pgr_mean,pgr_std,strong_call_rate_mean,strong_call_rate_std,mean_latency_ms_mean,mean_latency_ms_std,verified_rate_mean,verified_rate_std,escalation_rate_mean,escalation_rate_std,false_accept_rate_mean,false_accept_rate_std,false_reject_rate_mean,false_reject_rate_std
+cv,verifier_always,0.4806060606060606,0.19006064471242648,0.003225213715004248,0.0006732980371121791,0.0,0.0,1.0,0.0,10539.914101321072,2200.3203827195416,0.0,0.0,0.0,0.0,,,,
+cv,verifier_ambiguous,0.4806060606060606,0.19006064471242648,0.003225213715004248,0.0006732980371121791,0.0,0.0,1.0,0.0,10539.914101321072,2200.3203827195416,0.0,0.0,0.0,0.0,,,,
+cv,verifier_none,0.4806060606060606,0.19006064471242648,0.003225213715004248,0.0006732980371121791,0.0,0.0,1.0,0.0,10539.914101321072,2200.3203827195416,0.0,0.0,0.0,0.0,,,,

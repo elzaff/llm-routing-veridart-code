@@ -1,0 +1,23 @@
+seed: 42
+folds: 5
+repeats: 5
+temperature: 0.7
+top_p: 0.8
+max_tokens: 8192
+
+# Routing
+k: 5
+kappa: 4.0
+tau: 0.75
+ragu_margin: 0.05
+given_task_type: false
+
+# Statistics
+bootstrap_samples: 1000
+confidence: 0.95
+
+# Exact API model-page price snapshot used by extra_experiments.py (Featherless, 2026-11-11).
+# Modal GPU rates use their own snapshot date recorded in modal_timing.json.
+price_snapshot_date: "2026-11-11"
+output_dir: "runs/kurnia_modal/main"
+execution_timeout_seconds: 10.0

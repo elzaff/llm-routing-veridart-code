@@ -1,0 +1,57 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets, tokens & local environment
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+access_token
+.modal.toml
+
+# Logs & temporary working dirs
+*.log
+server-*.log
+server-*.err.log
+.week7_work/
+.week8_repos/
+
+# Large raw benchmark downloads & raw generation dumps (reproducible via pipeline/ + Modal/Kaggle)
+data/raw/
+data/tasks*.jsonl
+runs/**/raw/
+runs/**/*.jsonl
+runs/**/*.zip
+runs/**/*.pyc
+runs/**/code/
+runs/week9/kaggle_200only_v4/
+runs/cli_test*/
+runs/demo/
+runs/pilot_smoke/
+runs/smoke_*/
+runs/full1*/
+runs/full2*/
+runs/lcb*/
+kaggle_week9/dataset_pkg/
+kaggle_week9/out_*/
+kaggle_week9/*.zip
+
+# Oversized PDF slide deck (>90 MB; keep locally or track via Git LFS if desired)
+*.pdf
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx

@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\cli.py", line 226, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\cli.py", line 222, in main
+    return int(args.func(args))
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\cli.py", line 102, in _evaluate
+    paths = evaluate_saved_runs(
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\run.py", line 473, in evaluate_saved_runs
+    results, per_task = evaluate_cv(
+                        ^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\evaluate.py", line 714, in evaluate_cv
+    knn_policies = _knn_tuned_policies(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\evaluate.py", line 483, in _knn_tuned_policies
+    tau = select_tau(train_tasks, train_aggregate, model_specs, tuned, embedder_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\evaluate.py", line 353, in select_tau
+    return _nested_select(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\evaluate.py", line 338, in _nested_select
+    choice = router_selections(router, held_out, model_ids)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\evaluate.py", line 285, in router_selections
+    decision = router.predict(task, allowed_models=model_ids)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\OneDrive - Institut Teknologi Sepuluh Nopember\Non Academic\KP\LLM Routing\pipeline\router.py", line 350, in predict
+    similarities = cosine_similarity(query, self.table.embeddings)[0]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\metrics\pairwise.py", line 1734, in cosine_similarity
+    Y_normalized = normalize(Y, copy=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\preprocessing\_data.py", line 1979, in normalize
+    X = check_array(
+        ^^^^^^^^^^^^
+  File "C:\Users\ender\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\utils\validation.py", line 1116, in check_array
+    array = _asarray_with_order(
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ender\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\utils\_array_api.py", line 755, in _asarray_with_order
+    array = numpy.array(array, order=order, dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 7.47 MiB for an array with shape (159, 6154) and data type float64

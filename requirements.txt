@@ -1,0 +1,19 @@
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.9
+PyYAML>=6.0
+pytest>=8.0
+httpx>=0.27
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+openai>=1.30
+modal>=1.5.0
+
+# Optional: semantic embeddings. The pipeline falls back to TF-IDF/hashing.
+# sentence-transformers>=3.0
+
+# Optional: OpenTelemetry export. The pipeline runs without it.
+# opentelemetry-api>=1.24
+# opentelemetry-sdk>=1.24

@@ -1,0 +1,114 @@
+{
+  "qwen3-1.7b-think": {
+    "key": "qwen3-1.7b-think",
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "max_tokens": 16384,
+    "load_seconds": 834.5793362269999,
+    "generate_seconds": 6790.476342144
+  },
+  "qwen3-1.7b": {
+    "key": "qwen3-1.7b",
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 267.03776440900003,
+    "generate_seconds": 375.3995976
+  },
+  "qwen3-4b-original-think": {
+    "key": "qwen3-4b-original-think",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "max_tokens": 16384,
+    "load_seconds": 929.4858132520001,
+    "generate_seconds": 9729.735079905
+  },
+  "qwen3-4b-original": {
+    "key": "qwen3-4b-original",
+    "repo": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 321.08555539199995,
+    "generate_seconds": 599.429231054
+  },
+  "qwen3-4b": {
+    "key": "qwen3-4b",
+    "repo": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "gpu": "A10G",
+    "device": "NVIDIA A10G",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 326.34820812600003,
+    "generate_seconds": 887.674664439
+  },
+  "qwen3-8b-think": {
+    "key": "qwen3-8b-think",
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu": "L40S",
+    "device": "NVIDIA L40S",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "max_tokens": 16384,
+    "load_seconds": 1504.0410264070001,
+    "generate_seconds": 6428.393520151999
+  },
+  "qwen3-8b": {
+    "key": "qwen3-8b",
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu": "A10G",
+    "device": "NVIDIA A10G",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 398.111520607,
+    "generate_seconds": 1788.310915864
+  }
+}

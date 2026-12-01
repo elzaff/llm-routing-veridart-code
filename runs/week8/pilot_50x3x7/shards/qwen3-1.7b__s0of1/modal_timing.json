@@ -1,0 +1,18 @@
+{
+  "qwen3-1.7b": {
+    "key": "qwen3-1.7b",
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 138.746767551,
+    "generate_seconds": 148.219376075
+  }
+}

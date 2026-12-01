@@ -1,0 +1,18 @@
+{
+  "qwen3-8b": {
+    "key": "qwen3-8b",
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu": "A10G",
+    "device": "NVIDIA A10",
+    "gpu_price_date": "2026-11-10",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "max_tokens": 8192,
+    "load_seconds": 201.07377456999998,
+    "generate_seconds": 1326.6630958380001
+  }
+}

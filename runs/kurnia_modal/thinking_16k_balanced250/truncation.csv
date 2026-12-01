@@ -1,0 +1,12 @@
+model_id,task_type,samples,truncated_rate,pass_rate,pass_when_truncated,pass_when_finished,cause_repeat,cause_no_code,cause_long
+qwen3-1.7b-think,algorithm,50,0.52,0.28,0.0,0.5833333333333334,0.0,0.9615384615384616,0.038461538461538464
+qwen3-1.7b-think,bug_fixing,50,0.08,0.32,0.0,0.34782608695652173,0.0,1.0,0.0
+qwen3-1.7b-think,code_reasoning,50,0.02,0.8,0.0,0.8163265306122449,0.0,1.0,0.0
+qwen3-1.7b-think,data_science,50,0.02,0.12,0.0,0.12244897959183673,0.0,1.0,0.0
+qwen3-1.7b-think,function_writing,50,0.0,0.74,,0.74,,,
+all,algorithm,50,0.52,0.28,0.0,0.5833333333333334,0.0,0.9615384615384616,0.038461538461538464
+all,bug_fixing,50,0.08,0.32,0.0,0.34782608695652173,0.0,1.0,0.0
+all,code_reasoning,50,0.02,0.8,0.0,0.8163265306122449,0.0,1.0,0.0
+all,data_science,50,0.02,0.12,0.0,0.12244897959183673,0.0,1.0,0.0
+all,function_writing,50,0.0,0.74,,0.74,,,
+qwen3-1.7b-think,all,250,0.128,0.452,0.0,0.518348623853211,0.0,0.96875,0.03125

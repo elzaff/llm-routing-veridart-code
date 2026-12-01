@@ -1,0 +1,36 @@
+price_snapshot_date: '2026-11-11'
+models:
+- model_id: qwen3-4b
+  family: qwen3
+  hosting: self_hosted
+  version: cdbee75f17c01a7cc42f958dc650907174af0554
+  price_input_per_mtok: 0.0
+  price_output_per_mtok: 0.0
+  price_reasoning_per_mtok: null
+  reasoning_in_output: true
+  gpu_cost_per_second: 0.000306
+  gpu_utilization: 1.0
+  serving_concurrency: 1
+  selfhost_ttft_ms: 0.0
+  selfhost_tpot_ms: 0.0
+  context_window: 262144
+  is_reasoning: false
+  mock_quality: {}
+  notes: Qwen/Qwen3-4B-Instruct-2507 on Modal, vLLM 0.21 offline batch (NVIDIA A10)
+- model_id: qwen3-4b-original
+  family: qwen3
+  hosting: self_hosted
+  version: 1cfa9a7208912126459214e8b04321603b3df60c
+  price_input_per_mtok: 0.0
+  price_output_per_mtok: 0.0
+  price_reasoning_per_mtok: null
+  reasoning_in_output: true
+  gpu_cost_per_second: 0.000306
+  gpu_utilization: 1.0
+  serving_concurrency: 1
+  selfhost_ttft_ms: 0.0
+  selfhost_tpot_ms: 0.0
+  context_window: 40960
+  is_reasoning: false
+  mock_quality: {}
+  notes: Qwen/Qwen3-4B on Modal, vLLM 0.21 offline batch (NVIDIA A10)

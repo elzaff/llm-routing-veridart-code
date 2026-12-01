@@ -1,0 +1,9 @@
+split,apgr,cpt_at_pgr_0.9
+cv,0.5363357843137255,0.28
+lodo:cruxeval_i,0.5,0.9
+lodo:cruxeval_o,0.5,0.9
+lodo:ds1000,0.6,0.0
+lodo:humaneval_plus,0.8846153846153847,0.5666666666666664
+lodo:humanevalfix,0.6578947368421054,0.8538461538461538
+lodo:livecodebench,0.0,1.0
+lodo:mbpp_plus,0.23437499999999994,1.0

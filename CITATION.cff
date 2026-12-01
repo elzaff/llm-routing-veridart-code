@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "VeriDART-Code: Execution-Verified Draft-Agreement & Thinking-Budget LLM Routing for Software Engineering"
+message: "If you use this codebase, evaluation harness, or empirical dataset in your research, please cite this repository."
+type: software
+authors:
+  - name: "Fazle (ITS — Kerja Praktik LLM Routing Research)"
+    affiliation: "Institut Teknologi Sepuluh Nopember (ITS)"
+repository-code: "https://github.com/elzaff/llm-routing-veridart-code"
+keywords:
+  - llm-routing
+  - code-generation
+  - cascade-routing
+  - draft-agreement
+  - conformal-risk-control
+  - reasoning-budget
+  - software-engineering
+date-released: "2026-12-01"
+license: MIT

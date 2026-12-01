@@ -1,0 +1,53 @@
+{
+  "n_tasks": 150,
+  "profiles": [
+    "fazle",
+    "apasijannn",
+    "sittiaminahms",
+    "berlianasrlta",
+    "wtfisggng",
+    "riset-kp",
+    "yaraxoaraal"
+  ],
+  "done": [
+    "qwen3-1.7b__s0of1",
+    "qwen3-4b-original__s0of1",
+    "qwen3-4b__s0of1",
+    "qwen3-8b-think__s1of4",
+    "qwen3-8b__s0of1",
+    "qwen3-8b-think__s0of4",
+    "qwen3-1.7b-think__s2of3",
+    "qwen3-1.7b-think__s0of3",
+    "qwen3-4b-original-think__s2of4",
+    "qwen3-4b-original-think__s0of4"
+  ],
+  "running": {},
+  "failed": {
+    "qwen3-8b-think__s2of4": {
+      "profile": "sittiaminahms",
+      "returncode": 1,
+      "tail": "module>\n    from . import distributions\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\stats\\distributions.py\", line 14, in <module>\n    from ._levy_stable import levy_stable\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\stats\\_levy_stable\\__init__.py\", line 17, in <module>\n    from .levyst import Nolan\nImportError: DLL load failed while importing levyst: The paging file is too small for this operation to complete.\n"
+    },
+    "qwen3-8b-think__s3of4": {
+      "profile": "berlianasrlta",
+      "returncode": 1,
+      "tail": "es\\scipy\\optimize\\_linprog_highs.py\", line 20, in <module>\n    from ._highspy._highs_wrapper import _highs_wrapper\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\optimize\\_highspy\\_highs_wrapper.py\", line 4, in <module>\n    import scipy.optimize._highspy._core as _h # type: ignore[import-not-found]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: DLL load failed while importing _core: The paging file is too small for this operation to complete.\n"
+    },
+    "qwen3-4b-original-think__s1of4": {
+      "profile": "riset-kp",
+      "returncode": 1,
+      "tail": "grams\\Python\\Python312\\Lib\\site-packages\\scipy\\sparse\\linalg\\_eigen\\_svds.py\", line 10, in <module>\n    from scipy.sparse.linalg._svdp import _svdp\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\sparse\\linalg\\_svdp.py\", line 25, in <module>\n    from ._propack import _cpropack  # type: ignore[attr-defined]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: DLL load failed while importing _cpropack: The paging file is too small for this operation to complete.\n"
+    },
+    "qwen3-4b-original-think__s3of4": {
+      "profile": "fazle",
+      "returncode": 1,
+      "tail": "<module>\n    from .arpack import *\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\sparse\\linalg\\_eigen\\arpack\\__init__.py\", line 20, in <module>\n    from .arpack import *\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\sparse\\linalg\\_eigen\\arpack\\arpack.py\", line 49, in <module>\n    from . import _arpack\nImportError: DLL load failed while importing _arpack: The paging file is too small for this operation to complete.\n"
+    },
+    "qwen3-1.7b-think__s1of3": {
+      "profile": "sittiaminahms",
+      "returncode": 1,
+      "tail": "grams\\Python\\Python312\\Lib\\site-packages\\scipy\\sparse\\linalg\\_eigen\\_svds.py\", line 10, in <module>\n    from scipy.sparse.linalg._svdp import _svdp\n  File \"C:\\Users\\ender\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\scipy\\sparse\\linalg\\_svdp.py\", line 25, in <module>\n    from ._propack import _cpropack  # type: ignore[attr-defined]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: DLL load failed while importing _cpropack: The paging file is too small for this operation to complete.\n"
+    }
+  },
+  "queued": []
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "bcfbdd5587c7eea0",
+  "calls": {
+    "qwen3-1.7b": "fc-01M72HRCY9PN5Q758PY21BNXVV",
+    "qwen3-4b": "fc-01M72P9Y27JJ7C3RFPN3MDRSP6",
+    "qwen3-8b": "fc-01M72PA1A736BFAQB7R221ECBW"
+  }
+}

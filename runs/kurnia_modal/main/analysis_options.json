@@ -1,0 +1,6 @@
+{
+  "device": "Modal CPU",
+  "workers": 8,
+  "tune_knn": false,
+  "light": true
+}
