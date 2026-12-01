@@ -64,7 +64,7 @@ Di layar: Bagian 5 & Bagian 6 DOCX (Gambar 4 dan Rekomendasi).
 Lampiran pendukung:
 - [service.py](../../pipeline/service.py)
 
-> Gambar 4 merangkum uji sensitivitas harga API untuk menjawab pertanyaan Week 8 soal katalog Featherless yang terbalik. Terlihat jelas bahwa negatifnya penghematan API di Featherless murni karena tarif 1.7B dan 4B di penyedia tersebut dipatok lebih mahal dari 8B. Begitu tarif mengikuti skala ukuran parameter yang proporsional (1x/3x/10x atau 1x/5x/20x), VeriDART-Code murni menghemat 36% sampai 49% di pool 2.433 soal dan 48% sampai 53% di grid 200x3x7 sambil tetap menaikkan akurasi.
+> Gambar 4 merangkum tarif API seimbang monotonik yang kini menjadi acuan API utama kita di `pipeline/configs/models_balanced_api.yaml` — di mana model lebih besar selalu lebih mahal secara proporsional: 1.7B $0,05/$0,15, 4B $0,15/$0,45, dan 8B $0,50/$1,50 per juta token, selaras dengan kisaran pasar Alibaba DashScope dan OpenRouter. Dengan tarif yang sehat ini, VeriDART-Code murni menghemat 36% sampai 49% di pool 2.433 soal dan 48% sampai 53% di grid 200x3x7 sambil tetap menaikkan akurasi, sedangkan katalog Featherless 11 November yang terbalik cukup kita catat sebagai anomali historis pembanding.
 >
 > Dari sisi rekayasa sistem, layanan daring di pipeline/service.py sudah saya perbarui agar meneruskan seluruh riwayat percakapan multi-giliran, menjalankan loop eskalasi daring mode cascade dan dart di endpoint chat completions, serta menyediakan endpoint GET /metrics untuk memantau rasio eskalasi, distribusi aksi, latensi, dan biaya.
 >

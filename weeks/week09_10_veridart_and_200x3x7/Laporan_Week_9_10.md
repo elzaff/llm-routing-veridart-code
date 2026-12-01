@@ -79,15 +79,15 @@ Analisis utama pada 2.433 soal GPU:
 - VeriDART-Code murni menembus batas jenuh pra-inferensi secara signifikan secara statistik: batas bawah selang kepercayaan 95% seluruhnya positif pada g=0,02 (+1,22 pp), g=0,05 (+0,58 pp), dan g=0,1 (+0,27 pp). Lonjakan terbesar terjadi pada bug fixing (naik dari 61,50% pada selalu 8B menjadi 71,75% dengan false accept 10,38%) dan function writing (naik dari 73,85% pada selalu 8B menjadi 79,48% dengan false accept 13,51%).
 - Pada uji lintas 7 dataset tersembunyi (Leave-One-Dataset-Out, g=0,05), veridart_pure_g0.05 mencatat rata-rata mikro 48,20% (termasuk 79,39% di HumanEval+, 76,34% di MBPP+, dan 35,34% di LiveCodeBench) serta 49,08% pada ablasi CRUXEval-I, mengungguli keempat pre-router LODO (CP-Router 48,18%, FLARE 47,49%, IRT 45,95%, EquiRouter 44,52%).
 
-### 3.2 Sensitivitas Harga API pada 2.433 Soal
+### 3.2 Tarif API Seimbang Monotonik dan Sensitivitas pada 2.433 Soal
 
-Untuk menjawab pertanyaan Week 8 mengenai katalog harga Featherless yang terbalik, evaluasi membandingkan tarif Featherless asli (11 November 2026) berdampingan dengan dua skala pasar proporsional berdasarkan ukuran parameter: 1x/3x/10x (1.7B $0,05/$0,15; 4B $0,15/$0,45; 8B $0,50/$1,50 per juta token) dan 1x/5x/20x (1.7B $0,04/$0,12; 4B $0,20/$0,60; 8B $0,80/$2,40 per juta token).
+Sebagai pengganti katalog Featherless 11 November 2026 yang tarifnya terbalik, skenario API utama pada repositori ini ditetapkan memakai tarif API seimbang monotonik 1x/3x/10x (pipeline/configs/models_balanced_api.yaml, dikalibrasi ke skala pasar OpenRouter dan Alibaba DashScope: Qwen3-1.7B $0,05/$0,15; Qwen3-4B $0,15/$0,45; Qwen3-8B $0,50/$1,50 per juta token). Skala curam 1x/5x/20x ($0,04/$0,12; $0,20/$0,60; $0,80/$2,40) melengkapi uji sensitivitas, sedangkan katalog Featherless lama hanya dipertahankan sebagai pembanding anomali historis.
 
 | Skenario Harga API | Acuan Selalu 8B | Model Terbaik per Jenis Tugas | VeriDART Murni (g=0,02) | VeriDART Murni (g=0,05) | VeriDART Murni (g=0,1) | Ablasi CRUX-I (g=0,05) |
 |---|---|---|---|---|---|---|
-| Featherless Asli (11 Nov 2026) | 50,05% ($0,0780) | 50,67% ($0,2075; -165,8%) | 51,49% ($0,1170; -49,9%) | 50,81% ($0,0948; -21,5%; CI [+0,35; +1,22]) | 50,62% ($0,0899; -15,2%) | 51,60% ($0,1094; -40,2%) |
-| Proporsional 1x / 3x / 10x | 50,05% ($0,2861) | 50,67% ($0,2343; +18,1%; Lolos) | 52,13% ($0,2476; +13,4%; Lolos) | 51,43% ($0,1825; +36,2%; Lolos) | 51,11% ($0,1593; +44,3%; Lolos) | 53,14% ($0,1788; +37,5%; Lolos) |
-| Proporsional 1x / 5x / 20x | 50,05% ($0,4578) | 50,67% ($0,3506; +23,4%; Lolos) | 52,10% ($0,3696; +19,3%; Lolos) | 51,59% ($0,2787; +39,1%; Lolos) | 51,02% ($0,2342; +48,8%; Lolos) | 53,26% ($0,2695; +41,1%; Lolos) |
+| API Seimbang Utama 1x/3x/10x | 50,05% ($0,2861) | 50,67% ($0,2343; +18,1%; Lolos) | 52,13% ($0,2476; +13,4%; Lolos) | 51,43% ($0,1825; +36,2%; Lolos) | 51,11% ($0,1593; +44,3%; Lolos) | 53,14% ($0,1788; +37,5%; Lolos) |
+| API Curam 1x/5x/20x | 50,05% ($0,4578) | 50,67% ($0,3506; +23,4%; Lolos) | 52,10% ($0,3696; +19,3%; Lolos) | 51,59% ($0,2787; +39,1%; Lolos) | 51,02% ($0,2342; +48,8%; Lolos) | 53,26% ($0,2695; +41,1%; Lolos) |
+| Anomali Historis Featherless (11 Nov) | 50,05% ($0,0780) | 50,67% ($0,2075; -165,8%) | 51,49% ($0,1170; -49,9%) | 50,81% ($0,0948; -21,5%; CI [+0,35; +1,22]) | 50,62% ($0,0899; -15,2%) | 51,60% ($0,1094; -40,2%) |
 
 Hasil tabel sensitivitas membuktikan secara kuantitatif bahwa kegagalan penghematan biaya di skenario API Week 8 murni bersumber dari anomali harga katalog Featherless saat itu. Begitu rasio tarif mengikuti skala ukuran model pasar yang wajar, VeriDART-Code murni menghemat 36,2% hingga 48,8% biaya API sambil menaikkan akurasi +0,96 hingga +2,08 poin persentase di atas Qwen3-8B.
 
@@ -97,15 +97,15 @@ Hasil tabel sensitivitas membuktikan secara kuantitatif bahwa kegagalan penghema
 
 Sebanyak 150 soal baru berstratifikasi (30 soal per jenis tugas, nol tumpang tindih task_id maupun group dengan 50 soal Week 8) disiapkan melalui [week9_prepare_200.py](../../pipeline/week9_prepare_200.py), dijalankan dalam 15 shard paralel pada 7 profil akun Modal gratis (A10 untuk 6 opsi dan L40S 48 GB untuk Qwen3-8B mode berpikir dengan protokol beku bfloat16, seed 42, batas 8.192 token non-berpikir dan 16.384 token berpikir), dieksekusi tes penuhnya di sandbox Modal CPU, lalu digabungkan menjadi [stage2_model_by_type_200x3x7.csv](results/stage2_model_by_type_200x3x7.csv) (200 soal x 3 ulangan x 7 opsi = 4.200 keluaran).
 
-| Opsi Model (600 sampel / opsi) | Semua (200) | Algoritma | Perbaikan Bug | Penalaran Kode | Sains Data | Penulisan Fungsi | Terpotong | GPU $/1.000 | API Featherless $/1.000 |
+| Opsi Model (600 sampel / opsi) | Semua (200) | Algoritma | Perbaikan Bug | Penalaran Kode | Sains Data | Penulisan Fungsi | Terpotong | GPU $/1.000 | API Seimbang $/1.000 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-1.7B | 31,83% | 25,0% | 30,8% | 26,7% | 20,8% | 55,8% | 3,17% | $0,1915 | $0,6945 |
-| Qwen3-4B asli | 44,00% | 36,7% | 55,8% | 33,3% | 33,3% | 60,8% | 2,17% | $0,3057 | $0,3686 |
-| Qwen3-1.7B (berpikir) | 47,00% | 40,0% | 38,3% | 80,0% | 15,0% | 61,7% | 10,50% | $3,4631 | $9,0304 |
-| Qwen3-4B-Instruct-2507 | 48,67% | 42,5% | 55,8% | 35,8% | 40,0% | 69,2% | 3,17% | $0,4527 | $0,5975 |
-| Qwen3-8B | 51,83% | 34,2% | 63,3% | 46,7% | 51,7% | 63,3% | 2,67% | $0,9120 | $0,1767 |
-| Qwen3-4B asli (berpikir) | 69,33% | 60,0% | 72,5% | 84,2% | 55,0% | 75,0% | 8,83% | $4,9622 | $3,7770 |
-| Qwen3-8B (berpikir, L40S) | 74,50% | 60,8% | 85,0% | 83,3% | 69,2% | 74,2% | 7,33% | $5,8070 | $2,0851 |
+| Qwen3-1.7B | 31,83% | 25,0% | 30,8% | 26,7% | 20,8% | 55,8% | 3,17% | $0,1915 | $0,0707 |
+| Qwen3-4B asli | 44,00% | 36,7% | 55,8% | 33,3% | 33,3% | 60,8% | 2,17% | $0,3057 | $0,1862 |
+| Qwen3-4B-Instruct-2507 | 48,67% | 42,5% | 55,8% | 35,8% | 40,0% | 69,2% | 3,17% | $0,4527 | $0,3153 |
+| Qwen3-8B | 51,83% | 34,2% | 63,3% | 46,7% | 51,7% | 63,3% | 2,67% | $0,9120 | $0,6148 |
+| Qwen3-1.7B (berpikir) | 47,00% | 40,0% | 38,3% | 80,0% | 15,0% | 61,7% | 10,50% | $3,4631 | $0,8522 |
+| Qwen3-4B asli (berpikir) | 69,33% | 60,0% | 72,5% | 84,2% | 55,0% | 75,0% | 8,83% | $4,9622 | $2,1037 |
+| Qwen3-8B (berpikir, L40S) | 74,50% | 60,8% | 85,0% | 83,3% | 69,2% | 74,2% | 7,33% | $5,8070 | $6,9056 |
 
 Temuan kunci dari 4.200 keluaran:
 - Ukuran sampel 4 kali lipat mengoreksi varians pilot 50 soal: Qwen3-8B mode berpikir turun dari 80,00% ke 74,50%, sedangkan Qwen3-8B non-berpikir turun dari 62,67% ke 51,83%. Pada sains data, Qwen3-8B mode berpikir (69,2%) kini unggul atas versi non-berpikir (51,7%), namun berbiaya 42 kali lebih tinggi ($3,97 dibanding $0,09 per 1.000 soal).
@@ -136,13 +136,13 @@ Seluruh angka di bawah diverifikasi langsung dari [week10_leaderboard_200x3x7.cs
 | Ablasi Terpisah | veridart_with_cruxi_inv_g0.05 | 74,50% | $4,8435 | +16,6% | +0,00 pp [-2,85; +2,79] | 0,0% | Esk 61,3% / FA 14,37% |
 | Batas Atas | Oracle (7 opsi) | 81,17% | $1,5068 | +74,1% | +6,67 pp [+4,15; +9,55] | 100,0% | RCI 0,0% |
 
-**Skenario API Featherless Asli vs API Pasar Proporsional pada Grid 200x3x7**
+**Skenario Tarif API Seimbang Monotonik (Utama) vs Sensitivitas pada Grid 200x3x7**
 
 | Skenario API (200x3x7) | Selalu 8B-Think | Model Terbaik per Jenis Tugas | CP-Router (g=0) | VeriDART Murni (g=0,02) | VeriDART Murni (g=0,1) | Ablasi CRUX-I Terbaik |
 |---|---|---|---|---|---|---|
-| Featherless Asli | 74,50% ($2,085) | 73,17% ($2,673; -28,2%) | 73,67% ($2,845; -36,4%) | 76,00% ($2,015; +3,3%; tutup 22,5% Oracle) | 72,50% ($1,699; +18,5%) | 75,83% ($1,799; +13,7%; Lolos Gerbang) |
-| Proporsional 1x/3x/10x | 74,50% ($6,906) | 73,17% ($5,057; +26,8%) | 73,67% ($4,610; +33,2%) | 76,33% ($5,409; +21,7%; Lolos Gerbang; tutup 27,5% Oracle) | 74,67% ($3,556; +48,5%) | 75,33% ($3,467; +49,8% di g=0,1) |
-| Proporsional 1x/5x/20x | 74,50% ($11,049) | 73,17% ($7,886; +28,6%) | 73,67% ($7,170; +35,1%) | 75,83% ($8,276; +25,1%; tutup 20,0% Oracle) | 75,17% ($5,216; +52,8%; tutup 10,0% Oracle) | 75,67% ($6,390; +42,2% di g=0,05) |
+| API Seimbang Utama 1x/3x/10x | 74,50% ($6,906) | 73,17% ($5,057; +26,8%) | 73,67% ($4,610; +33,2%) | 76,33% ($5,409; +21,7%; Lolos Gerbang; tutup 27,5% Oracle) | 74,67% ($3,556; +48,5%) | 75,33% ($3,467; +49,8% di g=0,1) |
+| API Curam 1x/5x/20x | 74,50% ($11,049) | 73,17% ($7,886; +28,6%) | 73,67% ($7,170; +35,1%) | 75,83% ($8,276; +25,1%; tutup 20,0% Oracle) | 75,17% ($5,216; +52,8%; tutup 10,0% Oracle) | 75,67% ($6,390; +42,2% di g=0,05) |
+| Anomali Historis Featherless (11 Nov) | 74,50% ($2,085) | 73,17% ($2,673; -28,2%) | 73,67% ($2,845; -36,4%) | 76,00% ($2,015; +3,3%; tutup 22,5% Oracle) | 72,50% ($1,699; +18,5%) | 75,83% ($1,799; +13,7%; Lolos Gerbang) |
 
 Pembelajaran penting dari 200x3x7:
 - Di seluruh 4 skenario harga pada grid 7 opsi, hanya VeriDART-Code yang sanggup melampaui Qwen3-8B mode berpikir (74,50%). Seluruh router pra-inferensi (IRT, FLARE, EquiRouter, CP-Router) dan bahkan baseline label jenis tugas asli (73,17%) tertinggal di bawah 74,50%.

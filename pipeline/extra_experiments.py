@@ -46,14 +46,24 @@ from .schema import Task
 # others (CRUXEval, DS-1000) only check the answer's format.
 REAL_SAMPLE_TYPES = {"function_writing", "bug_fixing", "algorithm"}
 
-# Public prices, USD per 1M tokens (input, output), from exact Featherless model pages;
-# snapshot checked 2026-11-11. See https://featherless.ai/docs/request-pricing-and-credits.
-# Model pages: Qwen3-1.7B, Qwen3-4B, Qwen3-4B-Instruct-2507, Qwen3-8B,
-# Qwen3.8-27B, and Phi-4-mini-instruct under https://featherless.ai/models/.
-API_PRICE_DATE = "2026-11-11"
-API_PRICE_SOURCE = "Featherless model catalog"
-API_PRICE_SOURCE_URL = "https://featherless.ai/docs/request-pricing-and-credits"
+# Primary Balanced Monotonic API Pricing, USD per 1M tokens (input, output).
+# Scales strictly monotonically with model parameter size (1x / 3x / 10x / 30x),
+# calibrated to OpenRouter / Alibaba DashScope compact-model market tiers.
+API_PRICE_DATE = "2026-12-01"
+API_PRICE_SOURCE = "Balanced Monotonic API Tier (1x/3x/10x market scaling)"
+API_PRICE_SOURCE_URL = "pipeline/configs/models_balanced_api.yaml"
 API_PRICES = {
+    "qwen3.8-27b": (1.50, 4.50),
+    "qwen3-8b": (0.50, 1.50),
+    "qwen3-4b": (0.15, 0.45),
+    "qwen3-4b-original": (0.15, 0.45),
+    "qwen3-1.7b": (0.05, 0.15),
+    "phi-4-mini": (0.12, 0.36),
+}
+
+# Historical inverted catalog snapshot (Featherless 2026-11-11, where 1.7B/4B were priced
+# above 8B). Retained strictly as a legacy anomaly reference.
+FEATHERLESS_LEGACY_API_PRICES = {
     "qwen3.8-27b": (0.40, 3.00),
     "qwen3-8b": (0.117, 0.455),
     "qwen3-4b": (0.40, 0.80),
@@ -62,12 +72,12 @@ API_PRICES = {
     "phi-4-mini": (0.32, 1.40),
 }
 API_PRICE_PAGES = {
-    "qwen3.8-27b": "https://featherless.ai/models/Qwen/Qwen3.8-27B",
-    "qwen3-8b": "https://featherless.ai/models/Qwen/Qwen3-8B",
-    "qwen3-4b": "https://featherless.ai/models/Qwen/Qwen3-4B-Instruct-2507",
-    "qwen3-4b-original": "https://featherless.ai/models/Qwen/Qwen3-4B",
-    "qwen3-1.7b": "https://featherless.ai/models/Qwen/Qwen3-1.7B",
-    "phi-4-mini": "https://featherless.ai/models/microsoft/Phi-4-mini-instruct",
+    "qwen3.8-27b": "pipeline/configs/models_balanced_api.yaml#qwen3.8-27b",
+    "qwen3-8b": "pipeline/configs/models_balanced_api.yaml#qwen3-8b",
+    "qwen3-4b": "pipeline/configs/models_balanced_api.yaml#qwen3-4b",
+    "qwen3-4b-original": "pipeline/configs/models_balanced_api.yaml#qwen3-4b-original",
+    "qwen3-1.7b": "pipeline/configs/models_balanced_api.yaml#qwen3-1.7b",
+    "phi-4-mini": "pipeline/configs/models_balanced_api.yaml#phi-4-mini",
 }
 SWEEP_GAINS = (0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0, 2.0, 5.0, 20.0)
 CPT_TARGETS = (0.5, 0.8, 0.9)

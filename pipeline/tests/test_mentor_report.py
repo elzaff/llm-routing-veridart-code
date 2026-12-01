@@ -45,7 +45,8 @@ def test_api_cost_view_prices_tokens(tmp_path):
     (source / "experiment.yaml").write_text("", encoding="utf-8")
     api_cost_view(source, tmp_path / "api")
     out = json.loads((tmp_path / "api" / "runs.jsonl").read_text(encoding="utf-8"))
-    assert out["cost_usd"] == pytest.approx((1000 * 0.20 + 2000 * 2.50) / 1_000_000)
+    pin, pout = api_price("qwen3.8-27b")
+    assert out["cost_usd"] == pytest.approx((1000 * pin + 2000 * pout) / 1_000_000)
     assert out["hosting"] == "api"
 
 

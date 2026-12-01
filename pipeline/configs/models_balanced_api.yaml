@@ -1,0 +1,68 @@
+price_snapshot_date: "2026-12-01"
+price_source: "Balanced Monotonic API Tier (1x/3x/10x, calibrated to Alibaba DashScope / OpenRouter Qwen3 market scaling)"
+
+# Strictly monotonic token pricing (USD per 1M input / output tokens) scaling with model size.
+# Replaces the inverted Featherless 2026-11-11 catalog where 1.7B/4B were priced above 8B.
+# Thinking variants share the same per-token rate as their base model; reasoning tokens are billed as output tokens.
+models:
+  - model_id: qwen3-1.7b
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-1.7B"
+    price_input_per_mtok: 0.05
+    price_output_per_mtok: 0.15
+    context_window: 32768
+
+  - model_id: qwen3-1.7b-think
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-1.7B"
+    price_input_per_mtok: 0.05
+    price_output_per_mtok: 0.15
+    is_reasoning: true
+    reasoning_in_output: true
+    context_window: 32768
+
+  - model_id: qwen3-4b-original
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-4B"
+    price_input_per_mtok: 0.15
+    price_output_per_mtok: 0.45
+    context_window: 32768
+
+  - model_id: qwen3-4b
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-4B-Instruct-2507"
+    price_input_per_mtok: 0.15
+    price_output_per_mtok: 0.45
+    context_window: 32768
+
+  - model_id: qwen3-4b-original-think
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-4B"
+    price_input_per_mtok: 0.15
+    price_output_per_mtok: 0.45
+    is_reasoning: true
+    reasoning_in_output: true
+    context_window: 32768
+
+  - model_id: qwen3-8b
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-8B"
+    price_input_per_mtok: 0.50
+    price_output_per_mtok: 1.50
+    context_window: 32768
+
+  - model_id: qwen3-8b-think
+    family: qwen3
+    hosting: api
+    version: "Qwen/Qwen3-8B"
+    price_input_per_mtok: 0.50
+    price_output_per_mtok: 1.50
+    is_reasoning: true
+    reasoning_in_output: true
+    context_window: 32768

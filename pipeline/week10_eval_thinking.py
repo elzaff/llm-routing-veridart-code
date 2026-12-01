@@ -30,8 +30,9 @@ from .week9_pre_routers import evaluate_week9_pre_routers
 from .week9_veridart import evaluate_veridart
 
 
-# Proportional market API pricing (USD per 1M tokens: input, output) for sensitivity analysis.
-# Ratios scale monotonically with parameter size (and thinking overhead uses same token rate).
+# Balanced monotonic market API pricing (USD per 1M tokens: input, output).
+# Primary API pricing (`api_scale_1x_3x_10x`) scales strictly with model size (1.7B < 4B < 8B);
+# `api_scale_1x_5x_20x` tests steeper frontier-style price dispersion.
 PROPORTIONAL_API_SCENARIOS: dict[str, dict[str, tuple[float, float]]] = {
     "api_scale_1x_3x_10x": {
         "qwen3-1.7b": (0.05, 0.15),

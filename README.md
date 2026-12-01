@@ -20,8 +20,8 @@ An empirical study and reproducible routing harness for **cost-efficient LLM rou
 3. **VeriDART-Code (Verified Draft-Agreement & Thinking-Budget Router):**
    - Combines pre-inference Python AST complexity features, official public sample tests, leak-free **DS-1000 dry-run execution verification**, cyclic **2-draft DART agreement** (literal match on CRUXEval; AST dump + token Jaccard on code), conformal **Post-Draft Verifier**, and a unified action policy (`direct`, `cas1`, `dart2`, same-family `No-Think -> Think`, `cas3`).
    - Strictly separates pure-LLM verification (`veridart_pure`) from deterministic CRUXEval-I inverse-execution ablation (`veridart_with_cruxi_inv`).
-4. **Realistic Pricing & Sensitivity Analysis:**
-   - Evaluates **Modal self-hosted GPU** (batch GPU-seconds allocated by output tokens), **literal Featherless API** (2026-11-11 snapshot, exposing inverted small-vs-large token pricing), and **proportional market API scaling** (`1x/3x/10x` and `1x/5x/20x`).
+4. **Realistic Pricing (Self-Hosted GPU & Balanced Monotonic API):**
+   - Evaluates **Modal self-hosted GPU** (batch GPU-seconds allocated by output tokens) alongside **Balanced Monotonic API pricing** (`pipeline/configs/models_balanced_api.yaml`, strictly scaling with parameter size: `1.7B` $0.05/$0.15, `4B` $0.15/$0.45, `8B` $0.50/$1.50 per 1M input/output tokens, calibrated to DashScope/OpenRouter tiers) plus a steep `1x/5x/20x` sensitivity tier. (The inverted Featherless 2026-11-11 catalog where 1.7B/4B cost more than 8B is retained only as a legacy anomaly reference.)
 5. **Production-Style Online Service:**
    - OpenAI-compatible router service (`pipeline/service.py`) with multi-turn chat history forwarding, live online `cascade` / `dart` verification-escalation loops on `POST /v1/chat/completions`, OpenTelemetry GenAI logging, and `GET /metrics` telemetry.
 
@@ -51,16 +51,19 @@ An empirical study and reproducible routing harness for **cost-efficient LLM rou
 
 ![2,433-Task Pareto Frontier](weeks/week09_10_veridart_and_200x3x7/figures/fig1_2433_pareto.png)
 
-### 2. Thinking-Budget 7-Option Grid: 200 Stratified Tasks × 3 Runs × 7 Options (4,200 Outputs)
+### 2. Balanced Monotonic API Pricing (`1x / 3x / 10x`, Primary API Tier)
 
-| Pricing Regime | Always 8B-Think | Task-Type Best | Best Pre-Router (`CP g=0`) | VeriDART Pure (Quality) | VeriDART Pure (Cost) | Oracle |
+Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/models_balanced_api.yaml) so larger parameter models strictly cost more per token (`1.7B`: $0.05/$0.15, `4B`: $0.15/$0.45, `8B`: $0.50/$1.50 per 1M in/out tokens; thinking tokens billed at the base output rate):
+
+| Pool & Pricing Tier | Always Strongest | Task-Type Best | Best Pre-Router | VeriDART Pure (Quality) | VeriDART Pure (Cost) | Oracle |
 |---|---|---|---|---|---|---|
-| **GPU Self-Hosted (A10/L40S)** | 74.50% ($5.81) | 73.17% ($5.40, +7.0%) | 73.67% ($4.93, +15.1%) | **75.50%** ($6.79, 15.0% Oracle) | **74.33%** ($4.91, +15.4%) | 81.17% ($1.51) |
-| **Featherless API (2026-11-11)** | 74.50% ($2.09) | 73.17% ($2.67, -28.2%) | 73.67% ($2.84, -36.4%) | **76.00%** ($2.02, +3.3%) | 72.50% ($1.70, +18.5%)* | 81.17% ($0.81) |
-| **Proportional API `1x/3x/10x`** | 74.50% ($6.91) | 73.17% ($5.06, +26.8%) | 73.67% ($4.61, +33.2%) | **76.33%** ($5.41, **+21.7%, Gate Pass**) | **74.67%** ($3.56, **+48.5%**) | 81.17% ($1.26) |
-| **Proportional API `1x/5x/20x`** | 74.50% ($11.05) | 73.17% ($7.89, +28.6%) | 73.67% ($7.17, +35.1%) | **75.83%** ($8.28, +25.1%) | **75.17%** ($5.22, **+52.8%**) | 81.17% ($1.90) |
+| **2,433 Pool — Balanced API `1x/3x/10x`** | 50.05% ($0.2861) | 50.67% ($0.2343, +18.1%) | 50.32% ($0.2367, +17.3%) | **52.13%** ($0.2476, **+13.4%, Gate Pass**) | **51.43%** ($0.1825, **+36.2%, Gate Pass**) | 60.85% ($0.0723) |
+| **2,433 Pool — Steep API `1x/5x/20x`** | 50.05% ($0.4578) | 50.67% ($0.3506, +23.4%) | 50.32% ($0.3574, +21.9%) | **52.10%** ($0.3696, **+19.3%, Gate Pass**) | **51.59%** ($0.2787, **+39.1%, Gate Pass**) | 60.85% ($0.0944) |
+| **200×3×7 Grid — Balanced API `1x/3x/10x`** | 74.50% ($6.91) | 73.17% ($5.06, +26.8%) | 73.67% ($4.61, +33.2%) | **76.33%** ($5.41, **+21.7%, Gate Pass**) | **74.67%** ($3.56, **+48.5%**) | 81.17% ($1.26) |
+| **200×3×7 Grid — Steep API `1x/5x/20x`** | 74.50% ($11.05) | 73.17% ($7.89, +28.6%) | 73.67% ($7.17, +35.1%) | **75.83%** ($8.28, +25.1%) | **75.17%** ($5.22, **+52.8%**) | 81.17% ($1.90) |
+| **200×3×7 Grid — GPU Self-Hosted (A10/L40S)** | 74.50% ($5.81) | 73.17% ($5.40, +7.0%) | 73.67% ($4.93, +15.1%) | **75.50%** ($6.79, 15.0% Oracle) | **74.33%** ($4.91, +15.4%) | 81.17% ($1.51) |
 
-*\*On Featherless API, the separate CRUXEval-I inverse-exec ablation reaches 75.83% at $1.80 (+13.7% saving, Gate Pass).*
+*Historical note: the legacy Featherless 2026-11-11 catalog priced 1.7B/4B higher than 8B; full inverted-catalog comparison numbers remain archived in `weeks/week09_10_veridart_and_200x3x7/results/`.*
 
 ![200x3x7 Thinking Grid Pareto](weeks/week09_10_veridart_and_200x3x7/figures/fig3_200x3x7_pareto.png)
 

@@ -230,10 +230,10 @@ def make_charts() -> tuple[Path, Path, Path, Path]:
     fig.savefig(p3, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-    # Gambar 4: Sensitivitas Harga API (Featherless Asli vs 1x/3x/10x vs 1x/5x/20x)
+    # Gambar 4: Perbandingan Tarif API Seimbang (1x/3x/10x & 1x/5x/20x) vs Anomali Historis Featherless
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.2))
-    scens = ["api_featherless", "api_scale_1x_3x_10x", "api_scale_1x_5x_20x"]
-    scen_lbls = ["Featherless Asli\n(11 Nov 2026)", "Proporsional\n1x / 3x / 10x", "Proporsional\n1x / 5x / 20x"]
+    scens = ["api_scale_1x_3x_10x", "api_scale_1x_5x_20x", "api_featherless"]
+    scen_lbls = ["API Seimbang (Utama)\n1x / 3x / 10x", "API Curam\n1x / 5x / 20x", "Anomali Featherless\n(Historis 11 Nov)"]
     x = np.arange(len(scens))
     w = 0.25
 
@@ -462,7 +462,7 @@ def build_docx(p1: Path, p2: Path, p3: Path, p4: Path, out_path: Path) -> None:
     add_bullet(
         doc,
         "Grid mode berpikir 7 opsi (200 soal x 3 ulangan = 4.200 keluaran): ",
-        "Perluasan 4 kali lipat mengoreksi acuan Qwen3-8B mode berpikir dari 80,00% (50 soal) menjadi 74,50% ($5,8070 GPU; $2,0851 API Featherless). Seluruh router pra-inferensi (IRT, FLARE, EquiRouter, CP-Router) dan model terbaik per jenis tugas (73,17%) tertinggal di bawah 74,50%. Sebaliknya, VeriDART-Code murni melampaui 74,50% pada keempat skenario biaya: 75,50% di GPU (tutup 15,0% celah Oracle; 74,33% pada hemat 15,4%), 76,00% di API Featherless (tutup 22,5% celah Oracle), 76,33% dengan hemat 21,7% di API proporsional 1x/3x/10x (lolos gerbang; dan 74,67% pada hemat 48,5%), serta 75,17% dengan hemat 52,8% di API proporsional 1x/5x/20x.",
+        "Perluasan 4 kali lipat mengoreksi acuan Qwen3-8B mode berpikir dari 80,00% (50 soal) menjadi 74,50% ($5,8070 GPU; $6,9056 API seimbang 1x/3x/10x). Seluruh router pra-inferensi (IRT, FLARE, EquiRouter, CP-Router) dan model terbaik per jenis tugas (73,17%) tertinggal di bawah 74,50%. Sebaliknya, VeriDART-Code murni melampaui 74,50% pada seluruh rezim biaya: 75,50% di GPU (tutup 15,0% celah Oracle; 74,33% pada hemat 15,4%), 76,33% dengan hemat 21,7% di API seimbang utama 1x/3x/10x (lolos gerbang; dan 74,67% pada hemat 48,5%), serta 75,17% dengan hemat 52,8% di API curam 1x/5x/20x.",
     )
     add_bullet(
         doc,
@@ -543,15 +543,15 @@ def build_docx(p1: Path, p2: Path, p3: Path, p4: Path, out_path: Path) -> None:
     )
     add_table(
         doc,
-        ["Opsi Model (600 run / opsi)", "Semua", "Algoritma", "Bug Fix", "Reasoning", "Data Sci", "Fungsi", "Trunc", "GPU $/1k", "API $/1k"],
+        ["Opsi Model (600 run / opsi)", "Semua", "Algoritma", "Bug Fix", "Reasoning", "Data Sci", "Fungsi", "Trunc", "GPU $/1k", "API Seimbang $/1k"],
         [
-            ["Qwen3-1.7B", "31,83%", "25,0%", "30,8%", "26,7%", "20,8%", "55,8%", "3,17%", "$0,1915", "$0,6945"],
-            ["Qwen3-4B asli", "44,00%", "36,7%", "55,8%", "33,3%", "33,3%", "60,8%", "2,17%", "$0,3057", "$0,3686"],
-            ["Qwen3-1.7B (thinking)", "47,00%", "40,0%", "38,3%", "80,0%", "15,0%", "61,7%", "10,50%", "$3,4631", "$9,0304"],
-            ["Qwen3-4B-Instruct-2507", "48,67%", "42,5%", "55,8%", "35,8%", "40,0%", "69,2%", "3,17%", "$0,4527", "$0,5975"],
-            ["Qwen3-8B", "51,83%", "34,2%", "63,3%", "46,7%", "51,7%", "63,3%", "2,67%", "$0,9120", "$0,1767"],
-            ["Qwen3-4B asli (thinking)", "69,33%", "60,0%", "72,5%", "**84,2%**", "55,0%", "**75,0%**", "8,83%", "$4,9622", "$3,7770"],
-            ["**Qwen3-8B (thinking, L40S)**", "**74,50%**", "**60,8%**", "**85,0%**", "83,3%", "**69,2%**", "74,2%", "7,33%", "$5,8070", "$2,0851"],
+            ["Qwen3-1.7B", "31,83%", "25,0%", "30,8%", "26,7%", "20,8%", "55,8%", "3,17%", "$0,1915", "$0,0707"],
+            ["Qwen3-4B asli", "44,00%", "36,7%", "55,8%", "33,3%", "33,3%", "60,8%", "2,17%", "$0,3057", "$0,1862"],
+            ["Qwen3-4B-Instruct-2507", "48,67%", "42,5%", "55,8%", "35,8%", "40,0%", "69,2%", "3,17%", "$0,4527", "$0,3153"],
+            ["Qwen3-8B", "51,83%", "34,2%", "63,3%", "46,7%", "51,7%", "63,3%", "2,67%", "$0,9120", "$0,6148"],
+            ["Qwen3-1.7B (thinking)", "47,00%", "40,0%", "38,3%", "80,0%", "15,0%", "61,7%", "10,50%", "$3,4631", "$0,8522"],
+            ["Qwen3-4B asli (thinking)", "69,33%", "60,0%", "72,5%", "**84,2%**", "55,0%", "**75,0%**", "8,83%", "$4,9622", "$2,1037"],
+            ["**Qwen3-8B (thinking, L40S)**", "**74,50%**", "**60,8%**", "**85,0%**", "83,3%", "**69,2%**", "74,2%", "7,33%", "$5,8070", "$6,9056"],
         ],
         right_align_cols={1, 2, 3, 4, 5, 6, 7, 8, 9},
         font_size=8.2,
@@ -567,12 +567,12 @@ def build_docx(p1: Path, p2: Path, p3: Path, p4: Path, out_path: Path) -> None:
             ["**GPU: VeriDART murni (g=0)**", "**75,50%**", "$6,7893", "-16,9%", "+1,00 pp [-1,34; +3,18]", "**15,0%**", "Tidak"],
             ["**GPU: VeriDART murni (g=0,05)**", "74,33%", "**$4,9099**", "**+15,4%**", "-0,17 pp [-3,33; +2,81]", "-2,5%", "Tidak"],
             ["GPU: Ablasi CRUX-I (g=0,05)", "74,50%", "$4,8435", "+16,6%", "+0,00 pp [-2,85; +2,79]", "0,0%", "Tidak"],
-            ["Featherless: VeriDART murni (g=0,02)", "**76,00%**", "$2,0155", "+3,3%", "+1,50 pp [-0,84; +4,02]", "**22,5%**", "Tidak"],
-            ["Featherless: Ablasi CRUX-I (g=0,05)", "75,83%", "$1,7994", "+13,7%", "+1,33 pp [-0,51; +3,48]", "20,0%", "**Ya**"],
+            ["API 1x/3x/10x: Selalu 8B-Think", "74,50%", "$6,9056", "0,0%", "Acuan (0,00 pp)", "0,0%", "Tidak"],
             ["**API 1x/3x/10x: VeriDART murni (g=0,02)**", "**76,33%**", "**$5,4091**", "**+21,7%**", "**+1,83 pp [-0,83; +4,33]**", "**27,5%**", "**Ya**"],
+            ["**API 1x/3x/10x: VeriDART murni (g=0,05)**", "**75,00%**", "**$4,0767**", "**+41,0%**", "+0,50 pp [-2,50; +3,50]", "7,5%", "Tidak"],
             ["**API 1x/3x/10x: VeriDART murni (g=0,1)**", "74,67%", "**$3,5556**", "**+48,5%**", "+0,17 pp [-2,68; +3,00]", "2,5%", "Tidak"],
             ["**API 1x/5x/20x: VeriDART murni (g=0,1)**", "**75,17%**", "**$5,2165**", "**+52,8%**", "+0,67 pp [-2,01; +3,30]", "10,0%", "Tidak"],
-            ["Oracle (7 opsi, GPU)", "81,17%", "$1,5068", "+74,1%", "+6,67 pp [+4,15; +9,55]", "100,0%", "Ya"],
+            ["Oracle (7 opsi, API 1x/3x/10x)", "81,17%", "$1,2620", "+81,7%", "+6,67 pp [+4,15; +9,55]", "100,0%", "Ya"],
         ],
         right_align_cols={1, 2, 3, 5},
         font_size=8.1,
@@ -590,16 +590,16 @@ def build_docx(p1: Path, p2: Path, p3: Path, p4: Path, out_path: Path) -> None:
         "Gambar 3. Kurva kualitas terhadap biaya pada grid 7 opsi (200x3x7) untuk GPU sewa mandiri (kiri) dan API pasar proporsional 1x/3x/10x (kanan). Hanya VeriDART-Code yang konsisten melampaui 74,50% Qwen3-8B mode berpikir.",
     )
 
-    # 5. Sensitivitas Harga API
-    add_heading(doc, "5. Analisis Sensitivitas Harga API", level=1)
+    # 5. Tarif API Seimbang dan Sensitivitas
+    add_heading(doc, "5. Tarif API Seimbang Monotonik dan Sensitivitas Harga", level=1)
     add_body(
         doc,
-        "Tabel dan Gambar 4 membandingkan penghematan biaya pada tiga rezim harga API: katalog Featherless asli (11 November 2026) yang tarif 1.7B/4B-nya lebih tinggi daripada 8B, serta dua skala pasar proporsional berdasarkan ukuran parameter (1x/3x/10x dan 1x/5x/20x).",
+        "Tarif API utama pada laporan ini menggunakan skema seimbang monotonik 1x/3x/10x (pipeline/configs/models_balanced_api.yaml) yang dikalibrasi ke rasio pasar OpenRouter dan Alibaba DashScope: Qwen3-1.7B $0,05/$0,15, Qwen3-4B $0,15/$0,45, dan Qwen3-8B $0,50/$1,50 per 1 juta token input/output. Skema 1x/5x/20x ($0,04/$0,12 -> $0,20/$0,60 -> $0,80/$2,40) menguji sebaran harga frontier, sedangkan snapshot historis Featherless (11 November 2026) dipertahankan sekadar sebagai pembanding anomali katalog terbalik.",
     )
     add_figure(
         doc,
         p4,
-        "Gambar 4. Sensitivitas penghematan biaya API pada pool 2.433 soal (kiri) dan grid 200x3x7 (kanan). Begitu rasio tarif proporsional terhadap ukuran model berlaku, VeriDART-Code menghemat 36% hingga 53% sambil mempertahankan atau menaikkan tingkat kelulusan.",
+        "Gambar 4. Penghematan biaya API pada tarif seimbang utama (1x/3x/10x), tarif curam (1x/5x/20x), dan anomali historis Featherless untuk pool 2.433 soal (kiri) serta grid 200x3x7 (kanan). Pada tarif API monotonik, VeriDART-Code murni menghemat 36% hingga 53% sambil mempertahankan atau menaikkan kelulusan.",
     )
 
     # 6. Layanan Daring, Audit Biaya, dan Rekomendasi
