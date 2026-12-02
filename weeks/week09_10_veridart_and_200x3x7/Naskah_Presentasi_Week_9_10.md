@@ -1,75 +1,81 @@
-# Naskah Presentasi Update Week 9 dan Week 10: VeriDART-Code, Grid Mode Berpikir 200x3x7, dan Sensitivitas Harga API
+# Script Demo Week 9 dan Week 10 ke Mas Kurnia
 
-Naskah ini mengikuti alur [Update_LLM_Routing_Week9_Week10.docx](Update_LLM_Routing_Week9_Week10.docx) dan [Laporan_Week_9_10.md](Laporan_Week_9_10.md). Teks dalam kotak kutipan adalah kalimat lisan untuk dipaparkan langsung; berkas lampiran dibuka bila audiens meminta rincian di luar tabel ringkasan.
+Durasi: sekitar 5 menit.
+Fokus layar: dokumen Word Update_LLM_Routing_Week9_Week10.docx (cukup scroll pelan dari Bagian 1 sampai Bagian 6), lalu pindah tab satu kali saja di akhir ke repo GitHub.
 
-Perkiraan durasi: 8 sampai 9 menit.
+---
 
-## Bagian 1. Pembuka dan Tiga Masalah Week 8 yang Diselesaikan (±45 detik)
+## 1. Pembuka dan Fokus Kerja Week 9-10 (45 detik)
 
-Di layar: Bagian 1 DOCX (Ringkasan Eksekutif).
+Navigasi: Buka Update_LLM_Routing_Week9_Week10.docx di Bagian 1 (Ringkasan Eksekutif).
 
-> Selamat pagi, Mas Kurnia, Bapak, dan Ibu. Pada update Week 9 dan Week 10 ini, saya menyelesaikan tiga tindak lanjut utama dari Week 8 sekaligus meningkatkan arsitektur router kita ke level mutakhir.
+> Halo Mas Kurnia, selamat pagi. Hari ini saya mau update hasil Week 9 dan Week 10.
 >
-> Ingat tiga catatan utama di akhir Week 8: pertama, 94% ruang perbaikan menuju Oracle pada 2.433 soal berada di dalam jenis tugas yang sama sehingga router yang hanya membaca prompt sebelum inferensi cepat jenuh di kisaran 50,6%; kedua, sampel grid mode berpikir 7 opsi baru 50 soal sehingga selang kepercayaannya masih lebar; ketiga, harga API Featherless per 11 November 2026 terbalik (model kecil dipatok lebih mahal dari 8B) sehingga kita perlu uji sensitivitas harga proporsional.
+> Di akhir Week 8 kemarin ada tiga PR utama yang masih gantung. Pertama, 94% Oracle gap di 2.433 task itu ada di dalam task_type yang sama, jadi pre-inference router yang cuma baca prompt di awal mentok di sekitar 50,6%. Kedua, grid thinking mode 7 opsi kita baru 50 task, jadi sampelnya masih terlalu kecil. Ketiga, harga API Featherless kemarin kebalik, model kecil malah lebih mahal dari 8B.
 >
-> Untuk menjaga biaya tetap hemat, seluruh pelatihan dan evaluasi router dijalankan di Kaggle CPU tanpa biaya, sementara ekspansi grid 7 opsi dari 50 menjadi 200 soal dijalankan paralel di 7 profil akun kredit gratis Modal. Seluruh 69 uji unit pada 10 berkas uji juga sudah lolos seluruhnya.
+> Di Week 9 dan 10 ini saya bereskan tiga hal itu. Semua training dan evaluasi saya jalankan di Kaggle CPU jadi nol rupiah, sedangkan tambahan data GPU tetap pakai kredit gratis Modal. Semua kode dan 69 unit test juga sudah hijau.
 
-## Bagian 2. Survei Literatur dan Arsitektur VeriDART-Code (±1,5 menit)
+---
 
-Di layar: Bagian 2 DOCX (Tabel Metode dan Komponen).
-Lampiran pendukung:
-- [week9_pre_routers.py](../../pipeline/week9_pre_routers.py)
-- [week9_veridart.py](../../pipeline/week9_veridart.py)
+## 2. Alasan Nama VeriDART dan Cara Kerjanya (1 menit)
 
-> Di awal Week 9, saya memetakan 114 sistem routing LLM ke dalam 10 rumpun literatur. Dari situ, saya mengimplementasikan empat router pra-inferensi pembanding mutakhir pada lipatan data yang persis sama, semuanya dilengkapi fitur pohon sintaksis AST Python: IRT-Router untuk memodelkan tingkat kesulitan soal laten, FLARE untuk memprediksi panjang token keluaran dan risiko terpotong, EquiRouter untuk menekan Routing Collapse Index atau RCI, serta CP-Router berbasis kendali risiko konformal.
->
-> Untuk benar-benar menembus celah dalam jenis tugas yang sama, saya membangun arsitektur baru bernama VeriDART-Code. Cara kerjanya menggabungkan sinyal sebelum dan sesudah draf awal: kita memanfaatkan uji contoh resmi pada penulisan fungsi, perbaikan bug, dan algoritma; uji jalan kering tanpa kebocoran untuk DS-1000 yang hanya menjalankan setup prompt dan jawaban kandidat tanpa menyentuh assertion rahasia; serta kesepakatan dua draf murah gaya DART (pencocokan literal pada CRUXEval serta perbandingan AST dan token Jaccard pada kode). Di atasnya, pemverifikasi pasca-draf dengan ambang konformal memutuskan apakah draf langsung diterima atau dieskalasikan ke model lebih kuat atau mode berpikir.
->
-> Demi kejujuran metodologi, ablasi yang mengaktifkan eksekusi balik CRUXEval-I (mengecek f(*ARGS) == target) saya laporkan terpisah dari VeriDART-Code murni.
+Navigasi: Scroll ke Bagian 2 (Tabel Metode dan Komponen).
 
-## Bagian 3. Terobosan pada Pool Utama 2.433 Soal (±2 menit)
+> Sebelum masuk angka, saya jelaskan sebentar soal penamaan ya Mas. Sistem router baru yang saya susun ini sementara saya beri nama VeriDART-Code biar gampang disebut di laporan dan nanti kalau lanjut ke paper.
+>
+> Namanya datang dari tiga bagian intinya. Veri itu dari Verified, karena kita pakai execution verification seperti public sample test dan DS-1000 dry-run. DART itu dari Draft-Agreement Routing, yaitu ide mengecek apakah dua draft murah sepakat sebelum kita eskalasi ke model besar. Code itu karena fiturnya khusus coding, termasuk Python AST features dan opsi thinking mode. Kalau nanti Mas Kurnia punya usulan nama lain buat publikasi, gampang banget diganti.
+>
+> Sebagai baseline pembanding, dari survei 114 paper routing di awal Week 9, saya juga pasang empat pre-inference router modern di fold yang sama: IRT-Router, FLARE, EquiRouter, dan CP-Router. Khusus ablasi CRUXEval-I inverse-exec, pelaporannya saya pisahkan dari VeriDART pure supaya klaim utamanya tetap bersih.
 
-Di layar: Bagian 3 DOCX (Tabel 2.433 Soal GPU, Gambar 1, dan Gambar 2 panel kiri).
-Lampiran pendukung:
-- [week10_leaderboard_2433.csv](results/week10_leaderboard_2433.csv)
+---
 
-> Mari kita lihat hasil di pool utama 2.433 soal pada skenario GPU sewa mandiri di Gambar 1 dan Tabel Bagian 3.
->
-> Keempat router pra-inferensi pembanding (IRT, FLARE, EquiRouter, CP-Router) mengonfirmasi temuan Week 8: tanpa melihat draf keluaran, akurasi mentok di 49,6% sampai 50,3%, meskipun EquiRouter dan CP-Router efektif menurunkan RCI dominasi dari 84,5% menjadi 56,0% sampai 70,7%.
->
-> Begitu VeriDART-Code murni masuk, kurva Pareto bergeser jauh ke kiri atas. Pada titik kualitas tinggi (g=0,02), kelulusan naik dari 50,05% (selalu Qwen3-8B) menjadi 52,12%, unggul +2,07 poin persentase dengan selang kepercayaan 95% sepenuhnya positif di [+1,22; +2,98]. Ini menutup 19,18% celah Oracle sambil tetap menghemat 22,2% biaya GPU ($0,1528 dibanding $0,1964 per 1.000 soal) dan lolos gerbang kualitas-biaya.
->
-> Pada titik hemat biaya (g=0,05), kelulusan 51,53% (+1,48 pp) tercapai dengan penghematan biaya GPU 43,4% ($0,1112). Bahkan pada g=0,2, kelulusan masih 50,91% dengan biaya $0,0990 (hemat 49,6% dan false accept turun ke 12,87%), mengungguli kaskade Week 8 (50,80% di $0,1297) baik di akurasi maupun biaya. Lonjakan terbesar datang dari perbaikan bug yang naik dari 61,50% menjadi 71,75% dengan false accept hanya 10,38%, serta penulisan fungsi yang naik dari 73,85% menjadi 79,48%.
->
-> Jika ablasi eksekusi balik CRUXEval-I diaktifkan, kelulusan melompat lagi ke 53,87% (+3,81 pp), menutup 35,31% celah Oracle dengan hemat biaya 22,1%. Pada uji lintas 7 dataset tersembunyi (LODO), VeriDART-Code murni juga mencatat rata-rata tertinggi (48,20% murni; 49,08% ablasi), melampaui keempat pre-router.
+## 3. Hasil di Pool Utama 2.433 Task (1 menit)
 
-## Bagian 4. Ekspansi Grid Mode Berpikir 7 Opsi: 50 ke 200 Soal (±2 menit)
+Navigasi: Scroll ke Bagian 3 (Tabel 2.433 Task), lalu berhenti sebentar di Gambar 1 dan Gambar 2 panel kiri.
 
-Di layar: Bagian 4 DOCX (Tabel 7 Opsi, Tabel Router 200x3x7, dan Gambar 3).
-Lampiran pendukung:
-- [stage2_model_by_type_200x3x7.csv](results/stage2_model_by_type_200x3x7.csv)
-- [week10_leaderboard_200x3x7.csv](results/week10_leaderboard_200x3x7.csv)
+> Sekarang kita lihat hasilnya di pool utama 2.433 task pada skenario GPU self-hosted.
+>
+> Keempat pre-inference router tadi ternyata mengonfirmasi temuan Week 8: tanpa melihat draft jawaban dulu, pass rate-nya tetap mentok di 49,6 sampai 50,3%.
+>
+> Begitu pakai VeriDART pure, di Gambar 1 garis merahnya langsung naik di atas semua baseline. Pass rate naik dari 50,05% di always Qwen3-8B menjadi 52,12%, selisih +2,07 pp dengan 95% CI semuanya positif di +1,22 sampai +2,98. Itu menutup 19,2% Oracle gap sambil hemat biaya GPU 22,2%.
+>
+> Kalau mau lebih irit lagi, di titik g=0,05 pass rate-nya 51,53% dengan saving GPU 43,4%. Bahkan di titik paling hemat, pass rate masih 50,91% dengan biaya setengahnya Qwen3-8B dan false accept turun ke 12,9%, sudah melewati cascade Week 8 baik di akurasi maupun biaya. Lonjakan terbesarnya ada di bug_fixing yang naik dari 61,5% ke 71,75%.
+>
+> Lalu kalau ablasi CRUXEval-I dinyalakan, pass rate naik lagi ke 53,87%, menutup 35,3% Oracle gap. Di 7-dataset LODO, VeriDART pure juga jadi yang tertinggi di 48,20%.
 
-> Selanjutnya pada grid mode berpikir 7 opsi, saya menambahkan 150 soal baru berstratifikasi yang sepenuhnya terpisah dari 50 soal Week 8, dijalankan dalam 15 shard paralel di Modal GPU dengan protokol bfloat16 yang sama, menghasilkan 4.200 keluaran penuh (200 soal x 3 ulangan x 7 opsi).
->
-> Penambahan sampel 4 kali lipat memberi koreksi statistik yang sangat berguna: acuan Qwen3-8B mode berpikir turun dari 80,00% di pilot 50 soal menjadi 74,50% ($5,81 per 1.000 soal GPU; $2,09 API Featherless), dengan batas atas Oracle 81,17%. Spesialisasi antarmodel tetap tajam: Qwen3-4B asli mode berpikir mengalahkan 8B mode berpikir di penalaran kode (84,2% vs 83,3%) dan penulisan fungsi (75,0% vs 74,2%), sedangkan 1.7B mode berpikir mencapai 80,0% di penalaran kode dengan biaya GPU separuh 8B mode berpikir.
->
-> Pada 200 soal ini, semua router pra-inferensi dan bahkan baseline label jenis tugas asli (73,17%) tertinggal di bawah 74,50%. Hanya VeriDART-Code yang konsisten mengalahkan Qwen3-8B mode berpikir di keempat skenario biaya: 75,50% di GPU (tutup 15% celah Oracle; 74,33% pada hemat 15,4%), 76,00% di API Featherless (tutup 22,5% celah Oracle), 76,33% di API proporsional 1x/3x/10x dengan hemat 21,7% dan lolos gerbang ketat (serta 74,67% pada hemat 48,5%), dan 75,17% di API proporsional 1x/5x/20x dengan hemat 52,8%.
->
-> Ada satu temuan perangkat keras yang menarik untuk menjelaskan mengapa hemat biaya di GPU 200x3x7 (+15% sampai +22%) lebih kecil dibanding API proporsional (+48% sampai +53%): di Modal, Qwen3-4B mode berpikir berjalan di kartu A10 sehingga biaya per 1.000 soalnya $4,96, yaitu 85,5% dari biaya Qwen3-8B mode berpikir di L40S ($5,81). Padahal di struktur harga API proporsional, 4B berharga 3,3 hingga 4 kali lebih murah dari 8B. Di luar itu, pada GPU 200x3x7, uji jalan kering DS-1000 mencatat false accept 0,00% di sains data dan menaikkan bug fixing ke 87,50% pada separuh biaya 8B mode berpikir.
+---
 
-## Bagian 5. Sensitivitas Harga API, Layanan Daring, dan Rekomendasi (±1,5 menit)
+## 4. Ekspansi Grid Thinking 200x3x7 dan Penyesuaian Harga API (1,5 menit)
 
-Di layar: Bagian 5 & Bagian 6 DOCX (Gambar 4 dan Rekomendasi).
-Lampiran pendukung:
-- [service.py](../../pipeline/service.py)
+Navigasi: Scroll ke Bagian 4 (Tabel 7 Opsi dan Tabel Router 200x3x7), berhenti di Gambar 3, lalu scroll singkat ke Bagian 5 (Gambar 4).
 
-> Gambar 4 merangkum tarif API seimbang monotonik yang kini menjadi acuan API utama kita di `pipeline/configs/models_balanced_api.yaml` — di mana model lebih besar selalu lebih mahal secara proporsional: 1.7B $0,05/$0,15, 4B $0,15/$0,45, dan 8B $0,50/$1,50 per juta token, selaras dengan kisaran pasar Alibaba DashScope dan OpenRouter. Dengan tarif yang sehat ini, VeriDART-Code murni menghemat 36% sampai 49% di pool 2.433 soal dan 48% sampai 53% di grid 200x3x7 sambil tetap menaikkan akurasi, sedangkan katalog Featherless 11 November yang terbalik cukup kita catat sebagai anomali historis pembanding.
+> Lanjut ke grid thinking 7 opsi di Bagian 4. Saya tambah 150 task baru yang tidak overlap sama sekali dengan 50 task Week 8, jadi total sekarang 200 task kali 3 run kali 7 opsi, atau 4.200 output di Modal dengan protokol bfloat16 yang sama persis.
 >
-> Dari sisi rekayasa sistem, layanan daring di pipeline/service.py sudah saya perbarui agar meneruskan seluruh riwayat percakapan multi-giliran, menjalankan loop eskalasi daring mode cascade dan dart di endpoint chat completions, serta menyediakan endpoint GET /metrics untuk memantau rasio eskalasi, distribusi aksi, latensi, dan biaya.
+> Begitu sampel naik empat kali lipat, acuan Qwen3-8B-think terkoreksi dari 80% di pilot kemarin menjadi 74,50%. Menariknya, di 200 task ini semua pre-inference router dan bahkan task_type_best turun ke bawah 74,50%. Hanya VeriDART yang bisa melewati 74,50% di semua skenario harga, seperti terlihat di Gambar 3.
 >
-> Dari sisi biaya komputasi, seluruh pelatihan dan evaluasi CPU di Kaggle berbiaya $0, sedangkan 15 shard ekspansi 150x3x7 di Modal GPU diperkirakan memakai $14,50 sampai $16,50 dari sisa kredit gratis ~$68,08.
+> Nah, untuk harga API di Gambar 4, kemarin saya sesuaikan skenario API utamanya supaya seimbang dan makin besar model makin mahal. Saya pakai skala balanced 1x, 3x, 10x yang mengacu kisaran pasar Alibaba DashScope dan OpenRouter: 1.7B di $0,05/$0,15, 4B di $0,15/$0,45, dan 8B di $0,50/$1,50 per 1 juta token. Data Featherless yang kebalik kemarin tetap saya simpan sebagai catatan legacy anomaly saja.
 >
-> Sebagai penutup, ada tiga rekomendasi lanjutan jika riset diteruskan: pertama, uji batas token 24.576 khusus soal algoritma agar truncation mode berpikir (saat ini 28% sampai 38% di algoritma) turun di bawah 5%; kedua, samakan kelas GPU L40S FP8 untuk opsi 4B dan 8B mode berpikir agar efisiensi biaya perangkat keras mendekati simulasi proporsional 40-50%; ketiga, perluas sampel grid 7 opsi ke 400-500 soal bila dibutuhkan selang kepercayaan 95% GPU di bawah plus-minus 1,5 poin persentase.
+> Dengan tarif balanced API ini, di 200 task VeriDART pure tembus 76,33% sambil saving 21,7% dan gate pass, atau 74,67% sambil saving 48,5%. Di 2.433 task juga sama, pass rate 51,43% dengan saving API 36,2%.
 >
-> Terima kasih, Mas Kurnia, Bapak, dan Ibu. Saya siap menjawab pertanyaan dan menerima masukan.
+> Kenapa di GPU 200 task saving-nya baru 15,4% (di pass rate 74,33%) sementara di API bisa 48%? Setelah saya cek datanya, di Modal kartu A10 untuk 4B-think biayanya $4,96 per 1.000 task, hampir semahal 8B-think di L40S yang $5,81. Padahal di balanced API, 4B harganya sepertiga 8B. Jadi selisihnya memang datang dari kelas GPU yang berbeda.
+
+---
+
+## 5. Update Online Service, Biaya, dan Repo GitHub untuk Publikasi (1 menit)
+
+Navigasi: Scroll ke Bagian 6 di Word, lalu pindah tab satu kali ke browser yang sudah membuka https://github.com/elzaff/llm-routing-veridart-code (tunjukkan sekilas README dan folder weeks/, tidak perlu buka dalam-dalam kecuali Mas Kurnia minta).
+
+> Terakhir di Bagian 6, online service di pipeline/service.py sudah saya perbarui supaya meneruskan multi-turn chat history, menjalankan live cascade dan DART loop, dan punya endpoint /metrics untuk pantau escalation rate, latency, serta cost. Untuk komputasi, Kaggle CPU habis nol rupiah, sedangkan 150 task tambahan di Modal GPU estimasinya sekitar $14,50 sampai $16,50 dari sisa kredit gratis kita.
+>
+> Oh ya Mas, ini saya pindah sebentar ke browser. Semua kode, CSV hasil tiap tahap, grafik, laporan Word, sampai catatan dari Week 3 sampai Week 10 sudah saya rapikan dan simpan di repo GitHub ini, github.com/elzaff/llm-routing-veridart-code.
+>
+> Tiap minggu sudah saya pisah foldernya di dalam folder weeks, lengkap dengan hasil, notes, dan next-week plan-nya. Di situ juga sudah saya siapkan draf rencana publikasi di next_week_publication_plan.md biar nanti Mas Kurnia gampang cek kapan saja kalau mau review buat paper.
+>
+> Mungkin dari saya itu dulu, Mas. Kira-kira dari hasil ini, bagian mana yang menurut Mas paling perlu kita perkuat dulu buat arah publikasi, misalnya batas token algorithm 24k, penyamaan kelas GPU L40S, atau nambah component ablation?
+
+---
+
+## Ringkasan Alur Pindah Layar (Cukup 2 Tab)
+
+1. Tab 1 (utama, 90% durasi): Update_LLM_Routing_Week9_Week10.docx, cukup scroll lurus Bagian 1 -> Bagian 2 -> Bagian 3 (Gambar 1-2) -> Bagian 4 (Gambar 3) -> Bagian 5 (Gambar 4) -> Bagian 6.
+2. Tab 2 (sekali saja di penutup): https://github.com/elzaff/llm-routing-veridart-code (tunjukkan halaman depan README dan daftar folder weeks/).
