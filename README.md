@@ -6,7 +6,7 @@
 
 An empirical study and reproducible routing harness for **cost-efficient LLM routing on software engineering tasks** using **repeated full-test execution labels** (no LLM-as-a-judge), **realistic self-hosted GPU and API cost accounting**, and **VeriDART-Code** (*Verified Draft-Agreement & Thinking-Budget Coding Router*).
 
-> **Research chronology:** Every weekly milestone from **Week 3 to Week 10** is segmented under [`weeks/`](weeks/README.md) with verified CSV results, figures, research notes, Word reports, presentation scripts, and explicit next-week plans.
+> **Research chronology:** Every weekly milestone from **Week 3 to Week 10** is segmented under [`weeks/`](weeks/README.md) with verified CSV results, figures, research notes, Word reports, and explicit next-week plans.
 
 ---
 
@@ -98,7 +98,7 @@ Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/mod
 │   └── next_week_publication_plan.md          # Week 11+ publication roadmap (arXiv / venue submission)
 ├── docs/                                      # Proposal, methodology draft, bibliography, 114-router survey
 ├── data/                                      # Benchmark download scripts (raw files gitignored)
-├── scripts/                                   # Kaggle CPU notebook builders & repo maintenance scripts
+├── scripts/                                   # Kaggle CPU notebook builders & evaluation notebooks
 ├── archive/legacy_prototype/                  # Archived Week 4-5 demo (not used for paper claims)
 └── runs/                                      # Local full experiment artifacts (raw/ & *.jsonl gitignored)
 ```

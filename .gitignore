@@ -55,3 +55,13 @@ kaggle_week9/*.zip
 Thumbs.db
 desktop.ini
 ~$*.docx
+
+# Personal presentation scripts, internal working notes & local helper artifacts (kept locally only)
+**/Naskah_Presentasi*.md
+docs/HANDOFF.md
+docs/Hasil_Feedback_Mentor.md
+scripts/organize_repo.ps1
+kaggle_week9/
+weeks/week07_main_pool_2433/Week_6_ke_Week_7_Penjelasan_Progres.md
+weeks/week08_baselines_thinking_cascade/Rencana_Week_8_Router_Coding_dan_Anggaran.md
+weeks/week09_10_veridart_and_200x3x7/Rencana_Week_9_10_VeriDART_SOTA.md

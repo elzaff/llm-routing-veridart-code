@@ -67,8 +67,6 @@
 ## Artifacts in This Folder
 - [`Laporan_Week_9_10.md`](Laporan_Week_9_10.md) — full Indonesian technical report
 - [`Update_LLM_Routing_Week9_Week10.docx`](Update_LLM_Routing_Week9_Week10.docx) — Word update report with 4 embedded 200-DPI figures
-- [`Naskah_Presentasi_Week_9_10.md`](Naskah_Presentasi_Week_9_10.md) — presentation script for Mas Kurnia
-- [`Rencana_Week_9_10_VeriDART_SOTA.md`](Rencana_Week_9_10_VeriDART_SOTA.md) — completed execution checklist & cost audit
 - [`results/`](results/) — verified CSV leaderboards & model-by-type tables for both `2,433` and `200×3×7`
 - [`figures/`](figures/) — 4 publication-grade 200-DPI PNG figures
 

@@ -43,11 +43,11 @@
 
 ## 4. Artifact & Release Checklist (Before Camera-Ready / Public Release)
 
-- [x] Segment weekly results, reports, presentation scripts, and notes under `weeks/`
+- [x] Segment weekly results, reports, figures, and notes under `weeks/`
 - [x] Separate legacy prototype into `archive/legacy_prototype/`
-- [x] Add `.gitignore` blocking secrets, raw 40k `.txt` dumps, and >90 MB PDFs
+- [x] Add `.gitignore` blocking secrets, personal presentation scripts, raw 40k `.txt` dumps, and >90 MB PDFs
 - [x] Add `CITATION.cff` and publication-grade root `README.md`
 - [x] Pass 69/69 unit tests (`pipeline/tests/`)
-- [ ] Run `scripts/organize_repo.ps1` locally and push clean commit to GitHub
+- [x] Push clean segmented repository to GitHub (`elzaff/llm-routing-veridart-code`)
 - [ ] Upload anonymized full raw generation archive (`runs/kurnia_modal/main` + `runs/week9/pilot_200x3x7`) to Zenodo / Hugging Face Datasets with DOI link in `README.md`
 - [ ] Draft LaTeX paper (ACL/IEEE template) with Mas Kurnia

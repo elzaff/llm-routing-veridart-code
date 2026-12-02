@@ -31,10 +31,8 @@ Execute the four-stage Week 8 evaluation plan under two cost regimes (Modal self
 - All 33 unit tests passed.
 
 ## Artifacts
-- `Rencana_Week_8_Router_Coding_dan_Anggaran.md`
 - `Laporan_Week_8.md`
 - `Update_LLM_Routing_Week8.docx`
-- `Naskah_Presentasi_Week_8.md`
 - `results/` (Stage 1, Stage 2 `50x3x7`, Stage 3, Stage 4 CSVs + charts)
 
 ## Plan for Next Week (Week 9–10)

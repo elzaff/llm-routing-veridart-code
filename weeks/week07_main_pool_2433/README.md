@@ -16,12 +16,10 @@ Construct the publication-scale non-thinking benchmark matrix (`runs/kurnia_moda
 
 ## Notes
 - Featherless API pricing snapshot (2026-11-11) revealed inverted per-token pricing (8B cheaper per token than 1.7B and 4B), motivating explicit GPU vs API separation in Week 8.
-- Full walkthrough in [`Week_6_ke_Week_7_Penjelasan_Progres.md`](Week_6_ke_Week_7_Penjelasan_Progres.md), [`Update_LLM_Routing_Week7.docx`](Update_LLM_Routing_Week7.docx), and [`Naskah_Presentasi.md`](Naskah_Presentasi.md).
+- Full weekly update is compiled in [`Update_LLM_Routing_Week7.docx`](Update_LLM_Routing_Week7.docx).
 
 ## Artifacts
-- `Week_6_ke_Week_7_Penjelasan_Progres.md`
 - `Update_LLM_Routing_Week7.docx`
-- `Naskah_Presentasi.md`
 - `results/` (canonical summary CSVs from `runs/kurnia_modal/main`)
 
 ## Plan for Next Week (Week 8)
