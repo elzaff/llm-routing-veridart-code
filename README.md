@@ -1,24 +1,26 @@
 # VeriDART-Code: Execution-Verified LLM Routing for Software Engineering
 
-[![Tests](https://img.shields.io/badge/pytest-69%20passed-brightgreen)](#reproducibility--quickstart)
+[![Tests](https://img.shields.io/badge/tests-pytest-brightgreen)](#reproducibility--quickstart)
 [![Datasets](https://img.shields.io/badge/benchmarks-7%20coding%20datasets-blue)](#experimental-benchmarks)
-[![Evaluation](https://img.shields.io/badge/outputs-40%2C695%20verified%20runs-orange)](#headline-results)
+[![Evaluation](https://img.shields.io/badge/Week%207–10-40%2C695%20outputs-orange)](#headline-results)
 
 An empirical study and reproducible routing harness for **cost-efficient LLM routing on software engineering tasks** using **repeated full-test execution labels** (no LLM-as-a-judge), **realistic self-hosted GPU and API cost accounting**, and **VeriDART-Code** (*Verified Draft-Agreement & Thinking-Budget Coding Router*).
 
-> **Research chronology:** Every weekly milestone from **Week 3 to Week 10** is segmented under [`weeks/`](weeks/README.md) with verified CSV results, figures, research notes, Word reports, and explicit next-week plans.
+> **Weeks 11–12:** [Indonesian update with figures](docs/Update_Week_11_12.md) · [Word report](weeks/week12_lightweight_routing/Update_LLM_Routing_Week11_Week12.docx) · [Research log](weeks/README.md)
+>
+> **80.17% is a tool-assisted pilot result, not a model-only score.** The hybrid passed 481 of 600 decisions on 200 previously studied problems. Its model-only counterpart passed 465 (77.50%). Neither policy has replaced the online service.
 
 ---
 
 ## Key Contributions
 
-1. **Leak-Free Execution Benchmark Matrix (40,695 Verified Generations):**
+1. **Execution benchmark through Week 10 (40,695 generations):**
    - **Main Non-Thinking Pool (2,433 tasks × 3 models × 5 stochastic runs = 36,495 outputs):** 7 benchmarks across 5 task types (*function writing*, *bug fixing*, *code reasoning*, *data science*, *algorithm*), unified prompt template, `StratifiedGroupKFold` 5-fold CV, 7-dataset Leave-One-Dataset-Out (LODO), and temporal LiveCodeBench split.
    - **Thinking-Budget 7-Option Grid (200 stratified tasks × 3 runs × 7 options = 4,200 outputs):** `Qwen3-{1.7B, 4B-original, 8B}` in both *thinking-off* (`8,192` tokens) and *thinking-on* (`16,384` tokens) modes plus `Qwen3-4B-Instruct-2507`, executed in `bfloat16` on Modal A10 / L40S GPUs.
 2. **Oracle Gap Diagnosis & 114-Router Literature Synthesis:**
    - Demonstrates empirically that **94.3% of the Oracle quality gap** (+10.18 of +10.80 pp on 2,433 tasks) lies *within* the same task type, explaining why prompt-only pre-inference routers (`AvengersPro`, `RouterDC`, `RouteLLM`, `IRT-Router`, `FLARE`, `EquiRouter`, `CP-Router`) saturate near task-type priors.
 3. **VeriDART-Code (Verified Draft-Agreement & Thinking-Budget Router):**
-   - Combines pre-inference Python AST complexity features, official public sample tests, leak-free **DS-1000 dry-run execution verification**, cyclic **2-draft DART agreement** (literal match on CRUXEval; AST dump + token Jaccard on code), conformal **Post-Draft Verifier**, and a unified action policy (`direct`, `cas1`, `dart2`, same-family `No-Think -> Think`, `cas3`).
+   - The historical policy used prompt features, sample tests, DS-1000 dry runs, two-draft agreement and a calibrated verifier. The [Week 12 audit](weeks/week12_lightweight_routing/Rencana_Week_12_VeriDART_V2.md) found that the setup extractor recovered context for only 5 of 40 DS-1000 pilot tasks. The new replay excludes that dry-run signal and nonpublic `first_inputs`.
    - Strictly separates pure-LLM verification (`veridart_pure`) from deterministic CRUXEval-I inverse-execution ablation (`veridart_with_cruxi_inv`).
 4. **Realistic Pricing (Self-Hosted GPU & Balanced Monotonic API):**
    - Evaluates **Modal self-hosted GPU** (batch GPU-seconds allocated by output tokens) alongside **Balanced Monotonic API pricing** (`pipeline/configs/models_balanced_api.yaml`, strictly scaling with parameter size: `1.7B` $0.05/$0.15, `4B` $0.15/$0.45, `8B` $0.50/$1.50 per 1M input/output tokens, calibrated to DashScope/OpenRouter tiers) plus a steep `1x/5x/20x` sensitivity tier. (The inverted Featherless 2026-11-11 catalog where 1.7B/4B cost more than 8B is retained only as a legacy anomaly reference.)
@@ -28,6 +30,22 @@ An empirical study and reproducible routing harness for **cost-efficient LLM rou
 ---
 
 ## Headline Results
+
+### Latest experiments: two different questions
+
+- **[Week 11 — token limits](weeks/week11_thinking_budget/README.md).** On 40 LiveCodeBench problems, increasing the cap from 16,384 to 24,576 tokens reduced truncation for all three models. Across 120 paired attempts per model, 1.7B, 4B and 8B passed 1, 3 and 5 more attempts respectively. All three required more active GPU time per pass. The two cutoffs share 360 generations, not 720 independent samples.
+- **[Week 12 — offline routing](weeks/week12_lightweight_routing/README.md).** Replayed the Week 10 grid, not the Week 11 completions. Of the hybrid's 19 net additional passes over V2, 16 came from code reasoning. Without the MBPP public test list, the hybrid scored 79.17%. The 95% group-bootstrap interval for its absolute pilot score spans 75.04–85.26%. Rules were developed after inspecting this pilot.
+
+| Week 10 pilot replay | Passed / 600 | Pass rate | Simulated API USD / 1,000 |
+|---|---:|---:|---:|
+| Archived VeriDART (γ = 0.02) | 458 | 76.33% | 5.409 |
+| V2, learned escalation | 462 | 77.00% | 4.956 |
+| Revised routing, models only | 465 | 77.50% | 5.086 |
+| Revised routing + literal solver | 481 | 80.17% | 4.820 |
+
+[Source table](weeks/week12_lightweight_routing/results_hybrid/summary.csv) · [Paired differences](weeks/week12_lightweight_routing/results_hybrid/paired.csv). API estimates count all purchased drafts, not local tool CPU time. On a separate 2,095-problem non-thinking subset, **only** the solver was added to V2 (51.27% → 55.76%). This is not an independent test of the full hybrid.
+
+### Historical results through Week 10
 
 ### 1. Main Pool: 2,433 Tasks × 3 Non-Thinking Models (36,495 Outputs, GPU Self-Hosted)
 
@@ -84,18 +102,22 @@ Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/mod
 │   ├── week9_pre_routers.py                   # AST features, IRT, FLARE, EquiRouter, CP-Router, RCI
 │   ├── week9_veridart.py                      # VeriDART-Code (DART + DS-1000 dryrun + conformal gate)
 │   ├── week10_eval_thinking.py                # Unified leaderboard & proportional API sensitivity
-│   ├── build_week8_docx.py, build_week9_10_docx.py
+│   ├── week11*.py                             # Paired prefix experiment and timing audit
+│   ├── week12*.py                             # Offline policies, solver, grading and replay
+│   ├── build_week11_12_docx.py                # Figures and Word update from published tables
 │   ├── configs/                               # Experiment & model pool YAML templates
-│   └── tests/                                 # 10 unit test modules (69 passing tests)
+│   └── tests/                                 # Unit tests and replay guardrails
 ├── weeks/                                     # Chronological research log (Results + Notes + Next-Week Plan)
-│   ├── README.md                              # Week 3 -> Week 10 master timeline table
+│   ├── README.md                              # Week 3 through Week 12
 │   ├── week03_literature_and_proposal/        # Literature review & problem framing
 │   ├── week04_05_prototype_and_calibration/   # Initial prototype, calibration, mentor feedback
 │   ├── week06_pilot_benchmark_540/            # First real 300-task pilot & truncation audit
 │   ├── week07_main_pool_2433/                 # 2,433-task x 3-model x 5-run main collection
 │   ├── week08_baselines_thinking_cascade/     # External baselines, 50x3x7 thinking grid, cascade
 │   ├── week09_10_veridart_and_200x3x7/        # VeriDART-Code SOTA, 200x3x7 expansion, figures & CSVs
-│   └── next_week_publication_plan.md          # Week 11+ publication roadmap (arXiv / venue submission)
+│   ├── week11_thinking_budget/                # Same-GPU measurements and paired intervals
+│   ├── week12_lightweight_routing/            # V2, model-only and hybrid results
+│   └── next_week_publication_plan.md          # Validation and release roadmap
 ├── docs/                                      # Proposal, methodology draft, bibliography, 114-router survey
 ├── data/                                      # Benchmark download scripts (raw files gitignored)
 ├── scripts/                                   # Kaggle CPU notebook builders & evaluation notebooks
@@ -112,7 +134,7 @@ Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/mod
 | Function Writing | HumanEval+, MBPP+ | 540 | 40 | Public doctests / example asserts |
 | Bug Fixing | HumanEvalFix (Python) | 160 | 40 | Public `example_test` |
 | Code Reasoning | CRUXEval-O, CRUXEval-I | 800 | 40 | Format check (+ DART 2-draft agreement) |
-| Data Science | DS-1000 | 800 | 40 | Leak-free setup + candidate dry-run |
+| Data Science | DS-1000 | 800 | 40 | Historical dry-run; Week 12 checks syntax and bindings |
 | Algorithm | LiveCodeBench | 133 | 40 | Public I/O examples |
 
 All duplicate or sibling tasks (e.g., `humaneval_plus/N` & `humanevalfix/N`, `cruxeval_o/N` & `cruxeval_i/N`, DS-1000 perturbations) share a `metadata.group` key enforced by `StratifiedGroupKFold` and Leave-One-Dataset-Out splits to prevent data leakage.
@@ -122,9 +144,9 @@ All duplicate or sibling tasks (e.g., `humaneval_plus/N` & `humanevalfix/N`, `cr
 ## Reproducibility & Quickstart
 
 ```powershell
-# 1. Install dependencies & verify all 69 unit tests
+# 1. In a virtual environment, install dependencies and run tests
 python -m pip install -r requirements.txt
-python -m pytest pipeline/tests/test_adapters.py pipeline/tests/test_cost.py pipeline/tests/test_datasets.py pipeline/tests/test_evaluate.py pipeline/tests/test_execution.py pipeline/tests/test_prompts.py pipeline/tests/test_router.py pipeline/tests/test_service.py pipeline/tests/test_week9_routers.py pipeline/tests/test_week10_service.py -q
+python -m pytest pipeline/tests -q
 
 # 2. Run synthetic end-to-end smoke test (no GPU or API key required)
 python -m pipeline.cli demo --output runs/demo --repeats 3
@@ -150,4 +172,4 @@ python -m pipeline.cli serve `
 
 ## Weekly Research Navigation
 
-See [`weeks/README.md`](weeks/README.md) for the complete chronological index from Week 3 to Week 10 and [`weeks/next_week_publication_plan.md`](weeks/next_week_publication_plan.md) for the Week 11+ publication roadmap.
+See the [Week 3–12 index](weeks/README.md), [current service vs. experiments](docs/Pipeline_Router_Saat_Ini.md) and [validation plan](weeks/next_week_publication_plan.md). Published tables support result checks without a GPU. Full replay requires local raw archives excluded from Git.

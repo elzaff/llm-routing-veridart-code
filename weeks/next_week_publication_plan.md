@@ -1,6 +1,6 @@
-# Next-Week & Paper Publication Plan (Week 11+)
+# Validation and publication plan after Week 12
 
-**Goal:** Convert the verified Week 3–10 empirical findings and **VeriDART-Code** into a camera-ready research paper (target venues: **EMNLP / ACL / ICSE / FSE / arXiv preprint**) with mentor Mas Kurnia, backed by a fully reproducible public GitHub artifact.
+**Next decision:** test frozen policies on previously unseen source groups before making a general accuracy claim. The [Week 11–12 report](../docs/Update_Week_11_12.md) distinguishes same-GPU measurements from the exploratory pilot replay. No journal or submission phase has been selected.
 
 ---
 
@@ -9,18 +9,20 @@
 - **Working Title:** *VeriDART-Code: Breaking the Within-Task-Type Ceiling in Software Engineering LLM Routing via Execution-Verified Draft Agreement and Thinking Budgets*
 - **Core Thesis:**
   1. Under repeated full-test execution labels (`36,495 + 4,200 = 40,695` runs) and realistic self-hosted/API cost accounting, **94.3% of the Oracle quality gap** lies *within* the same coding task type — causing prompt-only routers (`AvengersPro`, `RouterDC`, `RouteLLM`, `IRT-Router`, `FLARE`, `EquiRouter`, `CP-Router`) to saturate near task-type priors.
-  2. **VeriDART-Code** combines lightweight post-draft verification signals (public sample tests, leak-free DS-1000 dry-run execution, cyclic 2-draft DART agreement, and conformal false-accept calibration) inside a unified action space (`direct`, `cas1`, `dart2`, `No-Think -> Think`, `cas3`).
-  3. VeriDART-Code is the **only** method that statistically beats the strongest fixed model (`+2.07 pp`, 95% CI `[+1.22, +2.98]`, closing **19.2%** pure / **35.3%** ablation of the Oracle gap) while cutting GPU cost **22.2%–49.6%** on 2,433 tasks, and cutting proportional API cost **21.7%–52.8%** while exceeding `Qwen3-8B-Think` (`74.50%`) on the 200×3×7 thinking grid.
+  2. Keep the historical VeriDART evaluation separate from V2. The [setup audit](week12_lightweight_routing/Rencana_Week_12_VeriDART_V2.md) limits the interpretation of earlier DS-1000 dry runs.
+  3. Report model selection and deterministic tool assistance separately. The hybrid reached 80.17% on a reused pilot, but the model-only revision reached 77.50%. The hybrid dropped to 79.17% without MBPP test lists.
   4. **Pricing & Hardware Insight:** Realistic hardware throughput (`4B-think` on A10 costing 85.5% of `8B-think` on L40S) and inverted API catalogs (Featherless 2026-11-11) fundamentally change routing Pareto frontiers — underscoring why routing papers must report both GPU-seconds and proportional API sensitivity.
 
 ---
 
-## 2. Targeted Week 11–12 Experiments (High ROI for Peer Review)
+## 2. Completed work and remaining experiments
+
+[Week 11](week11_thinking_budget/README.md) tested both token limits on one RTX 5090. At 24,576 tokens, truncation remained above 5% for all three models. These measurements do not estimate cloud savings. [Week 12](week12_lightweight_routing/README.md) tested routing and tool assistance without new model generations.
 
 | Priority | Experiment | Compute & Cost | Why Reviewers Will Ask |
 |---|---|---|---|
-| **P0** | **Algorithm thinking cap 24,576 tokens** (or guided thinking truncation) on the 40 LiveCodeBench tasks in `200×3×7` | Modal L40S/A10 (~$2–$4 free credit; ask approval before running) | Drops algorithm thinking truncation from 28–38% to <5%, closing the remaining gap on `algorithm`. |
-| **P0** | **Same-GPU throughput parity probe** (run `4B-orig-think` & `1.7B-think` on L40S FP8 / matched hardware vs `8B-think`) | Modal L40S (~$2–$3 free credit; ask approval) | Directly validates whether matched-GPU pricing unlocks 35–50% self-hosted GPU savings on `200×3×7`. |
+| **P0** | Freeze V2, revised model-only and hybrid policies before evaluating new problem groups | Budget and hardware to be agreed before generating outputs | Distinguish generalization from pilot-specific rule selection |
+| **P0** | Repeat with and without public test lists; report solver abstentions and task-level outcomes | Reuse the same new grid for both conditions | Measure reliance on public tests and the reasoning task mix |
 | **P1** | **Component ablation table on Kaggle CPU ($0)** for VeriDART-Code (`No-AST`, `No-DART`, `No-DryRun`, `No-Conformal`, `No-Think2Think`) | Kaggle CPU (**$0**) | Essential paper Table 4 showing marginal contribution of every VeriDART module. |
 | **P1** | **Online end-to-end latency benchmark** of `pipeline/service.py` (`direct` vs `cascade` vs `dart`) with P50/P95/P99 latency breakdown | Local / Modal CPU (~$0.10) | Demonstrates production deployment viability & verifies `/metrics` telemetry. |
 | **P2** | **Optional sample expansion `200 -> 400` tasks** on 7-option thinking grid (if target venue requests <±1.5 pp GPU CI) | Modal GPU (~$16–$18 free credit; ask approval) | Tightens 95% bootstrap CI on 7-option GPU gate. |

@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "runs\\week9\\kaggle_full_out\\out_week9\\week10_2433\\veridart\\api_scale_1x_3x_10x\\week9_veridart_per_task_api_scale_1x_3x_10x.csv": "00c48e52ce52d596ee05168f5e346f8fa62b9a2e770d3f665364729617cb7767",
+    "runs\\week9\\pilot_200x3x7\\tasks.jsonl": "0fd028c066afa5b321ed8651ddb8296182021372fd5186f02dc27a3b47fa9f19",
+    "runs\\week9\\pilot_200x3x7\\runs.jsonl": "c41e68f775c59c36f4ca5a5f47fef3a9339fe13e8ffb4878973925d5c0d33778",
+    "runs\\kurnia_modal\\main\\tasks.jsonl": "c52267afb73a10042d9346928a676b7c62d388b1dd8e1e191bd2bd303bb72e12",
+    "runs\\kurnia_modal\\main\\runs.jsonl": "0a51393bec330197d2ca7d76a43dfc07ade499511c219c8709b4fefb23ec0fab",
+    "runs\\week9\\kaggle_200only_out\\out_turbo\\week10_200x3x7\\veridart\\api_scale_1x_3x_10x\\week9_veridart_per_task_api_scale_1x_3x_10x.csv": "b7765436f6eba18532fd8c632ee5b12c2d8e75698573eaba872e985698f50cd3"
+  },
+  "pilot_raw": "34fb687922fe48bff3926e3b00d8fe94df61f153f7edf3868d49a9bc660a254e",
+  "transfer_raw": "241a4393fa9ffe7667439e3eaee5ac6d85937f39fbd60a28ea847b4db0a4fb9c",
+  "duration_seconds": 51.86820450000232,
+  "bootstrap_seed": 42,
+  "threads": 2,
+  "max_calls": 2
+}

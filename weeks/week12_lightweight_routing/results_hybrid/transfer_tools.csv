@@ -1,0 +1,740 @@
+task_id,answer,grader,passed,tool_us
+cruxeval_o/194,,abstain,,516.2
+cruxeval_i/608,,abstain,,101.4
+cruxeval_i/358,,abstain,,2650.6
+cruxeval_o/34,,abstain,,244.0
+cruxeval_o/612,,abstain,,109.2
+cruxeval_i/745,ARGS = 'minimc@minimc.io',monty,1,211.5
+cruxeval_i/246,,abstain,,152.9
+cruxeval_o/685,,abstain,,87.4
+cruxeval_o/797,,abstain,,100.4
+cruxeval_i/275,,abstain,,77.0
+cruxeval_i/172,,abstain,,73.4
+cruxeval_i/145,,abstain,,93.4
+cruxeval_o/617,ANSWER = 'ascii',literal,1,70.6
+cruxeval_i/338,,abstain,,76.2
+cruxeval_o/531,,abstain,,153.3
+cruxeval_i/598,,abstain,,255.3
+cruxeval_o/316,ANSWER = '| i am your father |',literal,1,173.2
+cruxeval_i/672,,abstain,,205.5
+cruxeval_o/578,,abstain,,177.7
+cruxeval_i/76,,abstain,,245.7
+cruxeval_o/100,,abstain,,173.7
+cruxeval_o/61,ANSWER = 'nada',literal,1,349.3
+cruxeval_o/158,,abstain,,245.3
+cruxeval_i/567,,abstain,,146.1
+cruxeval_o/525,,abstain,,160.5
+cruxeval_o/86,,abstain,,194.1
+cruxeval_o/344,,abstain,,97.7
+cruxeval_i/764,,abstain,,95.1
+cruxeval_o/48,ANSWER = '',literal,1,128.1
+cruxeval_i/636,,abstain,,90.5
+cruxeval_o/737,,abstain,,101.0
+cruxeval_i/160,,abstain,,126.8
+cruxeval_o/3,ANSWER = 'bcksrutq',literal,1,97.0
+cruxeval_i/306,,abstain,,131.1
+cruxeval_o/592,,abstain,,105.7
+cruxeval_o/259,ANSWER = 'RES',literal,1,276.0
+cruxeval_i/478,,abstain,,86.1
+cruxeval_o/358,ANSWER = 'tr',literal,1,247.9
+cruxeval_i/626,,abstain,,109.3
+cruxeval_i/213,ARGS = '[ac]',monty,1,65.1
+cruxeval_i/435,,abstain,,399.6
+cruxeval_o/716,,abstain,,301.2
+cruxeval_o/232,,abstain,,336.8
+cruxeval_i/294,,abstain,,338.7
+cruxeval_i/572,,abstain,,265.4
+cruxeval_i/93,,abstain,,179.1
+cruxeval_i/743,,abstain,,142.1
+cruxeval_i/351,,abstain,,158.3
+cruxeval_i/291,,abstain,,211.7
+cruxeval_o/476,,abstain,,506.9
+cruxeval_i/391,,abstain,,227.6
+cruxeval_i/782,,abstain,,72.1
+cruxeval_i/214,,abstain,,96.7
+cruxeval_i/376,ARGS = 'no',monty,1,194.8
+cruxeval_i/681,,abstain,,368.5
+cruxeval_o/208,,abstain,,351.3
+cruxeval_o/91,,abstain,,144.5
+cruxeval_o/753,,abstain,,255.6
+cruxeval_i/285,,abstain,,92.0
+cruxeval_i/467,,abstain,,114.9
+cruxeval_i/301,,abstain,,156.1
+cruxeval_o/103,,abstain,,98.5
+cruxeval_i/655,ARGS = 'p',monty,1,80.8
+cruxeval_i/2,,abstain,,219.0
+cruxeval_i/679,,abstain,,220.9
+cruxeval_i/643,"ARGS = ('damdrodM', 'a')",monty,1,246.6
+cruxeval_o/629,,abstain,,209.3
+cruxeval_i/81,,abstain,,132.6
+cruxeval_o/636,,abstain,,145.8
+cruxeval_i/463,,abstain,,85.3
+cruxeval_o/766,,abstain,,97.0
+cruxeval_i/45,,abstain,,92.1
+cruxeval_o/2,,abstain,,83.6
+cruxeval_i/34,,abstain,,75.5
+cruxeval_o/66,ANSWER = '',literal,1,119.2
+cruxeval_i/618,,abstain,,42.9
+cruxeval_o/383,,abstain,,118.3
+cruxeval_i/91,,abstain,,53.5
+cruxeval_i/373,,abstain,,48.5
+cruxeval_o/512,ANSWER = False,literal,1,67.3
+cruxeval_i/685,,abstain,,45.1
+cruxeval_i/281,,abstain,,102.7
+cruxeval_i/502,ARGS = 'Fred*Smith',monty,1,53.3
+cruxeval_o/240,,abstain,,290.1
+cruxeval_i/48,,abstain,,278.7
+cruxeval_o/265,,abstain,,146.7
+cruxeval_i/171,,abstain,,147.3
+cruxeval_o/794,ANSWER = 'normalcharsqwet42',literal,1,173.3
+cruxeval_o/541,ANSWER = True,literal,1,65.9
+cruxeval_o/148,,abstain,,287.4
+cruxeval_i/719,,abstain,,3963.6
+cruxeval_o/651,,abstain,,155.9
+cruxeval_i/33,,abstain,,231.3
+cruxeval_o/78,ANSWER = 'mty',literal,1,99.9
+cruxeval_o/683,,abstain,,89.2
+cruxeval_i/595,,abstain,,82.5
+cruxeval_i/579,,abstain,,84.9
+cruxeval_i/564,,abstain,,52.5
+cruxeval_o/98,,abstain,,46.4
+cruxeval_o/370,,abstain,,50.8
+cruxeval_o/21,,abstain,,52.2
+cruxeval_o/175,,abstain,,346.2
+cruxeval_o/627,,abstain,,58.9
+cruxeval_i/796,"ARGS = ('fnuiyh', '')",monty,1,259.2
+cruxeval_o/403,ANSWER = 2,literal,1,222.3
+cruxeval_i/554,,abstain,,60.9
+cruxeval_i/367,,abstain,,159.0
+cruxeval_i/372,,abstain,,86.5
+cruxeval_i/68,"ARGS = ('dq', 'a')",monty,1,201.1
+cruxeval_i/112,,abstain,,187.0
+cruxeval_i/389,,abstain,,150.0
+cruxeval_o/552,,abstain,,215.8
+cruxeval_o/553,ANSWER = 'wslh0762m934',literal,1,127.2
+cruxeval_i/61,,abstain,,128.7
+cruxeval_i/126,,abstain,,143.1
+cruxeval_o/405,,abstain,,347.9
+cruxeval_o/628,,abstain,,88.0
+cruxeval_o/556,,abstain,,132.2
+cruxeval_i/696,,abstain,,70.2
+cruxeval_i/100,,abstain,,68.8
+cruxeval_i/516,,abstain,,61.9
+cruxeval_i/290,,abstain,,91.9
+cruxeval_i/177,,abstain,,103.4
+cruxeval_o/12,ANSWER = 'If you want to live a happy life! Daniel',literal,1,121.4
+cruxeval_o/380,,abstain,,249.1
+cruxeval_i/234,,abstain,,150.3
+cruxeval_o/182,,abstain,,80.2
+cruxeval_o/647,"ANSWER = ['/alcm@ an)t//eprw)/e!/d', 'ujv']",literal,1,118.2
+cruxeval_i/411,,abstain,,345.2
+cruxeval_o/557,,abstain,,109.9
+cruxeval_i/784,,abstain,,68.0
+cruxeval_i/780,,abstain,,161.5
+cruxeval_i/795,"ARGS = 'Fu,Ux Zfujijabji Pfu.'",monty,1,64.6
+cruxeval_i/674,,abstain,,187.2
+cruxeval_i/400,,abstain,,94.5
+cruxeval_i/724,,abstain,,103.5
+cruxeval_i/736,,abstain,,93.1
+cruxeval_o/593,ANSWER = [],literal,1,93.4
+cruxeval_i/480,,abstain,,93.7
+cruxeval_o/321,,abstain,,81.5
+cruxeval_o/736,,abstain,,79.3
+cruxeval_i/472,,abstain,,101.5
+cruxeval_o/132,,abstain,,48.2
+cruxeval_o/114,,abstain,,37.0
+cruxeval_i/200,"ARGS = ('', 'tm oajhouse')",monty,1,642.6
+cruxeval_o/200,ANSWER = 'tm oajhouse',literal,1,227.6
+cruxeval_i/541,,abstain,,46.3
+cruxeval_o/269,,abstain,,285.9
+cruxeval_i/60,ARGS = 'R',monty,1,79.0
+cruxeval_o/394,ANSWER = 1,literal,1,162.6
+cruxeval_i/659,,abstain,,98.1
+cruxeval_o/705,,abstain,,124.4
+cruxeval_i/132,,abstain,,201.7
+cruxeval_i/343,,abstain,,242.9
+cruxeval_o/349,,abstain,,78.8
+cruxeval_i/243,,abstain,,38.0
+cruxeval_o/576,"ANSWER = ['x', -2, -1, -6]",literal,1,157.8
+cruxeval_o/681,,abstain,,91.8
+cruxeval_i/747,,abstain,,121.3
+cruxeval_o/49,,abstain,,186.7
+cruxeval_o/188,ANSWER = ['a'],literal,1,278.9
+cruxeval_i/395,,abstain,,74.5
+cruxeval_o/514,,abstain,,75.9
+cruxeval_i/366,ARGS = '',monty,1,71.2
+cruxeval_o/244,ANSWER = '        ',literal,1,187.5
+cruxeval_o/671,,abstain,,142.2
+cruxeval_i/175,,abstain,,158.5
+cruxeval_i/658,,abstain,,57.4
+cruxeval_o/574,,abstain,,64.8
+cruxeval_o/138,,abstain,,88.9
+cruxeval_o/461,ANSWER = True,literal,1,47.1
+cruxeval_i/530,,abstain,,77.0
+cruxeval_o/126,,abstain,,90.4
+cruxeval_o/9,,abstain,,47.8
+cruxeval_o/547,"ANSWER = 'h,e,l,l,o,wo,r,ld'",literal,1,115.4
+cruxeval_o/439,,abstain,,61.6
+cruxeval_i/179,,abstain,,81.5
+cruxeval_i/265,,abstain,,65.8
+cruxeval_o/193,ANSWER = '1:1',literal,1,64.7
+cruxeval_o/434,,abstain,,50.9
+cruxeval_o/566,,abstain,,87.7
+cruxeval_o/414,,abstain,,79.1
+cruxeval_i/8,,abstain,,59.6
+cruxeval_i/617,ARGS = 'ascii',monty,1,37.9
+cruxeval_i/289,,abstain,,82.1
+cruxeval_i/711,ARGS = 'apples\t\t\tpears\t\t\tbananas',monty,1,43.6
+cruxeval_i/323,,abstain,,99.6
+cruxeval_i/220,,abstain,,139.7
+cruxeval_i/450,,abstain,,127.3
+cruxeval_i/562,,abstain,,50.0
+cruxeval_i/216,,abstain,,63.2
+cruxeval_i/611,,abstain,,64.4
+cruxeval_o/447,ANSWER = '||a',literal,1,200.0
+cruxeval_o/467,,abstain,,74.9
+cruxeval_o/144,ANSWER = [],literal,1,90.3
+cruxeval_i/429,,abstain,,75.8
+cruxeval_o/288,,abstain,,111.8
+cruxeval_i/299,,abstain,,63.4
+cruxeval_o/400,,abstain,,72.6
+cruxeval_i/98,,abstain,,34.7
+cruxeval_i/442,,abstain,,90.0
+cruxeval_i/498,,abstain,,47.6
+cruxeval_o/206,ANSWER = 'h e l l o w o r l d!',literal,1,44.2
+cruxeval_o/706,"ANSWER = ['xy', 'ab']",literal,1,109.1
+cruxeval_o/137,,abstain,,121.2
+cruxeval_i/148,,abstain,,126.8
+cruxeval_i/386,,abstain,,83.5
+cruxeval_o/452,,abstain,,287.5
+cruxeval_i/32,,abstain,,89.5
+cruxeval_i/415,,abstain,,68.9
+cruxeval_o/30,"ANSWER = ['a', 'b', 'c']",literal,1,121.1
+cruxeval_o/235,ANSWER = [],literal,1,93.6
+cruxeval_i/426,,abstain,,97.4
+cruxeval_o/657,ANSWER = 'Djhasghasgdha',literal,1,545.3
+cruxeval_i/104,,abstain,,97.3
+cruxeval_o/93,,abstain,,93.4
+cruxeval_i/690,,abstain,,65.8
+cruxeval_o/99,,abstain,,52.5
+cruxeval_i/334,,abstain,,59.1
+cruxeval_o/446,,abstain,,66.7
+cruxeval_o/389,,abstain,,68.3
+cruxeval_i/421,,abstain,,394.6
+cruxeval_i/699,,abstain,,143.3
+cruxeval_i/396,,abstain,,54.0
+cruxeval_i/731,"ARGS = ('Chris requires  ride to the irport on Fridy.', '')",monty,1,69.9
+cruxeval_i/99,,abstain,,156.7
+cruxeval_o/725,,abstain,,105.7
+cruxeval_o/424,,abstain,,195.6
+cruxeval_o/43,,abstain,,78.2
+cruxeval_o/367,,abstain,,98.0
+cruxeval_o/164,"ANSWER = [0, 1, 3]",literal,1,65.0
+cruxeval_i/676,,abstain,,271.3
+cruxeval_i/741,,abstain,,54.8
+cruxeval_i/680,ARGS = 'we32r71g72ug94823658324',monty,1,147.3
+cruxeval_i/665,ARGS = 'aCbCed',monty,1,285.3
+cruxeval_o/714,,abstain,,171.9
+cruxeval_i/422,,abstain,,243.2
+cruxeval_o/27,,abstain,,160.3
+cruxeval_o/605,,abstain,,64.0
+cruxeval_i/22,,abstain,,123.7
+cruxeval_o/758,ANSWER = False,literal,1,151.3
+cruxeval_o/459,,abstain,,126.5
+cruxeval_i/43,,abstain,,71.3
+cruxeval_i/571,,abstain,,66.2
+cruxeval_o/5,,abstain,,149.2
+cruxeval_o/270,,abstain,,82.6
+cruxeval_i/511,,abstain,,81.7
+cruxeval_o/246,ANSWER = -1,literal,1,120.4
+cruxeval_i/106,,abstain,,99.4
+cruxeval_i/103,,abstain,,62.0
+cruxeval_i/430,,abstain,,74.1
+cruxeval_i/211,,abstain,,71.5
+cruxeval_i/596,,abstain,,82.8
+cruxeval_i/682,,abstain,,69.6
+cruxeval_i/546,,abstain,,1341.8
+cruxeval_i/111,,abstain,,167.7
+cruxeval_o/271,,abstain,,152.3
+cruxeval_i/332,,abstain,,129.9
+cruxeval_o/509,,abstain,,108.4
+cruxeval_i/198,"ARGS = ('tcmfsm', '')",monty,1,222.1
+cruxeval_o/479,,abstain,,135.0
+cruxeval_o/483,ANSWER = ' ',literal,1,73.8
+cruxeval_i/273,ARGS = 'NET',monty,1,140.9
+cruxeval_i/792,,abstain,,130.2
+cruxeval_i/184,,abstain,,185.5
+cruxeval_o/127,ANSWER = 3,literal,1,83.5
+cruxeval_i/229,,abstain,,115.4
+cruxeval_i/791,,abstain,,116.3
+cruxeval_o/264,ANSWER = 'pApArA',literal,1,77.7
+cruxeval_i/582,,abstain,,71.1
+cruxeval_o/268,,abstain,,172.9
+cruxeval_i/352,,abstain,,48.3
+cruxeval_o/601,,abstain,,101.3
+cruxeval_i/176,"ARGS = ('some text', 'some text')",monty,1,100.3
+cruxeval_o/533,,abstain,,330.5
+cruxeval_o/487,,abstain,,99.8
+cruxeval_i/11,,abstain,,98.5
+cruxeval_i/575,,abstain,,74.9
+cruxeval_i/508,,abstain,,117.1
+cruxeval_o/735,ANSWER = 'Abb',literal,1,122.9
+cruxeval_o/644,,abstain,,100.7
+cruxeval_i/487,,abstain,,76.1
+cruxeval_i/698,,abstain,,58.1
+cruxeval_i/486,,abstain,,181.2
+cruxeval_o/88,ANSWER = 'hello',literal,1,92.5
+cruxeval_o/513,,abstain,,100.8
+cruxeval_o/365,ANSWER = 'mRcwVqXsRDRb',literal,1,97.0
+cruxeval_i/383,,abstain,,127.5
+cruxeval_i/545,,abstain,,85.1
+cruxeval_o/214,,abstain,,124.7
+cruxeval_o/161,,abstain,,63.0
+cruxeval_o/520,ANSWER = 6,literal,1,80.7
+cruxeval_o/646,,abstain,,76.9
+cruxeval_o/742,ANSWER = False,literal,1,86.3
+cruxeval_o/798,,abstain,,80.5
+cruxeval_o/567,,abstain,,110.5
+cruxeval_i/333,,abstain,,116.9
+cruxeval_i/671,,abstain,,116.5
+cruxeval_i/384,,abstain,,134.9
+cruxeval_o/361,ANSWER = 1,literal,1,68.5
+cruxeval_i/191,,abstain,,46.0
+cruxeval_i/346,,abstain,,101.3
+cruxeval_i/797,,abstain,,105.8
+cruxeval_i/514,,abstain,,86.0
+cruxeval_o/145,,abstain,,77.1
+cruxeval_o/516,,abstain,,69.1
+cruxeval_i/739,,abstain,,56.0
+cruxeval_o/600,,abstain,,78.8
+cruxeval_i/348,,abstain,,34.5
+cruxeval_o/407,,abstain,,68.2
+cruxeval_i/431,,abstain,,57.4
+cruxeval_o/468,,abstain,,83.2
+cruxeval_o/337,,abstain,,141.7
+cruxeval_i/207,,abstain,,64.9
+cruxeval_i/687,,abstain,,122.3
+cruxeval_i/689,,abstain,,71.4
+cruxeval_o/524,,abstain,,73.0
+cruxeval_i/550,,abstain,,53.6
+cruxeval_o/239,,abstain,,56.3
+cruxeval_o/181,"ANSWER = ['3291223', 7]",literal,1,125.6
+cruxeval_o/399,,abstain,,98.3
+cruxeval_i/481,,abstain,,97.7
+cruxeval_o/179,"ANSWER = [2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2]",literal,1,122.4
+cruxeval_o/721,"ANSWER = [-8, -7, -6, -5, 2]",literal,1,97.3
+cruxeval_i/298,,abstain,,95.4
+cruxeval_o/745,ANSWER = 'minimc@minimc.io',literal,1,167.6
+cruxeval_i/403,,abstain,,93.2
+cruxeval_i/727,,abstain,,76.7
+cruxeval_o/453,ANSWER = False,literal,1,47.3
+cruxeval_o/68,ANSWER = 'dq',literal,1,114.2
+cruxeval_o/178,"ANSWER = [2, 2, 2]",literal,1,57.6
+cruxeval_o/205,,abstain,,238.1
+cruxeval_o/236,,abstain,,131.8
+cruxeval_i/6,,abstain,,117.0
+cruxeval_i/142,ARGS = 'ykdfhp',monty,1,50.1
+cruxeval_i/382,,abstain,,169.7
+cruxeval_o/173,,abstain,,123.6
+cruxeval_i/552,,abstain,,117.9
+cruxeval_i/673,ARGS = 'cA',monty,1,82.9
+cruxeval_o/635,,abstain,,156.4
+cruxeval_o/748,,abstain,,65.4
+cruxeval_o/771,,abstain,,105.0
+cruxeval_i/702,,abstain,,81.7
+cruxeval_i/244,"ARGS = ('        ', 'a')",monty,1,131.3
+cruxeval_o/94,,abstain,,110.4
+cruxeval_o/519,,abstain,,81.0
+cruxeval_i/237,,abstain,,147.6
+cruxeval_i/641,,abstain,,47.1
+cruxeval_o/558,,abstain,,154.2
+cruxeval_o/710,,abstain,,93.4
+cruxeval_o/54,,abstain,,88.8
+cruxeval_i/532,,abstain,,108.8
+cruxeval_i/721,,abstain,,72.5
+cruxeval_o/90,,abstain,,127.8
+cruxeval_i/79,,abstain,,94.7
+cruxeval_o/154,ANSWER = '*  There  Hello',literal,1,85.9
+cruxeval_i/374,,abstain,,101.2
+cruxeval_i/404,,abstain,,73.9
+cruxeval_o/667,,abstain,,159.3
+cruxeval_o/796,ANSWER = 'fnuiyh',literal,1,69.6
+cruxeval_i/192,,abstain,,656.7
+cruxeval_o/350,,abstain,,93.3
+cruxeval_i/90,,abstain,,58.5
+cruxeval_o/275,,abstain,,56.1
+cruxeval_o/586,,abstain,,36.3
+cruxeval_o/767,,abstain,,87.0
+cruxeval_i/201,ARGS = '425146',monty,1,426.8
+cruxeval_i/143,,abstain,,83.4
+cruxeval_i/492,,abstain,,150.0
+cruxeval_o/454,,abstain,,105.3
+cruxeval_o/33,,abstain,,144.4
+cruxeval_o/719,ANSWER = 'i f (x) {y = 1;} else {z = 1;}',literal,1,181.9
+cruxeval_i/645,,abstain,,77.0
+cruxeval_i/24,,abstain,,50.9
+cruxeval_o/668,ANSWER = 'rhellomyfriendea',literal,1,65.9
+cruxeval_o/355,ANSWER = '23x John z',literal,1,62.3
+cruxeval_i/21,,abstain,,63.0
+cruxeval_o/746,,abstain,,89.7
+cruxeval_i/316,ARGS = 'i am your father',monty,1,141.5
+cruxeval_i/330,ARGS = ' 4 2 ',monty,1,179.1
+cruxeval_i/477,,abstain,,193.4
+cruxeval_i/695,,abstain,,164.7
+cruxeval_o/65,,abstain,,389.7
+cruxeval_o/393,ANSWER = 'a---c---s',literal,1,276.1
+cruxeval_i/425,,abstain,,104.9
+cruxeval_i/504,,abstain,,51.8
+cruxeval_i/612,,abstain,,59.1
+cruxeval_i/705,,abstain,,81.7
+cruxeval_i/315,,abstain,,66.5
+cruxeval_o/603,,abstain,,81.8
+cruxeval_o/763,ANSWER = 'yCxpg2C2Pny',literal,1,103.1
+cruxeval_i/377,"ARGS = 'BYE, NO, WAY'",monty,1,59.3
+cruxeval_i/432,,abstain,,124.5
+cruxeval_i/767,,abstain,,157.3
+cruxeval_i/105,,abstain,,72.8
+cruxeval_o/679,,abstain,,139.9
+cruxeval_o/423,,abstain,,193.6
+cruxeval_o/224,,abstain,,162.6
+cruxeval_o/544,ANSWER = '            tab tab tabulates',literal,1,116.2
+cruxeval_o/185,,abstain,,124.9
+cruxeval_o/274,ANSWER = 3,literal,1,98.1
+cruxeval_o/332,,abstain,,109.1
+cruxeval_i/329,,abstain,,62.7
+cruxeval_i/761,,abstain,,54.9
+cruxeval_i/592,,abstain,,62.4
+cruxeval_o/180,,abstain,,90.4
+cruxeval_i/379,,abstain,,58.6
+cruxeval_i/494,,abstain,,606.9
+cruxeval_i/664,ARGS = '34',monty,1,146.7
+cruxeval_o/650,ANSWER = '',literal,1,140.9
+cruxeval_i/473,"ARGS = ('scedvtvtkwqfqn', 'scedvtvtkwqfqn')",monty,1,224.4
+cruxeval_i/762,ARGS = 'this and cpanel',monty,1,127.2
+cruxeval_i/766,,abstain,,4872.4
+cruxeval_o/398,,abstain,,160.9
+cruxeval_i/405,,abstain,,99.4
+cruxeval_o/83,,abstain,,94.2
+cruxeval_i/342,,abstain,,38.4
+cruxeval_o/140,,abstain,,71.7
+cruxeval_i/149,,abstain,,96.5
+cruxeval_o/366,,abstain,,76.1
+cruxeval_o/160,,abstain,,64.2
+cruxeval_o/430,,abstain,,173.1
+cruxeval_i/412,,abstain,,534.2
+cruxeval_i/778,"ARGS = ('mjsmjqwmjsqjwisojqwiso', 'mjsmjqwmjsqjwisojqwiso')",monty,1,136.8
+cruxeval_i/703,"ARGS = ('zzv2sg', 'zzv2sg')",monty,1,107.6
+cruxeval_o/289,,abstain,,645.4
+cruxeval_i/445,,abstain,,150.9
+cruxeval_o/458,,abstain,,161.3
+cruxeval_i/660,,abstain,,184.1
+cruxeval_o/733,ANSWER = 'n',literal,1,123.1
+cruxeval_i/113,,abstain,,1273.3
+cruxeval_i/590,,abstain,,74.1
+cruxeval_i/182,,abstain,,57.0
+cruxeval_i/125,,abstain,,97.4
+cruxeval_i/580,,abstain,,89.5
+cruxeval_o/176,ANSWER = 'some text',literal,1,89.4
+cruxeval_i/650,,abstain,,715.7
+cruxeval_o/577,,abstain,,103.9
+cruxeval_i/601,,abstain,,95.7
+cruxeval_i/260,,abstain,,151.6
+cruxeval_i/390,,abstain,,77.2
+cruxeval_o/638,,abstain,,102.2
+cruxeval_i/730,,abstain,,92.7
+cruxeval_o/133,,abstain,,118.5
+cruxeval_o/445,,abstain,,117.6
+cruxeval_i/569,,abstain,,86.2
+cruxeval_i/272,,abstain,,104.7
+cruxeval_o/201,ANSWER = '641524',literal,1,167.4
+cruxeval_o/327,"ANSWER = [-3, 1, 7, -1]",literal,1,206.9
+cruxeval_o/729,"ANSWER = [10, 2]",literal,1,284.4
+cruxeval_o/404,,abstain,,95.9
+cruxeval_i/56,,abstain,,67.7
+cruxeval_i/128,,abstain,,107.1
+cruxeval_i/678,,abstain,,96.6
+cruxeval_i/616,,abstain,,577.9
+cruxeval_i/726,,abstain,,91.7
+cruxeval_o/131,ANSWER = 1,literal,1,433.6
+cruxeval_o/634,,abstain,,80.4
+cruxeval_o/739,,abstain,,80.4
+cruxeval_o/731,ANSWER = 'Chris requires  ride to the irport on Fridy.',literal,1,50.4
+cruxeval_o/670,,abstain,,77.7
+cruxeval_o/16,ANSWER = 'zejrohaj',literal,1,58.1
+cruxeval_o/191,ANSWER = False,literal,1,47.5
+cruxeval_i/561,,abstain,,46.6
+cruxeval_i/134,,abstain,,100.6
+cruxeval_o/626,,abstain,,68.7
+cruxeval_o/757,ANSWER = 'an2a8',literal,1,48.8
+cruxeval_i/26,,abstain,,93.7
+cruxeval_i/371,,abstain,,69.8
+cruxeval_i/262,,abstain,,95.4
+cruxeval_i/752,,abstain,,487.6
+cruxeval_i/437,,abstain,,74.6
+cruxeval_i/121,,abstain,,103.6
+cruxeval_i/183,,abstain,,123.7
+cruxeval_o/724,ANSWER = [3],literal,1,129.4
+cruxeval_o/564,,abstain,,71.2
+cruxeval_o/56,,abstain,,67.2
+cruxeval_o/89,,abstain,,52.6
+cruxeval_i/319,,abstain,,57.7
+cruxeval_o/523,,abstain,,103.5
+cruxeval_i/406,,abstain,,67.4
+cruxeval_i/629,,abstain,,91.0
+cruxeval_i/399,,abstain,,86.4
+cruxeval_o/368,,abstain,,80.6
+cruxeval_o/119,ANSWER = 'VsNlYgLtAw',literal,1,130.2
+cruxeval_o/584,,abstain,,48.5
+cruxeval_i/529,,abstain,,92.3
+cruxeval_i/362,,abstain,,186.6
+cruxeval_o/529,,abstain,,105.1
+cruxeval_o/64,,abstain,,82.5
+cruxeval_o/663,,abstain,,88.0
+cruxeval_i/25,,abstain,,40.9
+cruxeval_i/461,,abstain,,30.7
+cruxeval_i/108,,abstain,,69.4
+cruxeval_o/450,,abstain,,85.3
+cruxeval_o/299,,abstain,,52.1
+cruxeval_i/62,,abstain,,63.5
+cruxeval_i/370,,abstain,,37.8
+cruxeval_i/799,ARGS = 'neqe-;ew22',monty,1,64.4
+cruxeval_i/369,ARGS = 'tuple',monty,1,231.0
+cruxeval_o/31,,abstain,,196.8
+cruxeval_o/329,ANSWER = True,literal,1,149.5
+cruxeval_i/188,,abstain,,102.9
+cruxeval_o/664,,abstain,,74.3
+cruxeval_o/186,,abstain,,62.4
+cruxeval_i/120,,abstain,,99.4
+cruxeval_o/709,,abstain,,75.5
+cruxeval_o/444,,abstain,,128.4
+cruxeval_o/695,,abstain,,146.9
+cruxeval_i/537,,abstain,,170.2
+cruxeval_o/497,,abstain,,93.6
+cruxeval_o/143,,abstain,,55.3
+cruxeval_i/416,,abstain,,106.6
+cruxeval_i/742,,abstain,,53.0
+cruxeval_o/508,,abstain,,97.1
+cruxeval_o/678,,abstain,,69.3
+cruxeval_o/215,ANSWER = ')',literal,1,80.6
+cruxeval_i/733,ARGS = 'n',monty,1,78.4
+cruxeval_o/774,,abstain,,89.7
+cruxeval_i/493,,abstain,,67.1
+cruxeval_o/536,ANSWER = 5,literal,1,89.0
+cruxeval_o/69,,abstain,,64.2
+cruxeval_i/276,,abstain,,62.2
+cruxeval_i/544,ARGS = '            tab tab tabulates',monty,1,94.0
+cruxeval_o/437,,abstain,,131.5
+cruxeval_o/779,,abstain,,112.4
+cruxeval_o/474,ANSWER = '#[)[]>[^e>\n 8',literal,1,136.8
+cruxeval_o/19,,abstain,,115.8
+cruxeval_o/23,ANSWER = 'new-medium-performing-application - XQuery 2.',literal,1,162.9
+cruxeval_o/684,,abstain,,67.4
+cruxeval_o/792,,abstain,,89.4
+cruxeval_i/570,,abstain,,82.7
+cruxeval_i/413,,abstain,,72.1
+cruxeval_o/238,,abstain,,87.6
+cruxeval_o/32,,abstain,,74.6
+cruxeval_o/113,ANSWER = '987YhnShAShD 93275yRgsgBgssHfBsFB',literal,1,559.4
+cruxeval_o/585,,abstain,,107.1
+cruxeval_i/288,,abstain,,105.0
+cruxeval_i/528,,abstain,,61.6
+cruxeval_o/242,,abstain,,97.9
+cruxeval_i/387,,abstain,,43.1
+cruxeval_o/55,,abstain,,77.6
+cruxeval_i/783,,abstain,,86.4
+cruxeval_o/330,ANSWER = ' 4 2 ',literal,1,102.0
+cruxeval_i/768,"ARGS = ('bababba', 'bababba')",monty,1,71.0
+cruxeval_i/525,,abstain,,218.7
+cruxeval_o/764,,abstain,,143.2
+cruxeval_o/63,ANSWER = 'dbtdabdahesyehu',literal,1,107.6
+cruxeval_i/566,,abstain,,129.8
+cruxeval_o/491,"ANSWER = [4, 8, 8, 5, 5, 5, 5, 5, 5, 5, 5, 5]",literal,1,220.7
+cruxeval_i/417,,abstain,,64.1
+cruxeval_i/202,,abstain,,84.0
+cruxeval_i/314,,abstain,,93.5
+cruxeval_i/466,ARGS = '-----',monty,1,123.6
+cruxeval_o/722,"ANSWER = ',WpZpPPDL/'",literal,1,193.3
+cruxeval_i/581,"ARGS = ('akoXoosn', '')",monty,1,220.0
+cruxeval_i/115,,abstain,,160.5
+cruxeval_o/72,,abstain,,85.3
+cruxeval_i/38,,abstain,,268.6
+cruxeval_o/708,,abstain,,117.9
+cruxeval_o/486,,abstain,,93.6
+cruxeval_o/371,,abstain,,119.3
+cruxeval_o/707,,abstain,,147.6
+cruxeval_i/247,ARGS = 'yes',monty,1,65.5
+cruxeval_i/131,,abstain,,179.8
+cruxeval_o/84,ANSWER = 'nwvday mefday ofmeday bdrylday',literal,1,182.8
+cruxeval_o/410,"ANSWER = [1, 1, 1, 1, 1, 1, 1, 3, -1, 1, -2, 6]",literal,1,182.8
+cruxeval_i/257,,abstain,,76.1
+cruxeval_i/700,,abstain,,43.5
+cruxeval_i/187,,abstain,,158.3
+cruxeval_i/471,,abstain,,180.2
+cruxeval_i/67,,abstain,,90.6
+cruxeval_i/686,,abstain,,90.4
+cruxeval_o/348,,abstain,,51.9
+cruxeval_i/409,,abstain,,115.0
+cruxeval_i/327,,abstain,,128.7
+cruxeval_o/460,ANSWER = 'GENERAL NAGOOR',literal,1,125.9
+cruxeval_o/435,ANSWER = '',literal,1,276.4
+cruxeval_o/187,,abstain,,107.4
+cruxeval_o/713,,abstain,,99.1
+cruxeval_o/17,ANSWER = 9,literal,1,54.1
+cruxeval_o/694,,abstain,,97.9
+cruxeval_i/717,,abstain,,145.9
+cruxeval_i/483,"ARGS = (' ', ' ')",monty,1,87.6
+cruxeval_i/49,,abstain,,112.1
+cruxeval_o/620,ANSWER = '3 i h o x m q d n   a n d   t r e l',literal,1,73.3
+cruxeval_i/512,,abstain,,48.0
+cruxeval_o/97,,abstain,,71.5
+cruxeval_o/112,,abstain,,79.4
+cruxeval_o/727,,abstain,,85.0
+cruxeval_o/312,ANSWER = 'True',literal,1,120.1
+cruxeval_i/117,,abstain,,85.6
+cruxeval_o/518,,abstain,,44.9
+cruxeval_i/311,,abstain,,61.5
+cruxeval_o/659,,abstain,,88.2
+cruxeval_i/349,,abstain,,64.6
+cruxeval_o/4,ANSWER = '           ',literal,1,60.3
+cruxeval_i/140,,abstain,,82.3
+cruxeval_o/11,,abstain,,83.1
+cruxeval_o/342,ANSWER = False,literal,1,50.9
+cruxeval_i/651,,abstain,,84.5
+cruxeval_i/295,,abstain,,70.6
+cruxeval_i/385,,abstain,,87.1
+cruxeval_i/517,,abstain,,68.6
+cruxeval_o/641,,abstain,,39.5
+cruxeval_i/588,,abstain,,37.9
+cruxeval_o/197,,abstain,,65.6
+cruxeval_i/101,,abstain,,44.2
+cruxeval_o/155,ANSWER = 'dskj\ns hj\ncdjn\nxhji\ncnn',literal,1,135.7
+cruxeval_o/376,ANSWER = 'no',literal,1,150.3
+cruxeval_o/466,ANSWER = '-----',literal,1,91.4
+cruxeval_o/559,,abstain,,56.6
+cruxeval_o/631,ANSWER = '*',literal,1,85.7
+cruxeval_o/356,"ANSWER = [2, 1]",literal,1,120.4
+cruxeval_i/397,,abstain,,53.5
+cruxeval_i/457,,abstain,,180.2
+cruxeval_o/428,ANSWER = [],literal,1,90.5
+cruxeval_i/80,,abstain,,50.0
+cruxeval_o/281,,abstain,,82.6
+cruxeval_i/360,"ARGS = ('g', 'g')",monty,1,92.2
+cruxeval_i/238,,abstain,,80.0
+cruxeval_i/4,,abstain,,126.5
+cruxeval_o/609,,abstain,,92.9
+cruxeval_i/235,,abstain,,74.3
+cruxeval_i/775,,abstain,,78.0
+cruxeval_o/328,,abstain,,83.9
+cruxeval_o/488,,abstain,,120.4
+cruxeval_i/496,,abstain,,53.7
+cruxeval_o/73,,abstain,,44.4
+cruxeval_o/300,,abstain,,86.4
+cruxeval_i/255,,abstain,,64.8
+cruxeval_o/123,,abstain,,72.7
+cruxeval_i/318,,abstain,,50.4
+cruxeval_o/762,ANSWER = 'this and cpanel',literal,1,75.7
+cruxeval_i/509,,abstain,,485.9
+cruxeval_o/40,ANSWER = 'the cow goes moo#',literal,1,101.6
+cruxeval_o/642,ANSWER = 'space',literal,1,166.3
+cruxeval_i/786,,abstain,,138.0
+cruxeval_o/92,ANSWER = False,literal,1,60.1
+cruxeval_o/537,,abstain,,96.5
+cruxeval_i/684,,abstain,,49.5
+cruxeval_i/781,,abstain,,90.4
+cruxeval_o/125,,abstain,,84.8
+cruxeval_i/735,ARGS = 'Abb',monty,1,77.6
+cruxeval_o/221,,abstain,,123.9
+cruxeval_o/192,ANSWER = '!klcd!ma:ri',literal,1,122.2
+cruxeval_o/534,,abstain,,231.0
+cruxeval_o/150,"ANSWER = [-2, 4, -4]",literal,1,148.3
+cruxeval_i/28,,abstain,,74.3
+cruxeval_i/716,,abstain,,71.3
+cruxeval_i/23,"ARGS = ('new-medium-performing-application - XQuery 2.', '')",monty,1,115.6
+cruxeval_o/422,,abstain,,132.1
+cruxeval_i/153,,abstain,,67.8
+cruxeval_o/85,,abstain,,123.9
+cruxeval_i/227,,abstain,,89.4
+cruxeval_o/377,"ANSWER = 'BYE, NO, WAY'",literal,1,64.4
+cruxeval_i/325,,abstain,,97.1
+cruxeval_o/50,,abstain,,76.0
+cruxeval_i/222,,abstain,,125.8
+cruxeval_o/46,ANSWER = 'manylettersasvszhelloman',literal,1,66.9
+cruxeval_o/116,,abstain,,115.3
+cruxeval_i/713,,abstain,,91.1
+cruxeval_o/352,ANSWER = -5,literal,1,68.2
+cruxeval_i/540,,abstain,,90.8
+cruxeval_o/120,,abstain,,82.6
+cruxeval_o/35,ANSWER = [],literal,1,111.5
+cruxeval_i/317,,abstain,,45.8
+cruxeval_o/18,,abstain,,88.8
+cruxeval_i/615,,abstain,,46.5
+cruxeval_o/322,"ANSWER = ['lsi', 's', 't', 't', 'd']",literal,1,105.2
+cruxeval_i/162,ARGS = 'СBISHOPSWIFT',monty,1,107.9
+cruxeval_o/689,,abstain,,163.0
+cruxeval_o/712,,abstain,,61.2
+cruxeval_o/464,,abstain,,92.3
+cruxeval_i/168,,abstain,,52.7
+cruxeval_o/656,,abstain,,96.5
+cruxeval_i/755,,abstain,,59.4
+cruxeval_o/660,,abstain,,107.4
+cruxeval_i/356,,abstain,,101.9
+cruxeval_i/774,,abstain,,54.4
+cruxeval_i/173,,abstain,,74.1
+cruxeval_i/759,,abstain,,85.2
+cruxeval_i/632,,abstain,,107.9
+cruxeval_i/501,,abstain,,92.6
+cruxeval_i/633,,abstain,,51.7
+cruxeval_o/775,,abstain,,97.4
+cruxeval_o/210,ANSWER = 46,literal,1,107.5
+cruxeval_i/73,,abstain,,80.0
+cruxeval_i/648,,abstain,,107.1
+cruxeval_i/7,,abstain,,129.6
+cruxeval_i/407,,abstain,,68.8
+cruxeval_i/270,,abstain,,73.5
+cruxeval_o/378,,abstain,,145.7
+cruxeval_i/225,,abstain,,42.6
+cruxeval_i/603,,abstain,,81.7
+cruxeval_o/170,,abstain,,179.5
+cruxeval_i/303,ARGS = 'mJklbn',monty,1,176.1
+cruxeval_i/542,,abstain,,100.8
+cruxeval_i/64,,abstain,,134.0
+cruxeval_o/440,,abstain,,60.8
+cruxeval_o/463,,abstain,,112.3
+cruxeval_i/763,,abstain,,52.6
+cruxeval_o/455,,abstain,,105.4
+cruxeval_o/341,,abstain,,63.6
+cruxeval_i/195,,abstain,,87.9
+cruxeval_i/410,,abstain,,92.7
+cruxeval_o/717,,abstain,,145.6
+cruxeval_o/384,,abstain,,221.9
+cruxeval_o/22,ANSWER = [0],literal,1,147.8
+cruxeval_i/210,,abstain,,87.7
+cruxeval_o/619,ANSWER = '   rock   paper   scissors  ',literal,1,45.4
+cruxeval_i/657,ARGS = 'Djhasghasgdha',monty,1,99.3
+cruxeval_o/633,,abstain,,145.1
+cruxeval_o/540,,abstain,,127.0
+cruxeval_o/759,ANSWER = [],literal,1,149.7
+cruxeval_o/165,ANSWER = True,literal,1,76.9
+cruxeval_i/706,,abstain,,112.0
+cruxeval_i/193,ARGS = '1:1',monty,1,77.8
+cruxeval_o/632,,abstain,,175.7
+cruxeval_i/548,,abstain,,82.7
+cruxeval_i/170,,abstain,,34.7
+cruxeval_o/177,,abstain,,98.1
+cruxeval_i/248,,abstain,,47.2
+cruxeval_o/277,,abstain,,69.7
+cruxeval_o/229,,abstain,,123.4
+cruxeval_o/484,,abstain,,97.5
+cruxeval_o/658,,abstain,,68.5
+cruxeval_o/339,,abstain,,72.2
+cruxeval_o/298,,abstain,,91.1
+cruxeval_o/462,,abstain,,72.1
+cruxeval_i/519,,abstain,,46.5
+cruxeval_o/374,ANSWER = ['zzzz'],literal,1,97.1
+cruxeval_o/495,,abstain,,95.7
+cruxeval_i/500,,abstain,,635.9
+cruxeval_i/609,,abstain,,94.6
+cruxeval_o/261,,abstain,,91.8
+cruxeval_i/174,,abstain,,45.4
+cruxeval_i/771,,abstain,,83.5
+cruxeval_o/141,,abstain,,51.2

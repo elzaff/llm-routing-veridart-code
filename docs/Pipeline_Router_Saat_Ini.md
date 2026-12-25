@@ -4,7 +4,7 @@
 
 ## Ringkasnya
 
-Router belajar dari hasil benchmark sebelumnya. Untuk sebuah prompt baru, router mencari task lama yang mirip, memperkirakan peluang tiap model lolos full test dan biayanya, lalu memilih model yang paling sesuai dengan aturan kualitas-biaya. Di service, pilihan saat ini **satu model langsung**. Pilihan **direct atau cascade** sudah diuji lewat replay offline, tetapi belum dijalankan berurutan oleh endpoint service.
+Layanan memilih model berdasarkan hasil soal serupa. Dalam mode proksi, klien dapat meminta satu jawaban, verifikasi bertahap (*cascade*), atau pemeriksaan kesepakatan dua draf (*DART*). **V2 dan hibrida Week 12 masih eksperimen luring.** Skor 80,17% di [laporan Week 11 dan 12](Update_Week_11_12.md) bukan kinerja endpoint.
 
 ## Gambaran alur
 
@@ -15,11 +15,14 @@ flowchart TD
     C --> D[Cari task pelatihan paling mirip]
     D --> E[Perkirakan kualitas, biaya, dan latensi tiap model]
     E --> F{Aturan pemilihan}
-    F -->|Service saat ini| G[Pilih satu model langsung]
-    G --> H[/route mengembalikan keputusan]
-    G --> I[/v1/chat/completions memanggil model jika proxy aktif]
-    E -. evaluasi offline .-> J[Bandingkan opsi model langsung dan rantai cascade]
-    J --> K[Replay hasil model yang sudah tersimpan]
+    F --> G[Pilih model awal]
+    G --> H[Kembalikan keputusan untuk route]
+    G --> I[Chat dengan proksi aktif]
+    I -->|direct| J[Kembalikan jawaban]
+    I -->|cascade atau DART| K[Periksa draf]
+    K -->|Lolos| J
+    K -->|Gagal dan ada model lain| L[Panggil model cadangan]
+    L --> J
 ```
 
 ## 1. Membuat data pengalaman router
@@ -67,7 +70,7 @@ Untuk task yang punya sample test, pipeline membuat kandidat seperti `model keci
 
 Penting: ini **replay offline atas keluaran yang sudah tersimpan**. Keluaran model kecil dan model kuat sudah dibuat pada eksperimen; replay mensimulasikan keputusan eskalasi dan menjumlahkan biayanya. Evaluasi kebijakan gabungan memprediksi kualitas dan biaya opsi model/rantai dari task tetangga, lalu memilih opsi dengan `Q − λC`. Opsi rantai hanya ditawarkan untuk jenis task yang memiliki sample test.
 
-`ExecutionVerifier` juga menyediakan fungsi pemeriksaan kandidat, tetapi alur itu belum disambungkan ke endpoint chat sebagai loop generate–test–escalate.
+Pada [Week 11](../weeks/week11_thinking_budget/README.md), eksperimen mengukur pengaruh batas token pada satu GPU. [Week 12](../weeks/week12_lightweight_routing/README.md) memakai ulang keluaran Week 10. V2 memprediksi manfaat membeli draf kedua. Router hibrida memakai aturan pemilihan model yang direvisi dari V0 dan mencoba menyelesaikan sebagian permintaan literal secara lokal. Jika alat tidak menghasilkan jawaban, router beralih ke model. Tes akhir tidak dipakai untuk memilih jawaban.
 
 ## 6. Jalur service yang tersedia
 
@@ -76,19 +79,17 @@ Perintah `serve` memuat file agregat, daftar model, dan konfigurasi, lalu memban
 - `POST /route`: mengembalikan model terpilih, alasan, perkiraan tiap model, dan penanda jika prediksi dekat dengan ambang.
 - `POST /v1/chat/completions`: memilih model. Jika service dijalankan dengan `--proxy`, backend memanggil model terpilih dan mengembalikan jawabannya. Tanpa proxy, endpoint mengembalikan stub keputusan tanpa generasi model.
 
-Service ini belum menjalankan cascade. Selain itu, endpoint chat saat ini mengambil isi **pesan terakhir** sebagai prompt; ia tidak meneruskan seluruh riwayat percakapan ke backend. Untuk integrasi chat multi-turn, perilaku ini perlu diperbaiki sebelum dipakai.
+- `GET /metrics`: menampilkan penghitung layanan, termasuk eskalasi.
+
+Endpoint chat meneruskan riwayat percakapan ke backend. Secara bawaan, `cascade` dan `dart` tidak aktif. Dengan `router.cascade`, kegagalan pemeriksaan draf dapat memicu panggilan ke model cadangan. Dengan `router.dart`, layanan meminta draf kedua dari model yang sama jika draf pertama lolos. Jika verifikasi atau kesepakatan gagal, layanan dapat memanggil model lain. Jadi, DART daring bisa memakai tiga panggilan. Batas dua panggilan hanya berlaku untuk eksperimen Week 12.
 
 ## 7. File kode yang membentuk alur ini
 
-- [`pipeline/run.py`](pipeline/run.py): menjalankan matriks task × model × pengulangan dan merekam hasil.
-- [`pipeline/evaluate.py`](pipeline/evaluate.py): merata-ratakan run, membagi fold, memilih model untuk task uji, dan menghitung metrik.
-- [`pipeline/router.py`](pipeline/router.py): embedding, tetangga, perkiraan kualitas/biaya/latensi, aturan pemilihan, dan verifier.
-- [`pipeline/extra_experiments.py`](pipeline/extra_experiments.py): replay cascade dan perbandingan kebijakan model langsung/cascade.
-- [`pipeline/service.py`](pipeline/service.py) dan [`pipeline/cli.py`](pipeline/cli.py): endpoint dan perintah untuk menjalankan service.
+- [Pengumpulan data](../pipeline/run.py) dan [evaluasi](../pipeline/evaluate.py): keluaran per ulangan, agregasi, pembagian data, dan metrik.
+- [Router kNN](../pipeline/router.py) dan [simulasi cascade](../pipeline/extra_experiments.py): estimasi kualitas serta biaya.
+- [Layanan](../pipeline/service.py) dan [CLI](../pipeline/cli.py): pemilihan model, verifikasi, dan eskalasi daring.
+- [V2](../pipeline/week12_policy.py), [aturan hibrida](../pipeline/week12_contract.py), dan [alat literal](../pipeline/week12_literal.py): kebijakan luring Week 12.
 
-## Status dan batasan sekarang
+## Batas penggunaan
 
-- **Sudah ada:** router kNN untuk memilih satu model, estimasi kualitas dan biaya, evaluasi cross-validation, serta simulasi offline cascade.
-- **Belum menjadi jalur service:** cascade online yang benar-benar memanggil model kecil, menjalankan sample test, lalu memanggil model besar bila perlu.
-- **Belum sama dengan integrasi baseline upstream:** baseline lokal ada di proyek, tetapi integrasi resmi LLMRouterBench masih merupakan pekerjaan terpisah.
-- **Perlu diingat:** perkiraan kualitas dan biaya bergantung pada kemiripan prompt serta cakupan data pelatihan. Prompt yang jauh dari contoh atau task tanpa sample test membuat cascade tidak tersedia.
+Tanpa tes fungsional, keberhasilan kompilasi belum membuktikan bahwa jawaban benar. Biaya API pada laporan merupakan simulasi harga token, bukan tagihan. Pengukuran latensi ujung ke ujung perlu dilakukan terpisah sebelum mengubah layanan.

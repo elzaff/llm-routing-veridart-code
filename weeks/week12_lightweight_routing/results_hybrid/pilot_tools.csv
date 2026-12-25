@@ -1,0 +1,41 @@
+task_id,answer,grader,passed,tool_us
+cruxeval_i/212,,abstain,,340.3
+cruxeval_o/793,ANSWER = 3,literal,1,241.0
+cruxeval_i/756,,abstain,,81.7
+cruxeval_o/606,ANSWER = 'ruamNHIB',literal,1,77.8
+cruxeval_i/621,,abstain,,56.3
+cruxeval_i/535,,abstain,,55.0
+cruxeval_i/44,ARGS = 'nzoh',monty,1,201.7
+cruxeval_i/51,,abstain,,57.8
+cruxeval_o/263,"ANSWER = ['gloss', 'banana', 'barn', 'lawn']",literal,1,162.8
+cruxeval_o/110,,abstain,,100.6
+cruxeval_i/37,,abstain,,115.6
+cruxeval_i/732,,abstain,,76.8
+cruxeval_i/167,"ARGS = ('aaQwQwQwbbQwQwQwccQwQwQwde', 'aaQwQwQwbbQwQwQwccQwQwQwde')",monty,1,148.9
+cruxeval_i/107,,abstain,,171.4
+cruxeval_i/189,,abstain,,112.8
+cruxeval_i/723,,abstain,,64.1
+cruxeval_i/146,,abstain,,63.9
+cruxeval_i/639,"ARGS = ('aa', 'ab')",monty,1,494.4
+cruxeval_i/568,ARGS = 'mhbwm',monty,1,281.9
+cruxeval_i/13,,abstain,,94.2
+cruxeval_i/96,,abstain,,44.2
+cruxeval_i/297,,abstain,,56.5
+cruxeval_i/15,,abstain,,46.5
+cruxeval_i/420,,abstain,,34.0
+cruxeval_i/669,,abstain,,64.5
+cruxeval_o/624,ANSWER = 'xllomnrpc',literal,1,135.5
+cruxeval_o/749,ANSWER = 'l \nl ',literal,1,102.1
+cruxeval_o/521,"ANSWER = [77, 9, 0, 2, 5, 77, 4, 0, 43]",literal,1,228.3
+cruxeval_o/693,,abstain,,51.2
+cruxeval_o/543,"ANSWER = '.,,,,, , منبت'",literal,1,298.1
+cruxeval_o/697,,abstain,,102.8
+cruxeval_o/662,"ANSWER = ['Angela', 'Dan', 'Dusty', 'Joe', 'Linda', 'Pete']",literal,1,82.1
+cruxeval_o/57,ANSWER = 1,literal,1,91.2
+cruxeval_o/448,ANSWER = False,literal,1,60.0
+cruxeval_o/610,,abstain,,89.3
+cruxeval_o/203,,abstain,,104.3
+cruxeval_o/527,ANSWER = '!?',literal,1,69.6
+cruxeval_o/704,ANSWER = '.',literal,1,120.9
+cruxeval_o/744,ANSWER = 'jrowdlp',literal,1,77.2
+cruxeval_o/388,,abstain,,95.1

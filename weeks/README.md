@@ -1,6 +1,6 @@
-# Weekly Research Log (Week 3 – Week 10 + Publication Plan)
+# Weekly Research Log (Week 3–12)
 
-Every research milestone is segmented chronologically below. Each week folder contains its **verified results**, **engineering & mentor notes**, **reports/slides**, and the **plan for the following week**.
+[Latest update in Indonesian](../docs/Update_Week_11_12.md) · [Word report](week12_lightweight_routing/Update_LLM_Routing_Week11_Week12.docx). The two latest experiments use different samples and answer different questions.
 
 | Week | Folder | Focus | Key Quantitative Outcome | Next-Week Pivot |
 |---|---|---|---|---|
@@ -9,11 +9,13 @@ Every research milestone is segmented chronologically below. Each week folder co
 | **Week 6** | [`week06_pilot_benchmark_540/`](week06_pilot_benchmark_540/README.md) | 300-task pilot (3,600 runs) + 774-task truncation audit | 4B beat 8B on function writing (76.0% vs 69.8%); uncovered 6.6% run variance and 31–50% algorithm truncation at 1k–3k tokens | Scale to balanced 2,433 tasks × 5 runs at 8,192 tokens |
 | **Week 7** | [`week07_main_pool_2433/`](week07_main_pool_2433/README.md) | Main pool 2,433 tasks × 3 models × 5 runs (36,495 outputs) | Truncation <3% on all non-thinking models; `router_tuned` 49.93% vs 8B 50.05% (-18% GPU); Qwen3-4B-2507 +7.28 pp over 4B-original | Add external SOTA baselines, 7-option thinking grid, coding features, cascade |
 | **Week 8** | [`week08_baselines_thinking_cascade/`](week08_baselines_thinking_cascade/README.md) | External routers, 50×3×7 thinking pilot, coding features, cascade | Task-Type-Best 50.67% (-18.9% GPU); Cascade 50.80% (-34.0% GPU, sample-test CPU $0.001/1k); **94.3% Oracle gap is within-task-type**; Ridge coding router saved 25.1% GPU at 80.0% on 50×3×7 | Build VeriDART-Code to break within-type ceiling & expand 7-option grid 50 -> 200 |
-| **Week 9–10** | [`week09_10_veridart_and_200x3x7/`](week09_10_veridart_and_200x3x7/README.md) | 114-router survey, VeriDART-Code SOTA, 200×3×7 thinking grid, API sensitivity, live service | **2,433 GPU:** VeriDART pure **52.12%** (+2.07 pp, **+22.2% saving, Gate Pass**) & **51.53%** (**+43.4% saving, Gate Pass**); ablasi CRUX-I **53.87%** (35.3% Oracle gap). **200×3×7:** VeriDART beats 8B-think (74.50%) across all 4 pricing regimes (up to **76.33%** at +21.7% Gate Pass & **75.17%** at **+52.8%** proportional API) | Execute [`next_week_publication_plan.md`](next_week_publication_plan.md) for paper submission |
+| **Week 9–10** | [VeriDART-Code](week09_10_veridart_and_200x3x7/README.md) | 114-router survey, 200×3×7 grid, API sensitivity and live service | Historical results: 52.12% on 2,433 tasks (GPU pricing); 76.33% on the balanced API pilot | Isolate token limits on one GPU |
+| **Week 11** | [Thinking budgets](week11_thinking_budget/README.md) | 40 LiveCodeBench tasks, 3 models, 3 repeats on one RTX 5090 | Extending the same generations to 24,576 tokens added 1, 3 and 5 passes for 1.7B, 4B and 8B; active time per pass increased | Test routing without generating another grid |
+| **Week 12** | [Lightweight routing](week12_lightweight_routing/README.md) | Two-call replay, model selection and a separate literal solver | 77.00% V2, 77.50% revised model-only, 80.17% tool-assisted on the reused pilot; 79.17% without MBPP test lists | Freeze rules and evaluate unseen problem groups |
 
 ---
 
 ## Navigation
 
 - Core proposal, methodology draft, bibliography, and 114-router survey: [`../docs/`](../docs/)
-- Next-week / paper publication roadmap (Week 11+): [`next_week_publication_plan.md`](next_week_publication_plan.md)
+- Validation and release roadmap: [next steps](next_week_publication_plan.md)

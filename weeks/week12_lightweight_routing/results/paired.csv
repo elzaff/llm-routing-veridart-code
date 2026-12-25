@@ -1,0 +1,4 @@
+baseline,groups,delta_pp,low_pp,high_pp
+always_8b_think,199,2.5,0.168,5.0
+veridart_balanced_g0.02,199,0.667,-1.301,2.628
+veridart_gpu_g0.02,199,2.0,-0.168,4.355

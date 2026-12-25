@@ -1,5 +1,7 @@
 # Week 9 & Week 10: VeriDART-Code SOTA, 200×3×7 Thinking Grid Expansion, and API Sensitivity
 
+> **Historical results.** The [Week 12 audit](../week12_lightweight_routing/Rencana_Week_12_VeriDART_V2.md) found that the old DS-1000 setup extractor recovered context for only 5/40 pilot problems. The dry-run results below do not establish valid verification for the other 35. See the [Week 11–12 update](../../docs/Update_Week_11_12.md) for the revised protocol.
+
 ## Objective
 1. Break the 94.3% within-task-type Oracle gap ceiling diagnosed in Week 8 by introducing **VeriDART-Code** (*Verified Draft-Agreement & Thinking-Budget Coding Router*) benchmarked against 4 SOTA pre-inference routers (`IRT-Router`, `FLARE`, `EquiRouter`, `CP-Router`) synthesized from a 114-system literature survey.
 2. Expand the 7-option thinking-budget grid 4× from `50×3×7` to **`200×3×7` (4,200 verified outputs)** on Modal GPU (`bfloat16`, frozen Week 8 protocol).
@@ -70,5 +72,5 @@
 - [`results/`](results/) — verified CSV leaderboards & model-by-type tables for both `2,433` and `200×3×7`
 - [`figures/`](figures/) — 4 publication-grade 200-DPI PNG figures
 
-## Plan for Next Week (Week 11+ — Publication Roadmap)
-See [`../next_week_publication_plan.md`](../next_week_publication_plan.md) for the complete manuscript & final-experiment roadmap.
+## Subsequent experiments
+[Week 11: token budgets](../week11_thinking_budget/README.md) · [Week 12: routing and tools](../week12_lightweight_routing/README.md) · [Validation plan](../next_week_publication_plan.md)

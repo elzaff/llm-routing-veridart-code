@@ -1,0 +1,111 @@
+{
+  "budget": {
+    "settings": {
+      "formats": [
+        "png"
+      ],
+      "dpi": 300.0,
+      "transparent": false,
+      "tiff_rgb": false,
+      "bbox_inches": null,
+      "pad_inches": 0.1,
+      "facecolor": "white",
+      "font_mode": "truetype",
+      "figure_size_inches": [
+        6.141732283464568,
+        2.0866141732283467
+      ]
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "pillow": "12.3.0"
+    },
+    "provenance": {
+      "source": "weeks/week11_thinking_budget/per_run.csv",
+      "sha256": "a9f83de6ae901a3b41659768a5ef22c6d51aa07f4bf0fd79811ae17398cf3e21",
+      "rows": [
+        [
+          "1,7B",
+          0.8333333333333304,
+          0.0,
+          2.500000000000002
+        ],
+        [
+          "4B Original",
+          2.500000000000002,
+          0.0,
+          6.666666666666665
+        ],
+        [
+          "8B",
+          4.1666666666666625,
+          0.8333333333333304,
+          8.333333333333337
+        ]
+      ],
+      "columns": [
+        "label",
+        "difference_pp",
+        "lower_pp",
+        "upper_pp"
+      ],
+      "uncertainty": "Paired percentile 95% CI; 5000 draws; seed 42; 40 tasks, 3 repeats per model",
+      "missing": "Required values must be present. No interpolation or smoothing.",
+      "destination": "Repository and mentor update; 156 mm. No journal target specified."
+    }
+  },
+  "routing": {
+    "settings": {
+      "formats": [
+        "png"
+      ],
+      "dpi": 300.0,
+      "transparent": false,
+      "tiff_rgb": false,
+      "bbox_inches": null,
+      "pad_inches": 0.1,
+      "facecolor": "white",
+      "font_mode": "truetype",
+      "figure_size_inches": [
+        6.141732283464568,
+        2.0866141732283467
+      ]
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "pillow": "12.3.0"
+    },
+    "provenance": {
+      "source": "weeks/week12_lightweight_routing/results_hybrid/paired.csv",
+      "sha256": "80b0e768577427e7afde1e6196f744d6ce5e69b987d88e3b6dedb671b316014b",
+      "rows": [
+        [
+          "Router murni",
+          0.5,
+          -0.33500837520938026,
+          1.675041876046901
+        ],
+        [
+          "Hibrida",
+          3.166666666666667,
+          1.0,
+          5.775577557755775
+        ]
+      ],
+      "columns": [
+        "label",
+        "difference_pp",
+        "lower_pp",
+        "upper_pp"
+      ],
+      "uncertainty": "Paired percentile 95% CI; 5000 draws; seed 42; 199 groups, 200 tasks, 3 repeats",
+      "missing": "Required values must be present. No interpolation or smoothing.",
+      "destination": "Repository and mentor update; 156 mm. No journal target specified."
+    }
+  },
+  "hybrid_absolute_ci_pct": [
+    75.04187604690117,
+    85.26097898734595
+  ],
+  "absolute_source": "results_hybrid/pilot_decisions.csv, hybrid, same group bootstrap"
+}
