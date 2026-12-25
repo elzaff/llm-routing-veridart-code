@@ -4,7 +4,7 @@
 
 ## Ringkasnya
 
-Layanan memilih model berdasarkan hasil soal serupa. Dalam mode proksi, klien dapat meminta satu jawaban, verifikasi bertahap (*cascade*), atau pemeriksaan kesepakatan dua draf (*DART*). **V2 dan hibrida Week 12 masih eksperimen luring.** Skor 80,17% di [laporan Week 11 dan 12](Update_Week_11_12.md) bukan kinerja endpoint.
+Layanan memilih model berdasarkan hasil soal serupa. Dalam mode proksi, klien dapat meminta satu jawaban, verifikasi bertahap (*cascade*), atau pemeriksaan kesepakatan dua draf (*DART*). **V2 dan hibrida Week 12 masih eksperimen luring.** Skor 80,17% di [laporan Week 12](Update_Week_12.md) bukan kinerja endpoint.
 
 ## Gambaran alur
 

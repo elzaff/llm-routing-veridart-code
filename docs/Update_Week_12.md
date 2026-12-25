@@ -1,29 +1,3 @@
-# Week 11 · Apakah tambahan token membantu?
-
-**Batas token yang lebih tinggi mengurangi jumlah jawaban terpotong, tetapi tambahan jawaban benar jauh lebih sedikit.** Pada Qwen3-4B Original, misalnya, jumlah keluaran terpotong turun dari 39 menjadi 17. Jumlah jawaban yang lulus seluruh tes hanya bertambah tiga.
-
-## Rancangan pengujian
-
-Ketiga model Qwen3 memakai mode *thinking* pada satu RTX 5090 dengan presisi BF16 dan ukuran batch 1. Masing-masing mengerjakan 40 soal algoritma LiveCodeBench sebanyak tiga kali. Kami menilai setiap keluaran saat mencapai 16.384 token dan setelah berlanjut hingga 24.576 token. Jika model sudah selesai sebelum batas pertama, kedua penilaian memakai jawaban yang sama. Jadi, 720 penilaian berasal dari 360 generasi.
-
-| Model | Lulus dari 120 | Terpotong dari 120 | Detik GPU per kelulusan |
-|:---|---:|---:|---:|
-| 1,7B | 48 → 49 | 44 → 10 | 268,69 → 307,87 |
-| 4B Original | 74 → 77 | 39 → 17 | 247,73 → 284,98 |
-| 8B | 71 → 76 | 43 → 15 | 330,96 → 373,33 |
-
-Setiap panah menunjukkan perubahan dari 16.384 ke 24.576 token. Waktu per kelulusan mencakup waktu aktif semua percobaan, termasuk yang gagal, tetapi tidak mencakup jeda pada mesin bersama.
-
-![Perubahan akurasi menurut model. Hanya interval 8B yang seluruhnya di atas nol.](../weeks/week11_thinking_budget/figures/budget.png)
-
-**Gambar 1.** Selisih akurasi pada batas tinggi dan rendah. Titik menunjukkan estimasi, garis menunjukkan interval kepercayaan (IK) 95%. Setiap sampel ulang mempertahankan tiga ulangan dan semua konfigurasi dari soal yang sama.
-
-## Implikasi bagi pemilihan model
-
-Pada batas tinggi, 4B lulus 77 kali dan 8B lulus 76 kali. Selisih 8B terhadap 4B sebesar −0,83 poin persentase (IK 95% −5,00 sampai +4,17). Selisih satu jawaban belum cukup untuk menyatakan 4B lebih akurat. Namun, 4B membutuhkan waktu aktif lebih sedikit per kelulusan pada kedua batas. Hasil ini terbatas pada 40 soal algoritma, bukan estimasi biaya layanan.
-
-[Sumber Week 11: pengukuran, metode, dan interval berpasangan](https://github.com/elzaff/llm-routing-veridart-code/tree/main/weeks/week11_thinking_budget)
-
 # Week 12 · Apa yang membuat skor melewati 80%?
 
 **Router hibrida lulus 481 dari 600 keputusan (80,17%). Tanpa alat bantu, router lulus 465 kali (77,50%).** Pengujian ini memakai kembali arsip Week 10 yang berisi 200 soal, tiga ulangan, dan tujuh pilihan model atau mode. Tidak ada generasi LLM baru. Hasil Week 11 tidak masuk ke perhitungan ini.
@@ -43,7 +17,7 @@ V2 meminta 26 kandidat lebih banyak daripada aturan awal V0, tanpa tambahan kelu
 
 ![Selisih akurasi terhadap V2. Interval router murni melintasi nol, sedangkan interval hibrida berada di atas nol.](../weeks/week12_lightweight_routing/figures/routing.png)
 
-**Gambar 2.** Perubahan terhadap V2 pada 199 grup asal. Kedua grafik memakai IK persentil 95% dari 5.000 sampel ulang berpasangan dengan seed 42, tanpa koreksi untuk perbandingan berganda.
+**Gambar 1.** Selisih akurasi terhadap V2 pada 199 grup asal. Titik menunjukkan estimasi, garis menunjukkan interval kepercayaan (IK) 95%. Interval dihitung dengan metode persentil dari 5.000 sampel ulang berpasangan (seed 42) tanpa koreksi untuk perbandingan berganda.
 
 Alat lokal menghitung keluaran atau mencari masukan dari potongan kode publik. Alat menjawab 17 dari 40 soal penalaran dan menyerahkan 23 lainnya kepada model. Penilai terpisah memeriksa setiap jawaban alat. Satu jawaban deterministik dipakai untuk ketiga ulangan soal yang sama.
 

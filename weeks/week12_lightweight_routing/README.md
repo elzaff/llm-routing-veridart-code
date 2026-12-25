@@ -1,6 +1,8 @@
 # Week 12 · Model routing versus tool assistance
 
-The revised **model-only** policy passed 465/600 decisions (77.50%). The **hybrid** passed 481/600 (80.17%) by solving some literal requests locally before asking an LLM. The hybrid is an exploratory follow-up, not the learned V2 policy and not a deployment. [Combined Week 11–12 report](../../docs/Update_Week_11_12.md) · [Word](Update_LLM_Routing_Week11_Week12.docx)
+The revised **model-only** policy passed 465/600 decisions (77.50%). The **hybrid** passed 481/600 (80.17%) by solving some literal requests locally before asking an LLM. The hybrid is an exploratory follow-up, not the learned V2 policy and not a deployment.
+
+[Week 12 summary in Indonesian](../../docs/Update_Week_12.md) · [Word report](Update_LLM_Routing_Week12.docx) · [Figure provenance](figures/provenance.json)
 
 ![Pilot differences versus V2. The model-only interval crosses zero; the hybrid interval is positive.](figures/routing.png)
 
@@ -20,10 +22,10 @@ The 5,000 bootstrap draws resample 199 source groups with all three repeats toge
 
 ## Reproduction
 
-To rebuild the figures and Word report, run from the repository root with Pandoc and the `scientific-visualization` skill installed. Set `SCIENTIFIC_VISUALIZATION` to its directory. The builder uses the committed CSV files, not raw prompts or GPUs. Pass `--force` only to replace the generated figures and report.
+To rebuild only this report and its chart from the committed CSVs, install Pandoc, set `SCIENTIFIC_VISUALIZATION` to the `scientific-visualization` skill directory, and run from the repository root:
 
 ```sh
-uv run --no-project --with matplotlib==3.11.2 --with python-docx --with numpy python -m pipeline.build_week11_12_docx --force
+uv run --no-project --with matplotlib==3.11.2 --with python-docx --with numpy python -m pipeline.build_week11_12_docx --week 12 --force
 ```
 
 Full replay additionally requires the frozen `tasks.jsonl`, `runs.jsonl` and `raw/` trees under `runs/week9/pilot_200x3x7/` and `runs/kurnia_modal/main/`. These raw archives are **not** in Git. Use a separate checkout to avoid replacing published timing traces. Week 11 outputs are not inputs to this replay.

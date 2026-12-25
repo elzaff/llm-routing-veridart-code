@@ -1,6 +1,6 @@
 # Validation and publication plan after Week 12
 
-**Next decision:** test frozen policies on previously unseen source groups before making a general accuracy claim. The [Week 11–12 report](../docs/Update_Week_11_12.md) distinguishes same-GPU measurements from the exploratory pilot replay. No journal or submission phase has been selected.
+**Next decision:** test frozen policies on previously unseen source groups before making a general accuracy claim. [Week 11](../docs/Update_Week_11.md) reports same-GPU measurements. [Week 12](../docs/Update_Week_12.md) reports the exploratory pilot replay. No journal or submission phase has been selected.
 
 ---
 

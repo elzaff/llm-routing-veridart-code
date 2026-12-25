@@ -1,6 +1,8 @@
 # Weekly Research Log (Week 3–12)
 
-[Latest update in Indonesian](../docs/Update_Week_11_12.md) · [Word report](week12_lightweight_routing/Update_LLM_Routing_Week11_Week12.docx). The two latest experiments use different samples and answer different questions.
+Indonesian reports:
+- Week 11: Thinking budgets · [Markdown](../docs/Update_Week_11.md) · [Word](week11_thinking_budget/Update_LLM_Routing_Week11.docx)
+- Week 12: Routing and tool assistance · [Markdown](../docs/Update_Week_12.md) · [Word](week12_lightweight_routing/Update_LLM_Routing_Week12.docx)
 
 | Week | Folder | Focus | Key Quantitative Outcome | Next-Week Pivot |
 |---|---|---|---|---|

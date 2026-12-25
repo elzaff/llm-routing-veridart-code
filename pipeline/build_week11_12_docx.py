@@ -1,4 +1,4 @@
-"""Build the Week 11–12 update from published CSVs, without inference or raw task files."""
+"""Build separate Week 11 and Week 12 reports from Markdown and published CSVs."""
 from __future__ import annotations
 
 import argparse
@@ -24,8 +24,7 @@ from . import week11_report as w11
 
 W11 = Path('weeks/week11_thinking_budget')
 W12 = Path('weeks/week12_lightweight_routing')
-SOURCE = Path('docs/Update_Week_11_12.md')
-TARGET = W12 / 'Update_LLM_Routing_Week11_Week12.docx'
+WEEKS = {11: W11, 12: W12}
 INK, BLUE = '#172B40', '#0072B2'
 
 
@@ -108,19 +107,20 @@ def chart(path, source, data, title, unit, force):
     return {key: report[key] for key in ('settings', 'versions', 'provenance')}
 
 
-def word():
-    raw = subprocess.check_output(['pandoc', SOURCE.name, '-f', 'gfm', '-t', 'docx', '-o', '-'],
-                                  cwd=SOURCE.parent)
+def word(week, target):
+    source = Path(f'docs/Update_Week_{week}.md')
+    raw = subprocess.check_output(['pandoc', source.name, '-f', 'gfm', '-t', 'docx', '-o', '-'],
+                                  cwd=source.parent)
     doc = Document(BytesIO(raw))
     section = doc.sections[0]
     section.page_width, section.page_height = Mm(210), Mm(297)
     section.left_margin = section.right_margin = Mm(25)
-    section.top_margin = section.bottom_margin = Mm(21)
+    section.top_margin = section.bottom_margin = Mm(18)
     normal = doc.styles['Normal']
     normal.font.name = 'Times New Roman'
     normal.font.size = Pt(11.5)
-    normal.paragraph_format.line_spacing = 1.12
-    normal.paragraph_format.space_after = Pt(6)
+    normal.paragraph_format.line_spacing = 1.05
+    normal.paragraph_format.space_after = Pt(5)
     for i, p in enumerate(doc.paragraphs):
         if p.style.name.startswith('Heading'):
             main = p.style.name == 'Heading 1'
@@ -132,7 +132,7 @@ def word():
                 run.font.size = Pt(17 if main else 13)
                 run.font.color.rgb = RGBColor.from_string(INK[1:])
                 run.bold = True
-        elif p.text.startswith('Gambar '):
+        elif p.text.startswith(('Gambar ', 'Penyusunan laporan dan grafik')):
             for run in p.runs:
                 run.font.size = Pt(10)
         if p._p.xpath('.//w:drawing'):
@@ -142,7 +142,7 @@ def word():
         image.width, image.height = Mm(156), Mm(53)
     for table in doc.tables:
         table.autofit = False
-        widths = (40, 34, 41, 45) if len(table.rows) == 4 else (58, 20, 29, 53)
+        widths = (40, 34, 41, 45) if week == 11 else (58, 20, 29, 53)
         for column, width in zip(table.columns, widths, strict=True):
             column.width = Mm(width)
         for i, row in enumerate(table.rows):
@@ -159,27 +159,41 @@ def word():
                         run.font.size = Pt(10)
                         run.bold = not i
     doc.core_properties.author = ''
-    doc.core_properties.title = 'VeriDART-Code | Week 11 dan 12'
-    doc.save(TARGET)
+    doc.core_properties.title = f'VeriDART-Code | Week {week}'
+    doc.save(target)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--week', type=int, choices=WEEKS, help='Build just this week (default: both)')
     parser.add_argument('--force', action='store_true')
     args = parser.parse_args()
     skill = Path(os.environ['SCIENTIFIC_VISUALIZATION'])
     sys.path[:0] = [str(skill / 'scripts'), str(skill / 'assets')]
-    manifest = W12 / 'figures/provenance.json'
-    if not args.force and (TARGET.exists() or manifest.exists()):
-        parser.error('Use --force to replace existing exports')
-    first = chart(W11 / 'figures/budget', W11 / 'per_run.csv', list(budget()),
-                  '24.576 dibanding 16.384 token  |  IK 95%', '40 tasks, 3 repeats per model', args.force)
-    second = chart(W12 / 'figures/routing', W12 / 'results_hybrid/paired.csv', list(routing()),
-                   'Router revisi dibanding V2  |  IK 95%', '199 groups, 200 tasks, 3 repeats', args.force)
-    evidence = dict(budget=first, routing=second, hybrid_absolute_ci_pct=absolute_interval(),
-                    absolute_source='results_hybrid/pilot_decisions.csv, hybrid, same group bootstrap')
-    manifest.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
-    word()
+    weeks = [args.week] if args.week else WEEKS
+    outputs = {}
+    for week in weeks:
+        folder = WEEKS[week]
+        figure = folder / 'figures' / ('budget' if week == 11 else 'routing')
+        manifest = figure.parent / 'provenance.json'
+        target = folder / f'Update_LLM_Routing_Week{week}.docx'
+        if not args.force and any(p.exists() for p in (target, manifest, figure.with_suffix('.png'))):
+            parser.error(f'Use --force to replace existing Week {week} exports')
+        outputs[week] = figure, manifest, target
+
+    for week, (figure, manifest, target) in outputs.items():
+        if week == 11:
+            evidence = dict(budget=chart(
+                figure, W11 / 'per_run.csv', list(budget()), '24.576 dibanding 16.384 token  |  IK 95%',
+                '40 tasks, 3 repeats per model', args.force))
+        else:
+            evidence = dict(
+                routing=chart(figure, W12 / 'results_hybrid/paired.csv', list(routing()),
+                              'Router revisi dibanding V2  |  IK 95%', '199 groups, 200 tasks, 3 repeats', args.force),
+                hybrid_absolute_ci_pct=absolute_interval(),
+                absolute_source='results_hybrid/pilot_decisions.csv, hybrid, same group bootstrap')
+        manifest.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
+        word(week, target)
 
 
 if __name__ == '__main__':

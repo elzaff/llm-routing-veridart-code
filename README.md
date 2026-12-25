@@ -6,7 +6,10 @@
 
 An empirical study and reproducible routing harness for **cost-efficient LLM routing on software engineering tasks** using **repeated full-test execution labels** (no LLM-as-a-judge), **realistic self-hosted GPU and API cost accounting**, and **VeriDART-Code** (*Verified Draft-Agreement & Thinking-Budget Coding Router*).
 
-> **Weeks 11–12:** [Indonesian update with figures](docs/Update_Week_11_12.md) · [Word report](weeks/week12_lightweight_routing/Update_LLM_Routing_Week11_Week12.docx) · [Research log](weeks/README.md)
+> **Indonesian reports** · [Research log](weeks/README.md)
+>
+> - Week 11: Thinking budgets · [Markdown](docs/Update_Week_11.md) · [Word](weeks/week11_thinking_budget/Update_LLM_Routing_Week11.docx)
+> - Week 12: Routing and tool assistance · [Markdown](docs/Update_Week_12.md) · [Word](weeks/week12_lightweight_routing/Update_LLM_Routing_Week12.docx)
 >
 > **80.17% is a tool-assisted pilot result, not a model-only score.** The hybrid passed 481 of 600 decisions on 200 previously studied problems. Its model-only counterpart passed 465 (77.50%). Neither policy has replaced the online service.
 
@@ -104,7 +107,7 @@ Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/mod
 │   ├── week10_eval_thinking.py                # Unified leaderboard & proportional API sensitivity
 │   ├── week11*.py                             # Paired prefix experiment and timing audit
 │   ├── week12*.py                             # Offline policies, solver, grading and replay
-│   ├── build_week11_12_docx.py                # Figures and Word update from published tables
+│   ├── build_week11_12_docx.py                # Separate figures and Word reports by week
 │   ├── configs/                               # Experiment & model pool YAML templates
 │   └── tests/                                 # Unit tests and replay guardrails
 ├── weeks/                                     # Chronological research log (Results + Notes + Next-Week Plan)

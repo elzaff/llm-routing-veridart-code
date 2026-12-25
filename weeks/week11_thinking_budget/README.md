@@ -14,6 +14,14 @@ On the same RTX 5090, raising the output cap from 16,384 to 24,576 tokens cut tr
 
 ## Inspect or reproduce
 
+[Week 11 summary in Indonesian](../../docs/Update_Week_11.md) · [Word report](Update_LLM_Routing_Week11.docx) · [Figure provenance](figures/provenance.json)
+
+To rebuild only this report and its chart from the committed CSV, install Pandoc, set `SCIENTIFIC_VISUALIZATION` to the `scientific-visualization` skill directory, and run from the repository root:
+
+```sh
+uv run --no-project --with matplotlib==3.11.2 --with python-docx --with numpy python -m pipeline.build_week11_12_docx --week 11 --force
+```
+
 - [Indonesian report and all intervals](Laporan_Week_11.md) · [720 paired observations](per_run.csv) · [Six configurations](summary.csv) · [Figure and document builder](../../pipeline/build_week11_12_docx.py).
 - [Generation driver](../../pipeline/week11.py) targets Windows, RTX 5090, CUDA PyTorch, Transformers 4.57.6, `psutil`, `nvidia-ml-py`, `requests` and Docker with `python:3.12-slim`. The frozen 40-problem input `runs/week11/tasks.jsonl` is local, not distributed. The driver checks its digest. Do not start the GPU experiment just to reproduce the figures.
 - [Weights](../../pipeline/week11_weights.py) · [Decoding](../../pipeline/week11_decode.py) · [Grading](../../pipeline/week11_grade.py) · [Statistics](../../pipeline/week11_report.py).

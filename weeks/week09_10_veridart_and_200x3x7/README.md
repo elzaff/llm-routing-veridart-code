@@ -1,6 +1,6 @@
 # Week 9 & Week 10: VeriDART-Code SOTA, 200×3×7 Thinking Grid Expansion, and API Sensitivity
 
-> **Historical results.** The [Week 12 audit](../week12_lightweight_routing/Rencana_Week_12_VeriDART_V2.md) found that the old DS-1000 setup extractor recovered context for only 5/40 pilot problems. The dry-run results below do not establish valid verification for the other 35. See the [Week 11–12 update](../../docs/Update_Week_11_12.md) for the revised protocol.
+> **Historical results.** The [Week 12 audit](../week12_lightweight_routing/Rencana_Week_12_VeriDART_V2.md) found that the old DS-1000 setup extractor recovered context for only 5/40 pilot problems. The dry-run results below do not establish valid verification for the other 35. See the [Week 12 update](../../docs/Update_Week_12.md) for the revised protocol.
 
 ## Objective
 1. Break the 94.3% within-task-type Oracle gap ceiling diagnosed in Week 8 by introducing **VeriDART-Code** (*Verified Draft-Agreement & Thinking-Budget Coding Router*) benchmarked against 4 SOTA pre-inference routers (`IRT-Router`, `FLARE`, `EquiRouter`, `CP-Router`) synthesized from a 114-system literature survey.
