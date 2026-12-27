@@ -10,8 +10,11 @@ An empirical study and reproducible routing harness for **cost-efficient LLM rou
 >
 > - Week 11: Thinking budgets · [Markdown](docs/Update_Week_11.md) · [Word](weeks/week11_thinking_budget/Update_LLM_Routing_Week11.docx)
 > - Week 12: Routing and tool assistance · [Markdown](docs/Update_Week_12.md) · [Word](weeks/week12_lightweight_routing/Update_LLM_Routing_Week12.docx)
+> - Week 13: Adaptive recovery · [Markdown](docs/Update_Week_13.md) · [Word](weeks/week13_adaptive_routing/Update_LLM_Routing_Week13.docx)
+> - Week 14: Failure-aware routing · [Markdown](docs/Update_Week_14.md) · [Word](weeks/week14_failure_routing/Update_LLM_Routing_Week14.docx)
+> - Week 15: Pure routing · [Markdown](docs/Update_Week_15.md) · [Word](weeks/week15_pure_routing/Update_LLM_Routing_Week15.docx)
 >
-> **80.17% is a tool-assisted pilot result, not a model-only score.** The hybrid passed 481 of 600 decisions on 200 previously studied problems. Its model-only counterpart passed 465 (77.50%). Neither policy has replaced the online service.
+> **The pilot measures final answers, not routing decisions in isolation.** Week 14 allowed local tools and a specialist (521/600). Week 15 Adaptive selected unmodified Qwen answers (484/600). Both replayed previously inspected data; neither result measures live service performance.
 
 ---
 
@@ -34,10 +37,14 @@ An empirical study and reproducible routing harness for **cost-efficient LLM rou
 
 ## Headline Results
 
-### Latest experiments: two different questions
+### Latest experiments
 
 - **[Week 11 — token limits](weeks/week11_thinking_budget/README.md).** On 40 LiveCodeBench problems, increasing the cap from 16,384 to 24,576 tokens reduced truncation for all three models. Across 120 paired attempts per model, 1.7B, 4B and 8B passed 1, 3 and 5 more attempts respectively. All three required more active GPU time per pass. The two cutoffs share 360 generations, not 720 independent samples.
 - **[Week 12 — offline routing](weeks/week12_lightweight_routing/README.md).** Replayed the Week 10 grid, not the Week 11 completions. Of the hybrid's 19 net additional passes over V2, 16 came from code reasoning. Without the MBPP public test list, the hybrid scored 79.17%. The 95% group-bootstrap interval for its absolute pilot score spans 75.04–85.26%. Rules were developed after inspecting this pilot.
+- **[Week 13 — adaptive recovery](weeks/week13_adaptive_routing/README.md).** Local recovery passed 494/600; three extra passes over 491 came from one disputed task. Replaying specialist responses increased the total to 500 with 31 calls or 503 with 52.
+- **[Week 14 — failure-aware routing](weeks/week14_failure_routing/README.md).** Ranking 30 specialist calls yielded 508/600 versus 500 without ranking. Removing the quota yielded 521 with 93 calls. On the separate three-mode transfer set, local argument search accounted for 552 of 665 net gains.
+- **[Week 15 — pure routing](weeks/week15_pure_routing/README.md).** Adaptive passed 484/600 against 447 for fixed 8B Thinking, saving 34.21% in allocated batch GPU cost. On Pair100 it passed 84/100 versus 78, saving 16.21% in active decoding time. Both archives informed development. Adaptive is not the default local API policy.
+  [Generalization experiments](weeks/week15_pure_routing/results/general/transfer3_summary.csv): the model-neutral profile lost 65 passes in direct transfer. With target-domain adaptation it gained 59 passes against an equally exposed baseline. Both comparisons use the same three-mode menu.
 
 | Week 10 pilot replay | Passed / 600 | Pass rate | Simulated API USD / 1,000 |
 |---|---:|---:|---:|
@@ -107,11 +114,12 @@ Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/mod
 │   ├── week10_eval_thinking.py                # Unified leaderboard & proportional API sensitivity
 │   ├── week11*.py                             # Paired prefix experiment and timing audit
 │   ├── week12*.py                             # Offline policies, solver, grading and replay
+│   ├── week13*.py                             # Conditional recovery, checks and external experiments
 │   ├── build_week11_12_docx.py                # Separate figures and Word reports by week
 │   ├── configs/                               # Experiment & model pool YAML templates
 │   └── tests/                                 # Unit tests and replay guardrails
 ├── weeks/                                     # Chronological research log (Results + Notes + Next-Week Plan)
-│   ├── README.md                              # Week 3 through Week 12
+│   ├── README.md                              # Week 3 through Week 15
 │   ├── week03_literature_and_proposal/        # Literature review & problem framing
 │   ├── week04_05_prototype_and_calibration/   # Initial prototype, calibration, mentor feedback
 │   ├── week06_pilot_benchmark_540/            # First real 300-task pilot & truncation audit
@@ -120,6 +128,9 @@ Configured in [`pipeline/configs/models_balanced_api.yaml`](pipeline/configs/mod
 │   ├── week09_10_veridart_and_200x3x7/        # VeriDART-Code SOTA, 200x3x7 expansion, figures & CSVs
 │   ├── week11_thinking_budget/                # Same-GPU measurements and paired intervals
 │   ├── week12_lightweight_routing/            # V2, model-only and hybrid results
+│   ├── week13_adaptive_routing/               # V3, transfer and SWE replay
+│   ├── week14_failure_routing/                # Failure signals, execution and quotas
+│   ├── week15_pure_routing/                   # Pure routing policies and local API
 │   └── next_week_publication_plan.md          # Validation and release roadmap
 ├── docs/                                      # Proposal, methodology draft, bibliography, 114-router survey
 ├── data/                                      # Benchmark download scripts (raw files gitignored)

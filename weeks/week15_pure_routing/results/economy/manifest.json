@@ -1,0 +1,692 @@
+{
+  "pair_run": "938cd07f2d5ab033caef823335403302a2f7785f4e46f5dc0046f852a3dabba2",
+  "policy": {
+    "week15_economy": "308fbd6d153e496e925ef46df785e3428c7e5c408e3cf96bb3ec3c28f9cee3b0",
+    "week15_guarded": "212553405ac6c992368fd9cb3d46862772b668238dd9b1d970b2cb1aa311224b",
+    "week15_anchor": "15439e1391d716d10a47eebbddb4f01e2ef1e8900020c8a5feb1178cf1762779"
+  },
+  "blind": [
+    {
+      "task_id": "blind24/parse_label_pairs",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Parse an encoded string of label assignments. Separate assignments at unescaped `;`, and split each assignment at its first unescaped `=`. Any further `=` in the same assignment is part of its value. A backslash escapes only `;`, `=`, or another backslash; include the escaped character literally in the key or value. Return a list of (key, value) tuples in input order, preserving repeated keys and all whitespace. An empty input returns an empty list. Return None if any assignment lacks a separator, has an empty key, or contains an invalid escape (including a dangling backslash). Values may be empty.",
+      "description": "Parse an encoded string of label assignments. Separate assignments at unescaped `;`, and split each assignment at its first unescaped `=`. Any further `=` in the same assignment is part of its value. A backslash escapes only `;`, `=`, or another backslash; include the escaped character literally in the key or value. Return a list of (key, value) tuples in input order, preserving repeated keys and all whitespace. An empty input returns an empty list. Return None if any assignment lacks a separator, has an empty key, or contains an invalid escape (including a dangling backslash). Values may be empty.",
+      "signature": "def parse_label_pairs(text):",
+      "examples": "assert parse_label_pairs('zone=east;active=yes') == [('zone', 'east'), ('active', 'yes')]",
+      "sample_tests": [
+        "assert parse_label_pairs('zone=east;active=yes') == [('zone', 'east'), ('active', 'yes')]"
+      ],
+      "tests": [
+        "assert parse_label_pairs('display\\\\=name=South\\\\; West;path=logs\\\\\\\\day;expr=x=y') == [('display=name', 'South; West'), ('path', 'logs\\\\day'), ('expr', 'x=y')]",
+        "assert parse_label_pairs('\u043a\u043b\u044e\u0447=; \u043a\u043b\u044e\u0447 = 1 ;\u043a\u043b\u044e\u0447=last') == [('\u043a\u043b\u044e\u0447', ''), (' \u043a\u043b\u044e\u0447 ', ' 1 '), ('\u043a\u043b\u044e\u0447', 'last')]",
+        "assert parse_label_pairs('') == []",
+        "assert parse_label_pairs('ok=1;missing') == None",
+        "assert parse_label_pairs('ok=1;=empty-key') == None",
+        "assert parse_label_pairs('ok=1;') == None",
+        "assert parse_label_pairs('unknown=\\\\q') == None",
+        "assert parse_label_pairs('bad=end\\\\') == None"
+      ],
+      "reference_solution": "def parse_label_pairs(text):\n    if not text:\n        return []\n    pairs = []\n    key = None\n    part = []\n    escaped = False\n    for char in text:\n        if escaped:\n            if char not in ';=\\\\':\n                return None\n            part.append(char)\n            escaped = False\n        elif char == '\\\\':\n            escaped = True\n        elif char == '=' and key is None:\n            key = ''.join(part)\n            if not key:\n                return None\n            part.clear()\n        elif char == ';':\n            if key is None:\n                return None\n            pairs.append((key, ''.join(part)))\n            key = None\n            part.clear()\n        else:\n            part.append(char)\n    if escaped or key is None:\n        return None\n    pairs.append((key, ''.join(part)))\n    return pairs",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/format_binary_quota",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Format a nonnegative integer byte count smaller than 1024**4. Below 1024, return the integer followed by ` B`. Otherwise choose the largest of KiB (1024 bytes), MiB (1024**2 bytes), and GiB (1024**3 bytes) that does not exceed the byte count. Express the count in that unit with exactly one decimal place, rounding ties up, followed by one space and the unit name. Choose the unit before rounding; do not promote a rounded 1024.0 to the next unit.",
+      "description": "Format a nonnegative integer byte count smaller than 1024**4. Below 1024, return the integer followed by ` B`. Otherwise choose the largest of KiB (1024 bytes), MiB (1024**2 bytes), and GiB (1024**3 bytes) that does not exceed the byte count. Express the count in that unit with exactly one decimal place, rounding ties up, followed by one space and the unit name. Choose the unit before rounding; do not promote a rounded 1024.0 to the next unit.",
+      "signature": "def format_binary_quota(byte_count):",
+      "examples": "assert format_binary_quota(2048) == '2.0 KiB'",
+      "sample_tests": [
+        "assert format_binary_quota(2048) == '2.0 KiB'"
+      ],
+      "tests": [
+        "assert format_binary_quota(0) == '0 B'",
+        "assert format_binary_quota(1023) == '1023 B'",
+        "assert format_binary_quota(1024) == '1.0 KiB'",
+        "assert format_binary_quota(1280) == '1.3 KiB'",
+        "assert format_binary_quota(1048575) == '1024.0 KiB'",
+        "assert format_binary_quota(1048576) == '1.0 MiB'",
+        "assert format_binary_quota(1342177279) == '1.2 GiB'",
+        "assert format_binary_quota(1099511627775) == '1024.0 GiB'"
+      ],
+      "reference_solution": "def format_binary_quota(byte_count):\n    if byte_count < 1024:\n        return f'{byte_count} B'\n    for unit, size in (('GiB', 1024**3), ('MiB', 1024**2), ('KiB', 1024)):\n        if byte_count >= size:\n            tenths = (byte_count * 10 + size // 2) // size\n            return f'{tenths // 10}.{tenths % 10} {unit}'",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/replay_tab_history",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Replay browser tab events starting with no history. Events are (action, argument) tuples: `visit` and `replace` take a URL string; `back` and `forward` take a nonnegative integer step count. A visit drops all entries after the current one, then appends a new current entry (even for the same URL). Replace updates the current entry without dropping forward history, or creates the first entry if history is empty. Back and forward move the cursor without changing history, clamping to the first or last entry, and do nothing when empty. Return (list of URLs in history order, zero-based cursor or -1 if empty).",
+      "description": "Replay browser tab events starting with no history. Events are (action, argument) tuples: `visit` and `replace` take a URL string; `back` and `forward` take a nonnegative integer step count. A visit drops all entries after the current one, then appends a new current entry (even for the same URL). Replace updates the current entry without dropping forward history, or creates the first entry if history is empty. Back and forward move the cursor without changing history, clamping to the first or last entry, and do nothing when empty. Return (list of URLs in history order, zero-based cursor or -1 if empty).",
+      "signature": "def replay_tab_history(events):",
+      "examples": "assert replay_tab_history([('visit', '/home'), ('visit', '/orders'), ('back', 1)]) == (['/home', '/orders'], 0)",
+      "sample_tests": [
+        "assert replay_tab_history([('visit', '/home'), ('visit', '/orders'), ('back', 1)]) == (['/home', '/orders'], 0)"
+      ],
+      "tests": [
+        "assert replay_tab_history([]) == ([], -1)",
+        "assert replay_tab_history([('back', 4), ('forward', 1)]) == ([], -1)",
+        "assert replay_tab_history([('replace', '/start'), ('visit', '/a'), ('visit', '/a')]) == (['/start', '/a', '/a'], 2)",
+        "assert replay_tab_history([('visit', 'a'), ('visit', 'b'), ('visit', 'c'), ('back', 2), ('replace', 'x'), ('forward', 1)]) == (['x', 'b', 'c'], 1)",
+        "assert replay_tab_history([('visit', 'a'), ('visit', 'b'), ('visit', 'c'), ('back', 99), ('visit', 'd'), ('forward', 9)]) == (['a', 'd'], 1)",
+        "assert replay_tab_history([('visit', 'a'), ('visit', 'b'), ('back', 1), ('forward', 0)]) == (['a', 'b'], 0)"
+      ],
+      "reference_solution": "def replay_tab_history(events):\n    history = []\n    cursor = -1\n    for action, argument in events:\n        if action == 'visit' or (action == 'replace' and cursor == -1):\n            cursor += 1\n            del history[cursor:]\n            history.append(argument)\n        elif action == 'replace':\n            history[cursor] = argument\n        elif cursor != -1:\n            if action == 'back':\n                cursor = max(0, cursor - argument)\n            else:\n                cursor = min(len(history) - 1, cursor + argument)\n    return history, cursor",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/resolve_locale_variant",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Select a supported locale. Requested and supported are lists of nonempty locale tags with nonempty ASCII alphanumeric subtags separated by hyphens or underscores. For matching only, lowercase tags and replace underscores with hyphens. For each requested tag in order, try its full normalized tag first, then repeatedly remove its rightmost subtag and separator until it matches or has no subtags left. Return the original spelling of the first supported entry matching that candidate. Do not match a longer supported tag by prefix alone. If all requests fail, return default unchanged, even if it is not supported.",
+      "description": "Select a supported locale. Requested and supported are lists of nonempty locale tags with nonempty ASCII alphanumeric subtags separated by hyphens or underscores. For matching only, lowercase tags and replace underscores with hyphens. For each requested tag in order, try its full normalized tag first, then repeatedly remove its rightmost subtag and separator until it matches or has no subtags left. Return the original spelling of the first supported entry matching that candidate. Do not match a longer supported tag by prefix alone. If all requests fail, return default unchanged, even if it is not supported.",
+      "signature": "def resolve_locale_variant(requested, supported, default):",
+      "examples": "assert resolve_locale_variant(['fr-CA', 'en'], ['en', 'fr'], 'en') == 'fr'",
+      "sample_tests": [
+        "assert resolve_locale_variant(['fr-CA', 'en'], ['en', 'fr'], 'en') == 'fr'"
+      ],
+      "tests": [
+        "assert resolve_locale_variant(['ZH_hant_tw'], ['zh', 'zh_Hant', 'zh-hant-TW'], 'en') == 'zh-hant-TW'",
+        "assert resolve_locale_variant(['zh-hant-HK', 'en'], ['en', 'ZH_HANT', 'zh'], None) == 'ZH_HANT'",
+        "assert resolve_locale_variant(['es'], ['es-419', 'ES_mx'], 'fallback') == 'fallback'",
+        "assert resolve_locale_variant(['pt-br'], ['PT_BR', 'pt-BR'], None) == 'PT_BR'",
+        "assert resolve_locale_variant([], ['en'], 'fr') == 'fr'",
+        "assert resolve_locale_variant(['de-de', 'de'], [], None) == None",
+        "assert resolve_locale_variant(['it-IT', 'EN-us'], ['en', 'en_US'], 'it') == 'en_US'"
+      ],
+      "reference_solution": "def resolve_locale_variant(requested, supported, default):\n    available = {}\n    for locale in supported:\n        available.setdefault(locale.lower().replace('_', '-'), locale)\n    for locale in requested:\n        candidate = locale.lower().replace('_', '-')\n        while candidate:\n            if candidate in available:\n                return available[candidate]\n            candidate = candidate.rpartition('-')[0]\n    return default",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/reconcile_feature_settings",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Merge a list of settings dictionaries in order, starting with an empty dictionary. All keys are strings. At any dictionary level, None deletes its key (or does nothing if absent). A dictionary value merges recursively with an existing dictionary at that key; otherwise merge it into a new empty dictionary, replacing any old value. Other values (strings, integers, booleans, and lists of scalars) replace the previous value wholesale. None inside a list is ordinary data. Keep empty dictionaries, and do not mutate any input.",
+      "description": "Merge a list of settings dictionaries in order, starting with an empty dictionary. All keys are strings. At any dictionary level, None deletes its key (or does nothing if absent). A dictionary value merges recursively with an existing dictionary at that key; otherwise merge it into a new empty dictionary, replacing any old value. Other values (strings, integers, booleans, and lists of scalars) replace the previous value wholesale. None inside a list is ordinary data. Keep empty dictionaries, and do not mutate any input.",
+      "signature": "def reconcile_feature_settings(layers):",
+      "examples": "assert reconcile_feature_settings([{'theme': 'light', 'nav': {'compact': False, 'pins': ['home']}}, {'nav': {'compact': True}, 'theme': 'dark'}]) == {'theme': 'dark', 'nav': {'compact': True, 'pins': ['home']}}",
+      "sample_tests": [
+        "assert reconcile_feature_settings([{'theme': 'light', 'nav': {'compact': False, 'pins': ['home']}}, {'nav': {'compact': True}, 'theme': 'dark'}]) == {'theme': 'dark', 'nav': {'compact': True, 'pins': ['home']}}"
+      ],
+      "tests": [
+        "assert reconcile_feature_settings([]) == {}",
+        "assert reconcile_feature_settings([{'extra': None, 'nested': {'absent': None}, 'empty': {}}]) == {'nested': {}, 'empty': {}}",
+        "assert reconcile_feature_settings([{'a': {'old': 1, 'keep': 2}}, {'a': {'old': None}}]) == {'a': {'keep': 2}}",
+        "assert reconcile_feature_settings([{'a': {'stale': 1}}, {'a': 0}, {'a': {'fresh': 2}}]) == {'a': {'fresh': 2}}",
+        "assert reconcile_feature_settings([{'a': {'k': 1}}, {'a': None}, {'a': {'r': 2}}]) == {'a': {'r': 2}}",
+        "assert reconcile_feature_settings([{'flags': [1, 2], 'mode': True}, {'flags': [None, 3], 'mode': False}]) == {'flags': [None, 3], 'mode': False}",
+        "assert reconcile_feature_settings([{'a': {'leaf': {'value': 1}}}, {'a': {'leaf': {}}}, {'a': {'leaf': {'value': None}}}]) == {'a': {'leaf': {}}}"
+      ],
+      "reference_solution": "def reconcile_feature_settings(layers):\n    def apply(target, layer):\n        for key, value in layer.items():\n            if value is None:\n                target.pop(key, None)\n            elif isinstance(value, dict):\n                current = target.get(key)\n                if not isinstance(current, dict):\n                    current = target[key] = {}\n                apply(current, value)\n            else:\n                target[key] = value\n\n    result = {}\n    for layer in layers:\n        apply(result, layer)\n    return result",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/resolve_batch_outcomes",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Request IDs are strings. Each reply is an (ID, integer HTTP status, string payload) tuple, and replies are in arrival order. For each requested ID, choose its first reply with status 200 through 299 inclusive; if none succeeded, choose its last reply. Return one (ID, status, payload) tuple per entry in request_ids, in the same order and with duplicates preserved. Use (ID, None, None) when no reply exists. Replies for IDs not requested do not produce output rows.",
+      "description": "Request IDs are strings. Each reply is an (ID, integer HTTP status, string payload) tuple, and replies are in arrival order. For each requested ID, choose its first reply with status 200 through 299 inclusive; if none succeeded, choose its last reply. Return one (ID, status, payload) tuple per entry in request_ids, in the same order and with duplicates preserved. Use (ID, None, None) when no reply exists. Replies for IDs not requested do not produce output rows.",
+      "signature": "def resolve_batch_outcomes(request_ids, replies):",
+      "examples": "assert resolve_batch_outcomes(['b', 'a'], [('a', 200, 'alpha'), ('b', 404, 'missing')]) == [('b', 404, 'missing'), ('a', 200, 'alpha')]",
+      "sample_tests": [
+        "assert resolve_batch_outcomes(['b', 'a'], [('a', 200, 'alpha'), ('b', 404, 'missing')]) == [('b', 404, 'missing'), ('a', 200, 'alpha')]"
+      ],
+      "tests": [
+        "assert resolve_batch_outcomes(['x', 'y', 'x'], [('x', 500, 'retry'), ('x', 299, 'first success'), ('x', 200, 'later success'), ('x', 503, 'later failure')]) == [('x', 299, 'first success'), ('y', None, None), ('x', 299, 'first success')]",
+        "assert resolve_batch_outcomes(['a', 'b'], [('a', 199, 'pending'), ('b', 300, 'redirect'), ('a', 300, 'redirect'), ('b', 200, '')]) == [('a', 300, 'redirect'), ('b', 200, '')]",
+        "assert resolve_batch_outcomes([], [('unused', 200, 'nothing')]) == []",
+        "assert resolve_batch_outcomes(['a', 'a', 'b'], []) == [('a', None, None), ('a', None, None), ('b', None, None)]",
+        "assert resolve_batch_outcomes(['x'], [('other', 200, 'ignore'), ('x', 429, 'slow'), ('x', 404, 'last')]) == [('x', 404, 'last')]",
+        "assert resolve_batch_outcomes(['z'], [('z', 204, ''), ('z', 200, 'replacement')]) == [('z', 204, '')]"
+      ],
+      "reference_solution": "def resolve_batch_outcomes(request_ids, replies):\n    selected = {}\n    for request_id, status, payload in replies:\n        previous = selected.get(request_id)\n        if previous is None or not 200 <= previous[0] <= 299:\n            selected[request_id] = status, payload\n    return [(request_id, *selected.get(request_id, (None, None))) for request_id in request_ids]",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/allocate_receipt_discount",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Allocate an integer discount in cents across receipt lines. Line amounts are nonnegative integers in cents, and the discount is between zero and the sum of the amounts inclusive. Return one integer per line, in input order. First assign each line the floor of its exact proportional share (discount times line amount divided by total). Then give one cent each to as many lines as needed to exhaust the discount, largest fractional remainder first, breaking ties by earlier input position. If the total is zero, return zero for each line.",
+      "description": "Allocate an integer discount in cents across receipt lines. Line amounts are nonnegative integers in cents, and the discount is between zero and the sum of the amounts inclusive. Return one integer per line, in input order. First assign each line the floor of its exact proportional share (discount times line amount divided by total). Then give one cent each to as many lines as needed to exhaust the discount, largest fractional remainder first, breaking ties by earlier input position. If the total is zero, return zero for each line.",
+      "signature": "def allocate_receipt_discount(line_amounts, discount_cents):",
+      "examples": "assert allocate_receipt_discount([100, 200, 300], 10) == [2, 3, 5]",
+      "sample_tests": [
+        "assert allocate_receipt_discount([100, 200, 300], 10) == [2, 3, 5]"
+      ],
+      "tests": [
+        "assert allocate_receipt_discount([], 0) == []",
+        "assert allocate_receipt_discount([0, 0, 0], 0) == [0, 0, 0]",
+        "assert allocate_receipt_discount([50, 50, 50], 2) == [1, 1, 0]",
+        "assert allocate_receipt_discount([1, 3, 2], 2) == [0, 1, 1]",
+        "assert allocate_receipt_discount([0, 75, 0, 25], 100) == [0, 75, 0, 25]",
+        "assert allocate_receipt_discount([1000000000000000000, 1000000000000000001, 0], 1) == [0, 1, 0]",
+        "assert allocate_receipt_discount([4, 0, 0, 6], 3) == [1, 0, 0, 2]"
+      ],
+      "reference_solution": "def allocate_receipt_discount(line_amounts, discount_cents):\n    if discount_cents == 0:\n        return [0] * len(line_amounts)\n    total = sum(line_amounts)\n    shares = []\n    remainders = []\n    for amount in line_amounts:\n        share, remainder = divmod(amount * discount_cents, total)\n        shares.append(share)\n        remainders.append(remainder)\n    left = discount_cents - sum(shares)\n    if left:\n        order = sorted(range(len(shares)), key=remainders.__getitem__, reverse=True)\n        for position in range(left):\n            shares[order[position]] += 1\n    return shares",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/route_topic_events",
+      "dataset": "blind24",
+      "task_type": "function_writing",
+      "prompt": "Route message topics through an ordered list of (pattern, destination) pairs. Topics and patterns consist of nonempty dot-separated segments. Matching is case-sensitive. A literal segment matches itself, `*` matches exactly one segment, and `#` matches zero or more trailing segments. `#` is allowed only as the final pattern segment. Topics have no wildcards. Return one list of matching destinations per topic in input order. Within each list, use route order and include each destination only once, at its first matching route.",
+      "description": "Route message topics through an ordered list of (pattern, destination) pairs. Topics and patterns consist of nonempty dot-separated segments. Matching is case-sensitive. A literal segment matches itself, `*` matches exactly one segment, and `#` matches zero or more trailing segments. `#` is allowed only as the final pattern segment. Topics have no wildcards. Return one list of matching destinations per topic in input order. Within each list, use route order and include each destination only once, at its first matching route.",
+      "signature": "def route_topic_events(routes, topics):",
+      "examples": "assert route_topic_events([('orders.*', 'ops'), ('orders.paid', 'billing')], ['orders.paid', 'orders.shipped']) == [['ops', 'billing'], ['ops']]",
+      "sample_tests": [
+        "assert route_topic_events([('orders.*', 'ops'), ('orders.paid', 'billing')], ['orders.paid', 'orders.shipped']) == [['ops', 'billing'], ['ops']]"
+      ],
+      "tests": [
+        "assert route_topic_events([('logs.#', 'storage'), ('logs.*', 'live')], ['logs', 'logs.app', 'logs.app.error']) == [['storage'], ['storage', 'live'], ['storage']]",
+        "assert route_topic_events([('a.*.c', 'first'), ('a.#', 'second'), ('#', 'first')], ['a.b.c', 'a.c', 'x']) == [['first', 'second'], ['second', 'first'], ['first']]",
+        "assert route_topic_events([('x', 'EXACT'), ('#', 'all'), ('X', 'upper')], ['X', 'x', 'x.y', 'x']) == [['all', 'upper'], ['EXACT', 'all'], ['all'], ['EXACT', 'all']]",
+        "assert route_topic_events([('*.#', 'rooted'), ('*', 'single')], ['x', 'x.y.z']) == [['rooted', 'single'], ['rooted']]",
+        "assert route_topic_events([], ['topic']) == [[]]",
+        "assert route_topic_events([('#', 'all')], []) == []"
+      ],
+      "reference_solution": "def route_topic_events(routes, topics):\n    parsed_routes = []\n    for pattern, destination in routes:\n        parts = pattern.split('.')\n        subtree = parts[-1] == '#'\n        if subtree:\n            parts.pop()\n        parsed_routes.append((parts, subtree, destination))\n    deliveries = []\n    for topic in topics:\n        segments = topic.split('.')\n        recipients = {}\n        for parts, subtree, destination in parsed_routes:\n            count = len(parts)\n            if len(segments) < count or (not subtree and len(segments) != count):\n                continue\n            if all(part == '*' or part == segment for part, segment in zip(parts, segments)):\n                recipients[destination] = None\n        deliveries.append(list(recipients))\n    return deliveries",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/collect_alert_page",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `collect_alert_page` below has a bug. Return the complete corrected function. Each alert is an (integer ID, muted boolean) tuple, sorted by strictly increasing ID. Return up to limit unmuted alert IDs in input order, including only IDs strictly greater than after. If after is None, use no lower bound. The cursor need not be an existing ID. Muted alerts do not use a slot. The limit is a nonnegative integer.\n\n```python\ndef collect_alert_page(alerts, after, limit):\n    candidates = [(alert_id, muted) for alert_id, muted in alerts\n                  if after is None or alert_id > after]\n    return [alert_id for alert_id, muted in candidates[:limit] if not muted]\n```",
+      "description": "The function `collect_alert_page` below has a bug. Return the complete corrected function. Each alert is an (integer ID, muted boolean) tuple, sorted by strictly increasing ID. Return up to limit unmuted alert IDs in input order, including only IDs strictly greater than after. If after is None, use no lower bound. The cursor need not be an existing ID. Muted alerts do not use a slot. The limit is a nonnegative integer.\n\n```python\ndef collect_alert_page(alerts, after, limit):\n    candidates = [(alert_id, muted) for alert_id, muted in alerts\n                  if after is None or alert_id > after]\n    return [alert_id for alert_id, muted in candidates[:limit] if not muted]\n```",
+      "signature": "",
+      "examples": "assert collect_alert_page([(10, False), (20, False), (30, False)], 10, 1) == [20]",
+      "sample_tests": [
+        "assert collect_alert_page([(10, False), (20, False), (30, False)], 10, 1) == [20]"
+      ],
+      "tests": [
+        "assert collect_alert_page([(10, False), (20, True), (30, True), (40, False), (50, False)], 10, 2) == [40, 50]",
+        "assert collect_alert_page([(1, True), (2, False), (3, False)], None, 1) == [2]",
+        "assert collect_alert_page([(1, False), (4, False), (8, True)], 2, 5) == [4]",
+        "assert collect_alert_page([(0, False), (1, False)], 0, 0) == []",
+        "assert collect_alert_page([(0, True), (1, True)], None, 4) == []",
+        "assert collect_alert_page([], None, 3) == []",
+        "assert collect_alert_page([(0, False), (1, False)], 1, 5) == []"
+      ],
+      "reference_solution": "def collect_alert_page(alerts, after, limit):\n    page = []\n    for alert_id, muted in alerts:\n        if len(page) == limit:\n            break\n        if not muted and (after is None or alert_id > after):\n            page.append(alert_id)\n    return page",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/rename_metric_labels",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `rename_metric_labels` below has a bug. Return the complete corrected function. Return a new list of metric labels, applying a dictionary of old label to new label. Labels are strings. Apply renames simultaneously: look up each original label once, leave it unchanged if it is absent from renames, and do not look up its replacement. Preserve order and duplicate entries; different labels may have the same new label.\n\n```python\ndef rename_metric_labels(labels, renames):\n    result = list(labels)\n    for old, new in renames.items():\n        result = [new if label == old else label for label in result]\n    return result\n```",
+      "description": "The function `rename_metric_labels` below has a bug. Return the complete corrected function. Return a new list of metric labels, applying a dictionary of old label to new label. Labels are strings. Apply renames simultaneously: look up each original label once, leave it unchanged if it is absent from renames, and do not look up its replacement. Preserve order and duplicate entries; different labels may have the same new label.\n\n```python\ndef rename_metric_labels(labels, renames):\n    result = list(labels)\n    for old, new in renames.items():\n        result = [new if label == old else label for label in result]\n    return result\n```",
+      "signature": "",
+      "examples": "assert rename_metric_labels(['requests', 'latency', 'errors'], {'requests': 'requests_total', 'errors': 'errors_total'}) == ['requests_total', 'latency', 'errors_total']",
+      "sample_tests": [
+        "assert rename_metric_labels(['requests', 'latency', 'errors'], {'requests': 'requests_total', 'errors': 'errors_total'}) == ['requests_total', 'latency', 'errors_total']"
+      ],
+      "tests": [
+        "assert rename_metric_labels(['old', 'new', 'live', 'old'], {'old': 'new', 'new': 'live'}) == ['new', 'live', 'live', 'new']",
+        "assert rename_metric_labels(['red', 'blue', 'red'], {'red': 'blue', 'blue': 'red'}) == ['blue', 'red', 'blue']",
+        "assert rename_metric_labels(['a', 'c', 'b'], {'b': 'a', 'a': 'c'}) == ['c', 'c', 'a']",
+        "assert rename_metric_labels(['x', 'y'], {'x': '', 'y': ''}) == ['', '']",
+        "assert rename_metric_labels(['lonely'], {}) == ['lonely']",
+        "assert rename_metric_labels([], {'unused': 'still-unused'}) == []"
+      ],
+      "reference_solution": "def rename_metric_labels(labels, renames):\n    return [renames.get(label, label) for label in labels]",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/read_csv_column",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `read_csv_column` below has a bug. Return the complete corrected function. Return all values for a named column from a CSV string, in row order, as strings. Use ordinary comma-delimited CSV: double quotes can surround a field containing commas or line breaks, and two double quotes inside a quoted field represent one quote. Row endings are LF or CRLF, and embedded line breaks must be preserved as written. The first row is the header, with unique nonempty names matched exactly. The input is well formed with the same number of fields in every row. Preserve empty field values; return an empty list if there is no header, no matching column, or no data row.\n\n```python\ndef read_csv_column(text, field):\n    rows = [line.split(',') for line in text.splitlines()]\n    if not rows or field not in rows[0]:\n        return []\n    index = rows[0].index(field)\n    return [row[index] for row in rows[1:]]\n```",
+      "description": "The function `read_csv_column` below has a bug. Return the complete corrected function. Return all values for a named column from a CSV string, in row order, as strings. Use ordinary comma-delimited CSV: double quotes can surround a field containing commas or line breaks, and two double quotes inside a quoted field represent one quote. Row endings are LF or CRLF, and embedded line breaks must be preserved as written. The first row is the header, with unique nonempty names matched exactly. The input is well formed with the same number of fields in every row. Preserve empty field values; return an empty list if there is no header, no matching column, or no data row.\n\n```python\ndef read_csv_column(text, field):\n    rows = [line.split(',') for line in text.splitlines()]\n    if not rows or field not in rows[0]:\n        return []\n    index = rows[0].index(field)\n    return [row[index] for row in rows[1:]]\n```",
+      "signature": "",
+      "examples": "assert read_csv_column('name,city\\nAlex,Leeds\\nMorgan,York', 'city') == ['Leeds', 'York']",
+      "sample_tests": [
+        "assert read_csv_column('name,city\\nAlex,Leeds\\nMorgan,York', 'city') == ['Leeds', 'York']"
+      ],
+      "tests": [
+        "assert read_csv_column('id,note,status\\r\\n1,\"a,b\",open\\r\\n2,\"a\"\"b\",closed\\r\\n', 'note') == ['a,b', 'a\"b']",
+        "assert read_csv_column('id,note,label\\r\\n1,\"line one\\r\\nline two\",done\\r\\n2,,pending\\r\\n', 'note') == ['line one\\r\\nline two', '']",
+        "assert read_csv_column('\"first,last\",city\\n\"Ng,Ada\",Paris\\n', 'first,last') == ['Ng,Ada']",
+        "assert read_csv_column('Name,note\\nAda,\\n', 'Name') == ['Ada']",
+        "assert read_csv_column('Name,note\\nAda,\\n', 'name') == []",
+        "assert read_csv_column('id,note\\r\\n', 'note') == []",
+        "assert read_csv_column('', 'name') == []"
+      ],
+      "reference_solution": "def read_csv_column(text, field):\n    import csv\n    import io\n\n    rows = csv.reader(io.StringIO(text, newline=''))\n    header = next(rows, [])\n    if field not in header:\n        return []\n    index = header.index(field)\n    return [row[index] for row in rows]",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/keep_recent_device_events",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `keep_recent_device_events` below has a bug. Return the complete corrected function. Events is a list of (device ID, message) tuples (both strings), in chronological order from oldest to newest. Keep up to the last per_device events for each device, then return the retained tuples in their original global order, not grouped by device. Treat equal tuples as separate events based on position. The limit per_device is a nonnegative integer; zero returns an empty list.\n\n```python\ndef keep_recent_device_events(events, per_device):\n    if per_device == 0:\n        return []\n    by_device = {}\n    for event in events:\n        by_device.setdefault(event[0], []).append(event)\n    return [event for group in by_device.values() for event in group[-per_device:]]\n```",
+      "description": "The function `keep_recent_device_events` below has a bug. Return the complete corrected function. Events is a list of (device ID, message) tuples (both strings), in chronological order from oldest to newest. Keep up to the last per_device events for each device, then return the retained tuples in their original global order, not grouped by device. Treat equal tuples as separate events based on position. The limit per_device is a nonnegative integer; zero returns an empty list.\n\n```python\ndef keep_recent_device_events(events, per_device):\n    if per_device == 0:\n        return []\n    by_device = {}\n    for event in events:\n        by_device.setdefault(event[0], []).append(event)\n    return [event for group in by_device.values() for event in group[-per_device:]]\n```",
+      "signature": "",
+      "examples": "assert keep_recent_device_events([('a', 'open'), ('a', 'update'), ('a', 'close')], 2) == [('a', 'update'), ('a', 'close')]",
+      "sample_tests": [
+        "assert keep_recent_device_events([('a', 'open'), ('a', 'update'), ('a', 'close')], 2) == [('a', 'update'), ('a', 'close')]"
+      ],
+      "tests": [
+        "assert keep_recent_device_events([('a', '1'), ('b', '2'), ('a', '3'), ('b', '4'), ('a', '5')], 2) == [('b', '2'), ('a', '3'), ('b', '4'), ('a', '5')]",
+        "assert keep_recent_device_events([('a', 'old'), ('b', 'only'), ('a', 'new')], 1) == [('b', 'only'), ('a', 'new')]",
+        "assert keep_recent_device_events([('a', 'ping'), ('b', 'ping'), ('a', 'ping')], 4) == [('a', 'ping'), ('b', 'ping'), ('a', 'ping')]",
+        "assert keep_recent_device_events([('a', 'x'), ('a', 'x'), ('b', 'y')], 2) == [('a', 'x'), ('a', 'x'), ('b', 'y')]",
+        "assert keep_recent_device_events([('a', 'x'), ('b', 'y')], 0) == []",
+        "assert keep_recent_device_events([], 3) == []"
+      ],
+      "reference_solution": "def keep_recent_device_events(events, per_device):\n    counts = {}\n    kept = []\n    for event in reversed(events):\n        device, _ = event\n        count = counts.get(device, 0)\n        if count < per_device:\n            kept.append(event)\n            counts[device] = count + 1\n    kept.reverse()\n    return kept",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/peak_batch_bytes",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "Files must be uploaded in their listed order. Partition `sizes`, a list of up to 1000 nonnegative integer byte counts, into at most `batch_limit` nonempty contiguous batches (a positive integer). Every file belongs to exactly one batch. Return the smallest possible value of the largest batch sum, or 0 if there are no files. Implement this method on class Solution.",
+      "description": "Files must be uploaded in their listed order. Partition `sizes`, a list of up to 1000 nonnegative integer byte counts, into at most `batch_limit` nonempty contiguous batches (a positive integer). Every file belongs to exactly one batch. Return the smallest possible value of the largest batch sum, or 0 if there are no files. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def peak_batch_bytes(self, sizes, batch_limit):",
+      "examples": "assert Solution().peak_batch_bytes([4, 2, 7, 3, 5], 3) == 8",
+      "sample_tests": [
+        "assert Solution().peak_batch_bytes([4, 2, 7, 3, 5], 3) == 8"
+      ],
+      "tests": [
+        "assert Solution().peak_batch_bytes([], 3) == 0",
+        "assert Solution().peak_batch_bytes([0, 0], 1) == 0",
+        "assert Solution().peak_batch_bytes([7, 1, 2], 5) == 7",
+        "assert Solution().peak_batch_bytes([3, 1, 4], 1) == 8",
+        "assert Solution().peak_batch_bytes([5, 5, 5, 5, 5], 2) == 15",
+        "assert Solution().peak_batch_bytes([1, 8, 1, 8, 1], 3) == 9",
+        "assert Solution().peak_batch_bytes([2, 3, 1, 2, 4, 3], 3) == 6"
+      ],
+      "reference_solution": "class Solution:\n    def peak_batch_bytes(self, sizes, batch_limit):\n        if not sizes:\n            return 0\n        low, high = max(sizes), sum(sizes)\n        while low < high:\n            cap = (low + high) // 2\n            batches, used = 1, 0\n            for size in sizes:\n                if used + size > cap:\n                    batches, used = batches + 1, 0\n                used += size\n            if batches <= batch_limit:\n                high = cap\n            else:\n                low = cap + 1\n        return low",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/cheapest_shipment_with_credit",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "Find the minimum cost to ship from `origin` to `destination`. `legs` contains up to 200 directed (start, end, cost) tuples, with string terminal names and nonnegative integer costs. Parallel legs are allowed. A credit may make any one leg of your route free; it need not be used. Return the minimum total cost as an integer, 0 if origin equals destination, or None if no route exists. Implement this method on class Solution.",
+      "description": "Find the minimum cost to ship from `origin` to `destination`. `legs` contains up to 200 directed (start, end, cost) tuples, with string terminal names and nonnegative integer costs. Parallel legs are allowed. A credit may make any one leg of your route free; it need not be used. Return the minimum total cost as an integer, 0 if origin equals destination, or None if no route exists. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def cheapest_shipment_with_credit(self, legs, origin, destination):",
+      "examples": "assert Solution().cheapest_shipment_with_credit([('D', 'A', 4), ('A', 'S', 9), ('D', 'B', 6), ('B', 'S', 7)], 'D', 'S') == 4",
+      "sample_tests": [
+        "assert Solution().cheapest_shipment_with_credit([('D', 'A', 4), ('A', 'S', 9), ('D', 'B', 6), ('B', 'S', 7)], 'D', 'S') == 4"
+      ],
+      "tests": [
+        "assert Solution().cheapest_shipment_with_credit([], 'D', 'D') == 0",
+        "assert Solution().cheapest_shipment_with_credit([('S', 'D', 10)], 'D', 'S') == None",
+        "assert Solution().cheapest_shipment_with_credit([('D', 'H', 9), ('D', 'H', 3), ('H', 'S', 7)], 'D', 'S') == 3",
+        "assert Solution().cheapest_shipment_with_credit([('D', 'A', 15), ('A', 'S', 8), ('D', 'B', 4), ('B', 'C', 50), ('C', 'S', 1)], 'D', 'S') == 5",
+        "assert Solution().cheapest_shipment_with_credit([('D', 'H', 1), ('H', 'S', 100), ('D', 'X', 20), ('X', 'H', 0)], 'D', 'S') == 1",
+        "assert Solution().cheapest_shipment_with_credit([('D', 'H', 0), ('H', 'D', 0), ('H', 'S', 0)], 'D', 'S') == 0"
+      ],
+      "reference_solution": "class Solution:\n    def cheapest_shipment_with_credit(self, legs, origin, destination):\n        from collections import defaultdict\n        from heapq import heappop, heappush\n\n        outgoing = defaultdict(list)\n        for start, end, cost in legs:\n            outgoing[start].append((end, cost))\n        pending = [(0, origin, False)]\n        best = {(origin, False): 0}\n        while pending:\n            total, here, spent = heappop(pending)\n            if total != best[here, spent]:\n                continue\n            if here == destination:\n                return total\n            for there, price in outgoing[here]:\n                paid = total + price\n                if (there, spent) not in best or paid < best[there, spent]:\n                    best[there, spent] = paid\n                    heappush(pending, (paid, there, spent))\n                if not spent and ((there, True) not in best or total < best[there, True]):\n                    best[there, True] = total\n                    heappush(pending, (total, there, True))\n        return None",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/ordered_build_steps",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "Return the lexicographically smallest build order as a list, using ordinary Python string order. `steps` contains up to 250 distinct names. Each of up to 1000 dependency pairs (before, after) names two listed steps and requires `before` to run before `after`. Pairs can repeat, and a step can depend on itself. Include every step exactly once or return None if this is impossible. Implement this method on class Solution.",
+      "description": "Return the lexicographically smallest build order as a list, using ordinary Python string order. `steps` contains up to 250 distinct names. Each of up to 1000 dependency pairs (before, after) names two listed steps and requires `before` to run before `after`. Pairs can repeat, and a step can depend on itself. Include every step exactly once or return None if this is impossible. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def ordered_build_steps(self, steps, dependencies):",
+      "examples": "assert Solution().ordered_build_steps(['pack', 'lint', 'test', 'compile'], [('compile', 'test'), ('test', 'pack')]) == ['compile', 'lint', 'test', 'pack']",
+      "sample_tests": [
+        "assert Solution().ordered_build_steps(['pack', 'lint', 'test', 'compile'], [('compile', 'test'), ('test', 'pack')]) == ['compile', 'lint', 'test', 'pack']"
+      ],
+      "tests": [
+        "assert Solution().ordered_build_steps([], []) == []",
+        "assert Solution().ordered_build_steps(['ship', 'audit', 'build'], []) == ['audit', 'build', 'ship']",
+        "assert Solution().ordered_build_steps(['z', 'a', 'b'], [('b', 'z'), ('b', 'z'), ('b', 'a')]) == ['b', 'a', 'z']",
+        "assert Solution().ordered_build_steps(['check'], [('check', 'check')]) == None",
+        "assert Solution().ordered_build_steps(['free', 'a', 'b'], [('a', 'b'), ('b', 'a')]) == None",
+        "assert Solution().ordered_build_steps(['a', 'b', 'c', 'd'], [('c', 'a'), ('b', 'd'), ('d', 'a')]) == ['b', 'c', 'd', 'a']"
+      ],
+      "reference_solution": "class Solution:\n    def ordered_build_steps(self, steps, dependencies):\n        from heapq import heapify, heappop, heappush\n\n        successors = {step: set() for step in steps}\n        remaining = dict.fromkeys(steps, 0)\n        for before, after in dependencies:\n            if after not in successors[before]:\n                successors[before].add(after)\n                remaining[after] += 1\n        ready = [step for step in steps if remaining[step] == 0]\n        heapify(ready)\n        order = []\n        while ready:\n            step = heappop(ready)\n            order.append(step)\n            for after in successors[step]:\n                remaining[after] -= 1\n                if remaining[after] == 0:\n                    heappush(ready, after)\n        return order if len(order) == len(steps) else None",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/painted_lane_lengths",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "`stripes` lists up to 1000 paint operations (left, right, color) in application order. Each operation paints the half-open segment [left, right); it replaces any earlier paint there. Endpoints are integers between -10**9 and 10**9, with left <= right, and colors are strings. Return a dictionary from each visible color to its total final length. Omit uncovered space and colors with zero visible length. Implement this method on class Solution.",
+      "description": "`stripes` lists up to 1000 paint operations (left, right, color) in application order. Each operation paints the half-open segment [left, right); it replaces any earlier paint there. Endpoints are integers between -10**9 and 10**9, with left <= right, and colors are strings. Return a dictionary from each visible color to its total final length. Omit uncovered space and colors with zero visible length. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def painted_lane_lengths(self, stripes):",
+      "examples": "assert Solution().painted_lane_lengths([(0, 8, 'blue'), (2, 5, 'red'), (4, 7, 'green')]) == {'blue': 3, 'red': 2, 'green': 3}",
+      "sample_tests": [
+        "assert Solution().painted_lane_lengths([(0, 8, 'blue'), (2, 5, 'red'), (4, 7, 'green')]) == {'blue': 3, 'red': 2, 'green': 3}"
+      ],
+      "tests": [
+        "assert Solution().painted_lane_lengths([]) == {}",
+        "assert Solution().painted_lane_lengths([(0, 3, 'a'), (0, 3, 'b'), (1, 1, 'a')]) == {'b': 3}",
+        "assert Solution().painted_lane_lengths([(-4, -2, 'a'), (1, 5, 'a'), (-2, 1, 'b')]) == {'a': 6, 'b': 3}",
+        "assert Solution().painted_lane_lengths([(0, 10, 'a'), (2, 8, 'b'), (3, 4, 'a'), (5, 7, 'c')]) == {'a': 5, 'b': 3, 'c': 2}",
+        "assert Solution().painted_lane_lengths([(1, 4, 'same'), (3, 6, 'same'), (8, 9, 'same')]) == {'same': 6}",
+        "assert Solution().painted_lane_lengths([(2, 2, 'ignored')]) == {}",
+        "assert Solution().painted_lane_lengths([(0, 2, 'a'), (2, 4, 'b'), (2, 3, 'a')]) == {'a': 3, 'b': 1}"
+      ],
+      "reference_solution": "class Solution:\n    def painted_lane_lengths(self, stripes):\n        from heapq import heappop, heappush\n        from itertools import pairwise\n\n        starts = sorted((left, right, i) for i, (left, right, _) in enumerate(stripes) if left < right)\n        points = sorted({point for left, right, _ in starts for point in (left, right)})\n        active = []\n        lengths = {}\n        cursor = 0\n        for left, right in pairwise(points):\n            while cursor < len(starts) and starts[cursor][0] == left:\n                _, end, order = starts[cursor]\n                heappush(active, (-order, end))\n                cursor += 1\n            while active and active[0][1] <= left:\n                heappop(active)\n            if active:\n                color = stripes[-active[0][0]][2]\n                lengths[color] = lengths.get(color, 0) + right - left\n        return lengths",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/count_check_windows",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "Count nonempty contiguous windows in `checks`, a list of up to 2000 (service, failed) tuples. Service names are strings, and `failed` is a bool. A window qualifies if it includes exactly `distinct` different service names and at most `max_failures` entries with failed=True. Both limits are nonnegative integers. Count windows by index range, even if contents repeat. Implement this method on class Solution.",
+      "description": "Count nonempty contiguous windows in `checks`, a list of up to 2000 (service, failed) tuples. Service names are strings, and `failed` is a bool. A window qualifies if it includes exactly `distinct` different service names and at most `max_failures` entries with failed=True. Both limits are nonnegative integers. Count windows by index range, even if contents repeat. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def count_check_windows(self, checks, distinct, max_failures):",
+      "examples": "assert Solution().count_check_windows([('api', False), ('db', True), ('api', False), ('api', True)], 2, 1) == 3",
+      "sample_tests": [
+        "assert Solution().count_check_windows([('api', False), ('db', True), ('api', False), ('api', True)], 2, 1) == 3"
+      ],
+      "tests": [
+        "assert Solution().count_check_windows([], 1, 0) == 0",
+        "assert Solution().count_check_windows([('api', False), ('api', False)], 0, 0) == 0",
+        "assert Solution().count_check_windows([('api', True), ('api', False), ('api', False), ('api', True)], 1, 0) == 3",
+        "assert Solution().count_check_windows([('a', False), ('b', False), ('c', False), ('a', False)], 2, 8) == 3",
+        "assert Solution().count_check_windows([('a', True), ('b', True)], 2, 1) == 0",
+        "assert Solution().count_check_windows([('a', False), ('a', True), ('b', False), ('b', False)], 2, 1) == 4",
+        "assert Solution().count_check_windows([('a', False), ('b', False)], 3, 2) == 0"
+      ],
+      "reference_solution": "class Solution:\n    def count_check_windows(self, checks, distinct, max_failures):\n        if distinct == 0:\n            return 0\n\n        def at_most(limit):\n            services = {}\n            left = failures = count = 0\n            for right, (service, failed) in enumerate(checks):\n                services[service] = services.get(service, 0) + 1\n                failures += failed\n                while len(services) > limit or failures > max_failures:\n                    removed, removed_failure = checks[left]\n                    services[removed] -= 1\n                    if services[removed] == 0:\n                        del services[removed]\n                    failures -= removed_failure\n                    left += 1\n                count += right - left + 1\n            return count\n\n        return at_most(distinct) - at_most(distinct - 1)",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/shortest_dashboard_playlist",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "Two teams supply dashboard playlists `first` and `second`, each a list of at most 80 widget IDs (strings, possibly repeated). Return a merged playlist containing both input lists as subsequences: each team's IDs must appear in their original order at strictly increasing indices. An occurrence may serve both teams. Minimize the merged list length, breaking ties by ordinary Python lexicographic list order. Implement this method on class Solution.",
+      "description": "Two teams supply dashboard playlists `first` and `second`, each a list of at most 80 widget IDs (strings, possibly repeated). Return a merged playlist containing both input lists as subsequences: each team's IDs must appear in their original order at strictly increasing indices. An occurrence may serve both teams. Minimize the merged list length, breaking ties by ordinary Python lexicographic list order. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def shortest_dashboard_playlist(self, first, second):",
+      "examples": "assert Solution().shortest_dashboard_playlist(['hero', 'stats'], ['feed', 'stats']) == ['feed', 'hero', 'stats']",
+      "sample_tests": [
+        "assert Solution().shortest_dashboard_playlist(['hero', 'stats'], ['feed', 'stats']) == ['feed', 'hero', 'stats']"
+      ],
+      "tests": [
+        "assert Solution().shortest_dashboard_playlist([], ['x', 'x']) == ['x', 'x']",
+        "assert Solution().shortest_dashboard_playlist(['c', 'a'], ['a', 'c']) == ['a', 'c', 'a']",
+        "assert Solution().shortest_dashboard_playlist(['a', 'b', 'a'], ['b', 'a', 'b']) == ['a', 'b', 'a', 'b']",
+        "assert Solution().shortest_dashboard_playlist(['x', 'y', 'x'], ['x', 'x']) == ['x', 'y', 'x']",
+        "assert Solution().shortest_dashboard_playlist(['z', 'a'], ['b', 'z']) == ['b', 'z', 'a']",
+        "assert Solution().shortest_dashboard_playlist(['b', 'd'], ['a', 'c']) == ['a', 'b', 'c', 'd']",
+        "assert Solution().shortest_dashboard_playlist([], []) == []"
+      ],
+      "reference_solution": "class Solution:\n    def shortest_dashboard_playlist(self, first, second):\n        from itertools import islice\n\n        m, n = len(first), len(second)\n        length = [[0] * (n + 1) for _ in range(m + 1)]\n        for i in range(m):\n            length[i][n] = m - i\n        for j in range(n):\n            length[m][j] = n - j\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                if first[i] == second[j]:\n                    length[i][j] = 1 + length[i + 1][j + 1]\n                else:\n                    length[i][j] = 1 + min(length[i + 1][j], length[i][j + 1])\n\n        result = []\n        i = j = 0\n        while i < m and j < n:\n            if first[i] == second[j]:\n                result.append(first[i])\n                i += 1\n                j += 1\n            elif (length[i + 1][j], first[i]) < (length[i][j + 1], second[j]):\n                result.append(first[i])\n                i += 1\n            else:\n                result.append(second[j])\n                j += 1\n        result.extend(islice(first, i, None))\n        result.extend(islice(second, j, None))\n        return result",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/scan_zone_counts",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "A warehouse map starts with no scanned cells. Each entry in `activations` marks one (row, col) cell as scanned. Scanned cells sharing an edge belong to the same zone; diagonal contact alone does not connect them. A cell stays scanned, and repeat activations have no effect. Return a list of the number of connected zones after each activation. There are at most 2000 activations with integer coordinates between -10000 and 10000. Implement this method on class Solution.",
+      "description": "A warehouse map starts with no scanned cells. Each entry in `activations` marks one (row, col) cell as scanned. Scanned cells sharing an edge belong to the same zone; diagonal contact alone does not connect them. A cell stays scanned, and repeat activations have no effect. Return a list of the number of connected zones after each activation. There are at most 2000 activations with integer coordinates between -10000 and 10000. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def scan_zone_counts(self, activations):",
+      "examples": "assert Solution().scan_zone_counts([(0, 0), (0, 2), (0, 1), (2, 2), (1, 2)]) == [1, 2, 1, 2, 1]",
+      "sample_tests": [
+        "assert Solution().scan_zone_counts([(0, 0), (0, 2), (0, 1), (2, 2), (1, 2)]) == [1, 2, 1, 2, 1]"
+      ],
+      "tests": [
+        "assert Solution().scan_zone_counts([]) == []",
+        "assert Solution().scan_zone_counts([(0, 0), (0, 0)]) == [1, 1]",
+        "assert Solution().scan_zone_counts([(0, 0), (1, 1), (1, 0), (0, 1)]) == [1, 2, 1, 1]",
+        "assert Solution().scan_zone_counts([(0, 1), (1, 0), (1, 2), (2, 1), (1, 1)]) == [1, 2, 3, 4, 1]",
+        "assert Solution().scan_zone_counts([(0, 10000), (-1, 0), (0, 0), (10000, 10000)]) == [1, 2, 2, 3]",
+        "assert Solution().scan_zone_counts([(0, 1), (0, 3), (0, 1), (0, 2), (0, 4), (0, 0)]) == [1, 2, 2, 1, 1, 1]"
+      ],
+      "reference_solution": "class Solution:\n    def scan_zone_counts(self, activations):\n        parent = {}\n        size = {}\n\n        def root(cell):\n            while parent[cell] != cell:\n                parent[cell] = parent[parent[cell]]\n                cell = parent[cell]\n            return cell\n\n        zones = 0\n        counts = []\n        for row, col in activations:\n            cell = (row, col)\n            if cell not in parent:\n                parent[cell] = cell\n                size[cell] = 1\n                zones += 1\n                for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):\n                    if neighbor not in parent:\n                        continue\n                    a, b = root(cell), root(neighbor)\n                    if a != b:\n                        if size[a] < size[b]:\n                            a, b = b, a\n                        parent[b] = a\n                        size[a] += size.pop(b)\n                        zones -= 1\n            counts.append(zones)\n        return counts",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/shortest_credit_window",
+      "dataset": "blind24",
+      "task_type": "algorithm",
+      "prompt": "`changes` contains up to 2000 signed integer adjustments to an account. Find the shortest nonempty contiguous slice whose sum is at least `target` (a positive integer). Return its zero-based (start, end) index tuple, with end exclusive. Break length ties by the smallest start index. Return None if no slice qualifies. Implement this method on class Solution.",
+      "description": "`changes` contains up to 2000 signed integer adjustments to an account. Find the shortest nonempty contiguous slice whose sum is at least `target` (a positive integer). Return its zero-based (start, end) index tuple, with end exclusive. Break length ties by the smallest start index. Return None if no slice qualifies. Implement this method on class Solution.",
+      "signature": "class Solution:\n    def shortest_credit_window(self, changes, target):",
+      "examples": "assert Solution().shortest_credit_window([2, -1, 2, 4, -2], 5) == (2, 4)",
+      "sample_tests": [
+        "assert Solution().shortest_credit_window([2, -1, 2, 4, -2], 5) == (2, 4)"
+      ],
+      "tests": [
+        "assert Solution().shortest_credit_window([], 1) == None",
+        "assert Solution().shortest_credit_window([-2, -1, 0], 1) == None",
+        "assert Solution().shortest_credit_window([3, -9, 5, 5], 5) == (2, 3)",
+        "assert Solution().shortest_credit_window([1, 2, -7, 1, 2], 3) == (0, 2)",
+        "assert Solution().shortest_credit_window([-4, 4, -1, 4], 7) == (1, 4)",
+        "assert Solution().shortest_credit_window([1, 1, 1], 3) == (0, 3)",
+        "assert Solution().shortest_credit_window([4, -4, 2, 2], 4) == (0, 1)"
+      ],
+      "reference_solution": "class Solution:\n    def shortest_credit_window(self, changes, target):\n        from collections import deque\n\n        prefixes = deque([(0, 0)])\n        balance = 0\n        best_length = len(changes) + 1\n        best = None\n        for end, change in enumerate(changes, 1):\n            balance += change\n            while prefixes and balance - prefixes[0][1] >= target:\n                start, _ = prefixes.popleft()\n                if end - start < best_length:\n                    best_length = end - start\n                    best = (start, end)\n            while prefixes and prefixes[-1][1] >= balance:\n                prefixes.pop()\n            prefixes.append((end, balance))\n        return best",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/shared_loading_slots",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `shared_loading_slots` below has a bug. Return the complete corrected function. Each team supplies a list of up to 100 half-open availability intervals (start, end). Endpoints are integer minutes with start < end. Each list is sorted by start and is internally nonoverlapping, though consecutive intervals may touch. Return the positive-length intersections of interval pairs as a list of tuples sorted by start. Keep adjacent intersections separate.\n\n```python\ndef shared_loading_slots(first, second):\n    slots = []\n    i = j = 0\n    while i < len(first) and j < len(second):\n        a, b = first[i]\n        c, d = second[j]\n        start, end = max(a, c), min(b, d)\n        if start < end:\n            slots.append((start, end))\n        if a <= c:\n            i += 1\n        else:\n            j += 1\n    return slots\n```",
+      "description": "The function `shared_loading_slots` below has a bug. Return the complete corrected function. Each team supplies a list of up to 100 half-open availability intervals (start, end). Endpoints are integer minutes with start < end. Each list is sorted by start and is internally nonoverlapping, though consecutive intervals may touch. Return the positive-length intersections of interval pairs as a list of tuples sorted by start. Keep adjacent intersections separate.\n\n```python\ndef shared_loading_slots(first, second):\n    slots = []\n    i = j = 0\n    while i < len(first) and j < len(second):\n        a, b = first[i]\n        c, d = second[j]\n        start, end = max(a, c), min(b, d)\n        if start < end:\n            slots.append((start, end))\n        if a <= c:\n            i += 1\n        else:\n            j += 1\n    return slots\n```",
+      "signature": "",
+      "examples": "assert shared_loading_slots([(0, 4), (6, 9)], [(2, 5), (8, 10)]) == [(2, 4), (8, 9)]",
+      "sample_tests": [
+        "assert shared_loading_slots([(0, 4), (6, 9)], [(2, 5), (8, 10)]) == [(2, 4), (8, 9)]"
+      ],
+      "tests": [
+        "assert shared_loading_slots([(0, 10)], [(1, 3), (4, 5), (7, 11)]) == [(1, 3), (4, 5), (7, 10)]",
+        "assert shared_loading_slots([(1, 3), (4, 5), (7, 11)], [(0, 10)]) == [(1, 3), (4, 5), (7, 10)]",
+        "assert shared_loading_slots([(0, 3), (3, 5)], [(1, 3), (3, 6)]) == [(1, 3), (3, 5)]",
+        "assert shared_loading_slots([(0, 2), (5, 7)], [(2, 5)]) == []",
+        "assert shared_loading_slots([], [(0, 5)]) == []",
+        "assert shared_loading_slots([(0, 2), (2, 4)], [(-1, 5)]) == [(0, 2), (2, 4)]"
+      ],
+      "reference_solution": "def shared_loading_slots(first, second):\n    slots = []\n    i = j = 0\n    while i < len(first) and j < len(second):\n        a, b = first[i]\n        c, d = second[j]\n        start, end = max(a, c), min(b, d)\n        if start < end:\n            slots.append((start, end))\n        if b <= d:\n            i += 1\n        else:\n            j += 1\n    return slots",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/merge_telemetry_feeds",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `merge_telemetry_feeds` below has a bug. Return the complete corrected function. `feeds` is a list of at most 20 event lists with at most 300 events in total. Each event is an (integer_timestamp, string_payload) tuple. Each feed is sorted by nondecreasing timestamp. Return all events as one list in nondecreasing timestamp order. At a shared timestamp, lower input feed indices come first, and events within any one feed keep their original order. Do not discard duplicate events.\n\n```python\ndef merge_telemetry_feeds(feeds):\n    from heapq import merge\n\n    return list(merge(*feeds))\n```",
+      "description": "The function `merge_telemetry_feeds` below has a bug. Return the complete corrected function. `feeds` is a list of at most 20 event lists with at most 300 events in total. Each event is an (integer_timestamp, string_payload) tuple. Each feed is sorted by nondecreasing timestamp. Return all events as one list in nondecreasing timestamp order. At a shared timestamp, lower input feed indices come first, and events within any one feed keep their original order. Do not discard duplicate events.\n\n```python\ndef merge_telemetry_feeds(feeds):\n    from heapq import merge\n\n    return list(merge(*feeds))\n```",
+      "signature": "",
+      "examples": "assert merge_telemetry_feeds([[(1, 'start'), (3, 'finish')], [(2, 'heartbeat')]]) == [(1, 'start'), (2, 'heartbeat'), (3, 'finish')]",
+      "sample_tests": [
+        "assert merge_telemetry_feeds([[(1, 'start'), (3, 'finish')], [(2, 'heartbeat')]]) == [(1, 'start'), (2, 'heartbeat'), (3, 'finish')]"
+      ],
+      "tests": [
+        "assert merge_telemetry_feeds([]) == []",
+        "assert merge_telemetry_feeds([[], [(1, 'z'), (1, 'a')], []]) == [(1, 'z'), (1, 'a')]",
+        "assert merge_telemetry_feeds([[(2, 'z'), (2, 'b')], [(2, 'a')]]) == [(2, 'z'), (2, 'b'), (2, 'a')]",
+        "assert merge_telemetry_feeds([[(0, 'same'), (1, 'z')], [(0, 'same'), (1, 'a')]]) == [(0, 'same'), (0, 'same'), (1, 'z'), (1, 'a')]",
+        "assert merge_telemetry_feeds([[(3, 'a')], [], [(1, 'b'), (3, 'b')], [(2, 'c')]]) == [(1, 'b'), (2, 'c'), (3, 'a'), (3, 'b')]",
+        "assert merge_telemetry_feeds([[], []]) == []"
+      ],
+      "reference_solution": "def merge_telemetry_feeds(feeds):\n    from heapq import merge\n\n    return list(merge(*feeds, key=lambda event: event[0]))",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/max_manifest_priority",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `max_manifest_priority` below has a bug. Return the complete corrected function. Each entry in `packages` is a (weight, priority) tuple for one package. Positive integer weights consume cargo capacity, and nonnegative integer priorities add up across selected packages. Select each package at most once; identical entries still represent separate packages. Return the maximum total priority attainable at total weight no greater than `capacity`. There are at most 100 packages, and capacity is an integer between 0 and 1000.\n\n```python\ndef max_manifest_priority(packages, capacity):\n    best = [0] * (capacity + 1)\n    for weight, priority in packages:\n        for limit in range(weight, capacity + 1):\n            best[limit] = max(best[limit], best[limit - weight] + priority)\n    return best[capacity]\n```",
+      "description": "The function `max_manifest_priority` below has a bug. Return the complete corrected function. Each entry in `packages` is a (weight, priority) tuple for one package. Positive integer weights consume cargo capacity, and nonnegative integer priorities add up across selected packages. Select each package at most once; identical entries still represent separate packages. Return the maximum total priority attainable at total weight no greater than `capacity`. There are at most 100 packages, and capacity is an integer between 0 and 1000.\n\n```python\ndef max_manifest_priority(packages, capacity):\n    best = [0] * (capacity + 1)\n    for weight, priority in packages:\n        for limit in range(weight, capacity + 1):\n            best[limit] = max(best[limit], best[limit - weight] + priority)\n    return best[capacity]\n```",
+      "signature": "",
+      "examples": "assert max_manifest_priority([(2, 4), (3, 5)], 5) == 9",
+      "sample_tests": [
+        "assert max_manifest_priority([(2, 4), (3, 5)], 5) == 9"
+      ],
+      "tests": [
+        "assert max_manifest_priority([(2, 9)], 4) == 9",
+        "assert max_manifest_priority([(3, 5), (3, 5)], 8) == 10",
+        "assert max_manifest_priority([(5, 10), (3, 7), (2, 6)], 5) == 13",
+        "assert max_manifest_priority([(1, 7), (2, 6)], 0) == 0",
+        "assert max_manifest_priority([], 10) == 0",
+        "assert max_manifest_priority([(8, 99), (3, 0)], 3) == 0"
+      ],
+      "reference_solution": "def max_manifest_priority(packages, capacity):\n    best = [0] * (capacity + 1)\n    for weight, priority in packages:\n        for limit in range(capacity, weight - 1, -1):\n            best[limit] = max(best[limit], best[limit - weight] + priority)\n    return best[capacity]",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    },
+    {
+      "task_id": "blind24/split_escaped_labels",
+      "dataset": "blind24",
+      "task_type": "bug_fixing",
+      "prompt": "The function `split_escaped_labels` below has a bug. Return the complete corrected function. Split `text` on unescaped commas and return the decoded fields as a list of strings. `\\,` encodes a literal comma and `\\\\` encodes a single literal backslash. Scan escapes from left to right; no other escape sequences or dangling backslashes occur. Keep all empty fields, including leading and trailing ones, and preserve whitespace. The empty string has one empty field. The input contains at most 1000 characters.\n\n```python\ndef split_escaped_labels(text):\n    fields = []\n    field = []\n    escaped = False\n    for char in text:\n        if char == \"\\\\\":\n            escaped = True\n        elif escaped:\n            field.append(char)\n            escaped = False\n        elif char == \",\":\n            fields.append(\"\".join(field))\n            field.clear()\n        else:\n            field.append(char)\n    fields.append(\"\".join(field))\n    return fields\n```",
+      "description": "The function `split_escaped_labels` below has a bug. Return the complete corrected function. Split `text` on unescaped commas and return the decoded fields as a list of strings. `\\,` encodes a literal comma and `\\\\` encodes a single literal backslash. Scan escapes from left to right; no other escape sequences or dangling backslashes occur. Keep all empty fields, including leading and trailing ones, and preserve whitespace. The empty string has one empty field. The input contains at most 1000 characters.\n\n```python\ndef split_escaped_labels(text):\n    fields = []\n    field = []\n    escaped = False\n    for char in text:\n        if char == \"\\\\\":\n            escaped = True\n        elif escaped:\n            field.append(char)\n            escaped = False\n        elif char == \",\":\n            fields.append(\"\".join(field))\n            field.clear()\n        else:\n            field.append(char)\n    fields.append(\"\".join(field))\n    return fields\n```",
+      "signature": "",
+      "examples": "assert split_escaped_labels('north\\\\,west,south') == ['north,west', 'south']",
+      "sample_tests": [
+        "assert split_escaped_labels('north\\\\,west,south') == ['north,west', 'south']"
+      ],
+      "tests": [
+        "assert split_escaped_labels('west\\\\\\\\,east') == ['west\\\\', 'east']",
+        "assert split_escaped_labels('\\\\\\\\\\\\\\\\') == ['\\\\\\\\']",
+        "assert split_escaped_labels(',,') == ['', '', '']",
+        "assert split_escaped_labels('\\\\,,\\\\,,') == [',', ',', '']",
+        "assert split_escaped_labels('') == ['']",
+        "assert split_escaped_labels('aisle\\\\\\\\north, dept\\\\,2 ,tail\\\\\\\\') == ['aisle\\\\north', ' dept,2 ', 'tail\\\\']",
+        "assert split_escaped_labels('\\\\\\\\\\\\,') == ['\\\\,']"
+      ],
+      "reference_solution": "def split_escaped_labels(text):\n    fields = []\n    field = []\n    escaped = False\n    for char in text:\n        if escaped:\n            field.append(char)\n            escaped = False\n        elif char == \"\\\\\":\n            escaped = True\n        elif char == \",\":\n            fields.append(\"\".join(field))\n            field.clear()\n        else:\n            field.append(char)\n    fields.append(\"\".join(field))\n    return fields",
+      "entry_point": "",
+      "language": "python",
+      "difficulty": "",
+      "metadata": {
+        "sample_source": "example_test"
+      }
+    }
+  ],
+  "categories": {
+    "function_writing": 8,
+    "bug_fixing": 8,
+    "algorithm": 8
+  },
+  "endpoint": "Full tests, Economy vs same fixed 8B Thinking draw. No tuning on blind24.",
+  "cost": "Sum active decode seconds for both purchases; exclude loading, grading and deliberate idle.",
+  "target": "Strictly more passes and >=30% less active decode time; report all results.",
+  "caps": {
+    "thinking": 16384,
+    "direct": 8192
+  },
+  "seed": "42 + global index",
+  "menu": [
+    "qwen3-8b-think",
+    "qwen3-8b",
+    "qwen3-4b-original-think",
+    "qwen3-4b"
+  ]
+}

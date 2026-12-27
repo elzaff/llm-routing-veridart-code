@@ -1,0 +1,57 @@
+{
+  "routing": {
+    "settings": {
+      "formats": [
+        "png"
+      ],
+      "dpi": 300.0,
+      "transparent": false,
+      "tiff_rgb": false,
+      "bbox_inches": null,
+      "pad_inches": 0.1,
+      "facecolor": "white",
+      "font_mode": "truetype",
+      "figure_size_inches": [
+        6.141732283464568,
+        2.0866141732283467
+      ]
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    },
+    "provenance": {
+      "source": "weeks/week13_adaptive_routing/results_selective/pilot_contrasts.csv",
+      "sha256": "c45502968ee844c3fa8ad91088c0d2095c40dc90127f2e9e59c7a6ba3faed08b",
+      "rows": [
+        [
+          "Hibrida awal",
+          3.0,
+          1.0,
+          5.5
+        ],
+        [
+          "Kesepakatan lokal",
+          1.0,
+          0.0,
+          2.5
+        ],
+        [
+          "Semua kasus layak",
+          -0.5,
+          -1.507537688442211,
+          0.0
+        ]
+      ],
+      "columns": [
+        "label",
+        "difference_pp",
+        "lower_pp",
+        "upper_pp"
+      ],
+      "uncertainty": "Paired percentile 95% CI; 5000 draws; seed 42; 199 source groups, 200 tasks, 3 repeats",
+      "missing": "Required values must be present. No interpolation or smoothing.",
+      "destination": "Repository and mentor update; 156 mm. No journal target specified."
+    }
+  }
+}

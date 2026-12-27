@@ -1,0 +1,78 @@
+{
+  "tier": "smol",
+  "system": "Solve the Python repair request using only its public description and examples. Infer intended behavior beyond the examples. Preserve the required signature and return type, pay attention to unused helpers, boundary conditions, rounding and tie breaks. Never hardcode examples. Return only runnable Python code without tests or explanations; prefer self-contained pure Python without third-party imports.",
+  "rows": [
+    {
+      "request_sha256": "336bcfc517c26426a56a370b5f6b612c5de7151c42bd4a7c1dd593fe91febacf",
+      "raw": "def count_up_to(n):\n    primes = []\n    for i in range(2, n):\n        is_prime = True\n        for j in primes:\n            if j * j > i:\n                break\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n    return primes"
+    },
+    {
+      "request_sha256": "a0fbbf039f18bad655a21e837ca842620aee16b37a1961f3541bd406943f6316",
+      "raw": "def by_length(arr):\n    dic = {\n        1: \"One\",\n        2: \"Two\",\n        3: \"Three\",\n        4: \"Four\",\n        5: \"Five\",\n        6: \"Six\",\n        7: \"Seven\",\n        8: \"Eight\",\n        9: \"Nine\",\n    }\n    return [dic[var] for var in sorted(arr, reverse=True) if var in dic]"
+    },
+    {
+      "request_sha256": "b155bb675dc5767797bb3bd35fcc9ace176625bcd0793ed29a93e7e6aefddfeb",
+      "raw": "def closest_integer(value):\n    from decimal import Decimal, ROUND_HALF_UP\n\n    if not value:\n        return 0\n\n    return int(Decimal(value).to_integral_value(rounding=ROUND_HALF_UP))"
+    },
+    {
+      "request_sha256": "fee90ca3a85ed69bf44d387153908f6b434c77daff7b7ea2bfbdee8f2fc7c95b",
+      "raw": "def sort_third(l: list):\n    l = list(l)\n    l[::3] = sorted(l[::3])\n    return l"
+    },
+    {
+      "request_sha256": "17d916f75e79e8729195930398e9c39a0ed3b2f0a1c0fea3f3e7ffb56e1f01a1",
+      "raw": "def check_dict_case(dict):\n    if not dict:\n        return False\n    return (\n        all(isinstance(key, str) and key.isupper() for key in dict)\n        or all(isinstance(key, str) and key.islower() for key in dict)\n    )"
+    },
+    {
+      "request_sha256": "a52a70bc198964205819cab948a8c19e1609110c99c482c766db9a268909408e",
+      "raw": "def words_in_sentence(sentence):\n    def is_prime(n):\n        if n < 2:\n            return False\n        i = 2\n        while i * i <= n:\n            if n % i == 0:\n                return False\n            i += 1\n        return True\n\n    return \" \".join(word for word in sentence.split() if is_prime(len(word)))"
+    },
+    {
+      "request_sha256": "d8add06c335b0599310f34dd3f33a7e7d685157df3edc5977f1bb1bee34347e6",
+      "raw": "def sum_squares(lst):\n    result = []\n    for i in range(len(lst)):\n        if i % 3 == 0:\n            result.append(lst[i] ** 2)\n        elif i % 4 == 0:\n            result.append(lst[i] ** 3)\n        else:\n            result.append(lst[i])\n    return sum(result)"
+    },
+    {
+      "request_sha256": "124e62d44454fc9171b3be7bcd69cc2bc20e0325d2f8a46b185add0114ab666f",
+      "raw": "def get_max_triples(n):\n    zeros = (n + 1) // 3\n    ones = n - zeros\n    return (zeros * (zeros - 1) * (zeros - 2) +\n            ones * (ones - 1) * (ones - 2)) // 6"
+    },
+    {
+      "request_sha256": "163a6371bfe15f8177f298b6bc2b51bddb20ae4d80191a4728fd0c9a04761cbd",
+      "raw": "def derivative(xs: list):\n    return [i * x for i, x in enumerate(xs) if i > 0]"
+    },
+    {
+      "request_sha256": "213e9d78768e052bd7cf4fb430765edd6e8b0902f2c21af62bff52c71118a17a",
+      "raw": "def split_words(txt):\n    if \" \" in txt:\n        return txt.split()\n    elif \",\" in txt:\n        return txt.replace(\",\", \" \").split()\n    else:\n        return sum(1 for i in txt if i.islower() and ord(i) % 2 == 0)"
+    },
+    {
+      "request_sha256": "7bf34886dcefe8d2f3fb3e8feeca8643779dcc996421119c6892b350ed0024a2",
+      "raw": "def fibfib(n: int):\n    a, b, c = 0, 0, 1\n    for _ in range(n):\n        a, b, c = b, c, a + b + c\n    return a"
+    },
+    {
+      "request_sha256": "cc6dc478b9d699991bcb71ead7f7430a0ab35fe3a85d2daa4f0bbd72a32735ec",
+      "raw": "def find_max(words):\n    return min(words, key=lambda word: (-len(set(word)), word))"
+    },
+    {
+      "request_sha256": "2f0499b2646f8893a0081c00a7cb305b9154c8812a12b04bc51caeb7c1d73e57",
+      "raw": "def sort_array(array):\n    return [] if len(array) == 0 else sorted(array, reverse=(array[0] + array[-1]) % 2 == 0)"
+    },
+    {
+      "request_sha256": "4b37cc55d3a915568d6ecbbc9617e92a1cdb5c2a263a3d4d3b5bda89bf82e90f",
+      "raw": "def will_it_fly(q, w):\n    if sum(q) > w:\n        return False\n\n    i, j = 0, len(q) - 1\n    while i < j:\n        if q[i] != q[j]:\n            return False\n        i += 1\n        j -= 1\n    return True"
+    },
+    {
+      "request_sha256": "57f1db0d198f385d949959fc430ce10bc73cb7428e30db8a6c369f64cdf0c670",
+      "raw": "def digitSum(s):\n    return sum(ord(char) for char in s if char.isupper())"
+    },
+    {
+      "request_sha256": "5683bb7a8dc8cd2d35f2e222c30604e65537258416f7e363557df911552eba55",
+      "raw": "def string_sequence(n: int) -> str:\n    return ' '.join(str(x) for x in range(n + 1))"
+    },
+    {
+      "request_sha256": "98c9203e09fc2629545b9ce46c81e89a7e365f09942732514c2535660bb9c01b",
+      "raw": "def same_chars(s0: str, s1: str):\n    return set(s0) == set(s1)"
+    },
+    {
+      "request_sha256": "bb77108769f1950336be523e9278bbd2bd423123b9033f1012aaf56d9c593d86",
+      "raw": "def intersection(interval1, interval2):\n    def is_prime(num):\n        if num < 2:\n            return False\n        if num == 2:\n            return True\n        if num % 2 == 0:\n            return False\n        i = 3\n        while i * i <= num:\n            if num % i == 0:\n                return False\n            i += 2\n        return True\n\n    l = max(interval1[0], interval2[0])\n    r = min(interval1[1], interval2[1])\n    length = r - l\n    return \"YES\" if is_prime(length) else \"NO\""
+    }
+  ]
+}

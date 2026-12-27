@@ -1,0 +1,170 @@
+{
+  "tier": "smol",
+  "system": "Solve the Python repair request using only its public description and examples. Infer intended behavior beyond the examples. Preserve the required signature and return type, pay attention to unused helpers, boundary conditions, rounding and tie breaks. Never hardcode examples. Return only runnable Python code without tests or explanations; prefer self-contained pure Python without third-party imports.",
+  "rows": [
+    {
+      "request_sha256": "1716abaab32c3039f70229abfef07f02d7364cc9182e9213b2d40c8fa0b3de4a",
+      "raw": "def string_xor(a: str, b: str) -> str:\n    def xor(i, j):\n        return '0' if i == j else '1'\n\n    return ''.join(xor(x, y) for x, y in zip(a, b))"
+    },
+    {
+      "request_sha256": "9966ce3c9d1bda3506d5820d7b863236c59d7a420341eb5187687791e54da546",
+      "raw": "def tri(n):\n    if n == 0:\n        return [1]\n    my_tri = [1, 3]\n    for i in range(2, n + 1):\n        if i % 2 == 0:\n            my_tri.append(i / 2 + 1)\n        else:\n            my_tri.append(my_tri[i - 1] + my_tri[i - 2] + (i + 3) / 2)\n    return my_tri"
+    },
+    {
+      "request_sha256": "69a9ef6f803c4b42e9ad8a605e6b9997b82d9a1cfc9d6db42630043e14ebad41",
+      "raw": "def largest_divisor(n: int) -> int:\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return n // i\n        i += 1\n    return 1"
+    },
+    {
+      "request_sha256": "9c34c37e99c767829217a32476eab235fb50c246e1ab22c6a48aab78d542f96a",
+      "raw": "def is_happy(s):\n    if len(s) < 3:\n        return False\n\n    for i in range(len(s) - 2):\n        if s[i] == s[i + 1] or s[i + 1] == s[i + 2] or s[i] == s[i + 2]:\n            return False\n    return True"
+    },
+    {
+      "request_sha256": "76bf67a69dc6ded906e0be53eb521f53308a433326e62568357fc7166cc177c8",
+      "raw": "def get_row(lst, x):\n    return [(i, j) for i, row in enumerate(lst)\n            for j in range(len(row) - 1, -1, -1) if row[j] == x]"
+    },
+    {
+      "request_sha256": "d74476b3d938e2421a30d1f3f0080522761d81e8b7b8cd57d55639f5f5f57ebb",
+      "raw": "def fizz_buzz(n: int):\n    return sum(str(i).count('7') for i in range(n) if i % 11 == 0 or i % 13 == 0)"
+    },
+    {
+      "request_sha256": "eea2008683ba23e3a0e53591bd80266e763393c6273556b03efd3574c47107be",
+      "raw": "def even_odd_palindrome(n):\n    def is_palindrome(n):\n        return str(n) == str(n)[::-1]\n\n    even_palindrome_count = 0\n    odd_palindrome_count = 0\n\n    for i in range(1, n + 1):\n        if is_palindrome(i):\n            if i % 2 == 0:\n                even_palindrome_count += 1\n            else:\n                odd_palindrome_count += 1\n\n    return (even_palindrome_count, odd_palindrome_count)"
+    },
+    {
+      "request_sha256": "19671c5206d9f56dd01853d7b370582688b5ffa5fb1fb386be50b65391456393",
+      "raw": "def is_bored(S):\n    import re\n    sentences = re.split(r'[.?!]\\s*', S)\n    return sum(sentence.startswith('I ') for sentence in sentences)"
+    },
+    {
+      "request_sha256": "9e827ff1cf8cd8fe7a0dab6b1781b862b70a932e7e0c3fdf1ae45000e3fda147",
+      "raw": "def max_fill(grid, capacity):\n    return sum((sum(row) + capacity - 1) // capacity for row in grid)"
+    },
+    {
+      "request_sha256": "59e05b4718906a1af0f93c07d3790d90aa898eec82343fe539a81847744e0c47",
+      "raw": "def encode(message):\n    vowels = \"aeiouAEIOU\"\n    vowels_replace = {v: chr(ord(v) + 2) for v in vowels}\n    return ''.join(vowels_replace.get(c, c) for c in message.swapcase())"
+    },
+    {
+      "request_sha256": "f2c0370410b832aebbc1e25b1416a429f91430f9c37b4f44f380369120b5e796",
+      "raw": "def anti_shuffle(s):\n    return ' '.join(''.join(sorted(word)) for word in s.split(' '))"
+    },
+    {
+      "request_sha256": "dd0bd3eb0c712ddf20b9f8075238341e4b6cb88ec12ceff053ff15f0ede38bf2",
+      "raw": "def sort_even(l: list):\n    ans = l[:]\n    ans[::2] = sorted(l[::2])\n    return ans"
+    },
+    {
+      "request_sha256": "1265c3effc9b1b163b3af3a55b7740c7e8f3844f89dad783a9fa4a65ca076290",
+      "raw": "def minSubArraySum(nums):\n    min_sum = current_sum = nums[0]\n    for num in nums[1:]:\n        current_sum = min(num, current_sum + num)\n        min_sum = min(min_sum, current_sum)\n    return min_sum"
+    },
+    {
+      "request_sha256": "279da2d8771b9d66f65dd1e57eaa2ce8ba36bb2dabb3de1487f92ecc23232c80",
+      "raw": "def double_the_difference(lst):\n    return sum(i ** 2 for i in lst if type(i) is int and i > 0 and i % 2 == 1)"
+    },
+    {
+      "request_sha256": "518f8109b2f9b4b2e93a610d9e82744bdfa2d4be0a5184ad2c476d6083ae2df9",
+      "raw": "def valid_date(date):\n    try:\n        month, day, year = map(int, date.strip().split('-'))\n        if not 1 <= month <= 12:\n            return False\n        days_in_month = (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)\n        return 1 <= day <= days_in_month[month - 1]\n    except (AttributeError, TypeError, ValueError):\n        return False"
+    },
+    {
+      "request_sha256": "476c92014f47b242e4db70575064fb48822eec85420b0ada206bca4ad7b891b5",
+      "raw": "def rounded_avg(n, m):\n    if m < n:\n        return -1\n    quotient, remainder = divmod(n + m, 2)\n    return bin(quotient + (remainder and quotient % 2))"
+    },
+    {
+      "request_sha256": "27ea58ac784062d90b9a7b6fdfe18e2b0975a0a3223a53920aadda4a6534d9ee",
+      "raw": "def sort_array(arr):\n    return sorted(arr, key=lambda x: (bin(x).count('1'), x))"
+    },
+    {
+      "request_sha256": "d97972ba839e89bf66a759bacfe64628fca0a02d6205fb0833dcd8675ce5c390",
+      "raw": "def order_by_points(nums):\n    def digits_sum(n):\n        neg = 1\n        if n < 0:\n            n, neg = -n, -1\n        digits = [int(i) for i in str(n)]\n        digits[0] *= neg\n        return sum(digits)\n\n    return sorted(nums, key=digits_sum)"
+    },
+    {
+      "request_sha256": "f263299f82f07fc28a30b8fde0fa05dd290390ae5f003fe2dfbc50c95062e28a",
+      "raw": "def fruit_distribution(s, n):\n    return n - sum(int(i) for i in s.split() if i.isdigit())"
+    },
+    {
+      "request_sha256": "f47f5a78e396f03a4d33d10fce542dcbf92395e7eef1882bb392cc78c69c22dc",
+      "raw": "def histogram(test):\n    counts = {}\n    for word in test.split():\n        counts[word] = counts.get(word, 0) + 1\n\n    max_count = max(counts.values(), default=0)\n    return {word: count for word, count in counts.items() if count == max_count}"
+    },
+    {
+      "request_sha256": "883b5138d84776dc464005bee0dfe7cb27a6a9bbbea3878a52b1e119f24df7b3",
+      "raw": "def get_odd_collatz(n):\n    odd_collatz = []\n    while n > 1:\n        if n % 2 == 0:\n            n //= 2\n        else:\n            odd_collatz.append(n)\n            n = 3 * n + 1\n    if n == 1:\n        odd_collatz.append(1)\n    return sorted(odd_collatz)"
+    },
+    {
+      "request_sha256": "6bd7769416564313a6cd26adecdcd1e48104a921a47b232ecbf5ab68c6c827e8",
+      "raw": "def add(lst):\n    return sum(lst[i] for i in range(1, len(lst), 2) if lst[i] % 2 == 0)"
+    },
+    {
+      "request_sha256": "294aed5fe8c28297f3ce0e65c2fe485a17902a7cf81ed83567bc32737a73f8d0",
+      "raw": "def is_sorted(lst):\n    for i in range(1, len(lst)):\n        if lst[i] < lst[i - 1]:\n            return False\n        if i >= 2 and lst[i] == lst[i - 1] == lst[i - 2]:\n            return False\n    return True"
+    },
+    {
+      "request_sha256": "49101850149fa84945e551cdba18eccb0abc0351ebfb9f8e2dcd027cc0e88a24",
+      "raw": "def minPath(grid, k):\n    n = len(grid)\n    val = n * n + 1\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] == 1:\n                temp = []\n                if i != 0:\n                    temp.append(grid[i - 1][j])\n                if j != 0:\n                    temp.append(grid[i][j - 1])\n                if i != n - 1:\n                    temp.append(grid[i + 1][j])\n                if j != n - 1:\n                    temp.append(grid[i][j + 1])\n                val = min(temp, default=1)\n\n    return [1 if i % 2 == 0 else val for i in range(k)]"
+    },
+    {
+      "request_sha256": "88eb1104e661fb1ca0c4d001c288009802e700d2c81f5ac170f39c83967cc63d",
+      "raw": "def is_palindrome(string: str) -> bool:\n    \"\"\"Test if given string is a palindrome.\"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    if not string:\n        return ''\n\n    beginning_of_suffix = 0\n\n    while not is_palindrome(string[beginning_of_suffix:]):\n        beginning_of_suffix += 1\n\n    return string + string[:beginning_of_suffix][::-1]"
+    },
+    {
+      "request_sha256": "a005fdc47594a507f529a0072b33595b08cfa5bd87de6b2817968c8df107d8c3",
+      "raw": "def eat(number, need, remaining):\n    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]"
+    },
+    {
+      "request_sha256": "528a91e561fe0ae7a155aee075d8a7a60ee134e1eb157c1fd2d14f1cffd0731a",
+      "raw": "def count_nums(arr):\n    def digits_sum(n):\n        neg = -1 if n < 0 else 1\n        digits = [int(i) for i in str(abs(n))]\n        digits[0] *= neg\n        return sum(digits)\n\n    return sum(digits_sum(n) > 0 for n in arr)"
+    },
+    {
+      "request_sha256": "41309c0b45a9a811d74efaeef386674a29c4e74a5d849d235f3e8a4a4254d912",
+      "raw": "def incr_list(l: list):\n    return [e + 1 for e in l]"
+    },
+    {
+      "request_sha256": "d147c7bcf749cbbaa9cbaa9ec82c7120689cadfd8a40ed52065ebf67ab302d59",
+      "raw": "def solution(lst):\n    return sum(x for idx, x in enumerate(lst) if idx % 2 == 0 and x % 2 == 1)"
+    },
+    {
+      "request_sha256": "98f29b851b94ab36fa63e802e5653d6a529dad36a161b9ec3883b26551e4a0c8",
+      "raw": "def make_a_pile(n):\n    return [n + 2 * i for i in range(n)]"
+    },
+    {
+      "request_sha256": "dcc603f61ec03fd9ed21dfd01c53b8a4d9d59de11f009b869dc84e349d3d3082",
+      "raw": "def strange_sort_list(lst):\n    values = sorted(lst)\n    res = []\n    left, right = 0, len(values) - 1\n    while left <= right:\n        res.append(values[left])\n        if left < right:\n            res.append(values[right])\n        left += 1\n        right -= 1\n    return res"
+    },
+    {
+      "request_sha256": "4331475ea013e639920aa8bc141c48960361c3668497738af00ee904e962d5db",
+      "raw": "def solve(s):\n    if not any(c.isalpha() for c in s):\n        return s[::-1]\n    return ''.join(c.swapcase() if c.isalpha() else c for c in s)"
+    },
+    {
+      "request_sha256": "a2c8ea8ad2bfe7122ad00bfafad179d0cc0356b86ad8410d25f2b9c4a34a892c",
+      "raw": "def largest_smallest_integers(lst):\n    largest_negative = None\n    smallest_positive = None\n\n    for x in lst:\n        if x < 0 and (largest_negative is None or x > largest_negative):\n            largest_negative = x\n        elif x > 0 and (smallest_positive is None or x < smallest_positive):\n            smallest_positive = x\n\n    return (largest_negative, smallest_positive)"
+    },
+    {
+      "request_sha256": "da14656369708196176f73411850044852bd3982e76991f572837d119c543e22",
+      "raw": "def is_nested(string):\n    opening_bracket_index = []\n    closing_bracket_index = []\n    for i in range(len(string)):\n        if string[i] == '[':\n            opening_bracket_index.append(i)\n        elif string[i] == ']':\n            closing_bracket_index.append(i)\n    closing_bracket_index.reverse()\n    cnt = 0\n    i = 0\n    l = len(closing_bracket_index)\n    for idx in opening_bracket_index:\n        if i < l and idx < closing_bracket_index[i]:\n            cnt += 1\n            i += 1\n    return cnt >= 2"
+    },
+    {
+      "request_sha256": "edcac5c7473d6fdae100e65a26bfe0a5869977483370c55ad67984d954e251f0",
+      "raw": "def fib4(n: int):\n    results = [0, 0, 2, 0]\n    if n < 4:\n        return results[n]\n\n    for _ in range(4, n + 1):\n        results.append(results[-1] + results[-2] + results[-3] + results[-4])\n        results.pop(0)\n\n    return results[-1]"
+    },
+    {
+      "request_sha256": "1f73823847f3be729392fe49da4b0b106a9571e8a0167b99e362a73d62405e44",
+      "raw": "def pluck(arr):\n    result = []\n    for i, value in enumerate(arr):\n        if value % 2 == 0 and (not result or value < result[0]):\n            result = [value, i]\n    return result"
+    },
+    {
+      "request_sha256": "610c4b666212a203b0deafc15bf1e80daa26c684fbb88ebe306dca1ead2acc2e",
+      "raw": "def get_closest_vowel(word):\n    vowels = set(\"aeiouAEIOU\")\n    for i in range(len(word) - 2, 0, -1):\n        if word[i] in vowels and word[i - 1] not in vowels and word[i + 1] not in vowels:\n            return word[i]\n    return \"\""
+    },
+    {
+      "request_sha256": "ea65cdfc73cf1922f3f038657ebb55f005b54063d18e470f523ddee7db9097a9",
+      "raw": "def is_equal_to_sum_even(n):\n    return n % 2 == 0 and n >= 8"
+    },
+    {
+      "request_sha256": "9e3e80c76ba8edc499377bd88878c3c45c26fb996eca6c38de9ec1aed5f6a6c3",
+      "raw": "def add_elements(arr, k):\n    return sum(elem for elem in arr[:k] if len(str(elem)) <= 2)"
+    },
+    {
+      "request_sha256": "15e224eeb7dc2f0a34ed105f0e218480f107f034ad862c1cfa5f4400a849f1af",
+      "raw": "def count_distinct_characters(string: str) -> int:\n    return len(set(string.lower()))"
+    },
+    {
+      "request_sha256": "0cb58eee80b86ed9c669da878dc633a3355e4c5bfe0f870bc23885efb9ca3e32",
+      "raw": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    return ''.join(strings)"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "week11_csv": "weeks\\week11_thinking_budget\\per_run.csv",
+  "week11_csv_sha256": "46a95170642a30e795cfad35008dc3803202242a6e05ec4f14d973ae99b7b7cb",
+  "observable_prefix_sha256": "615735be7eca3c910d2b5b423c7b9ef53dc73361f51cb9163fa5cc012d5b4dab",
+  "public_task_manifest_sha256": "ea76d0533ee63bd654d079d0c0406be510030c59e38a7871d28b826c7255e9f1",
+  "public_prefix_runs": {
+    "qwen3-1.7b-think": 120,
+    "qwen3-4b-original-think": 120,
+    "qwen3-8b-think": 0
+  },
+  "model_versions": {
+    "qwen3-1.7b-think": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "qwen3-4b-original-think": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "qwen3-8b-think": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "tasks": 40,
+  "repeats": 3,
+  "paired_streams": 360,
+  "caps": [
+    16384,
+    24576
+  ],
+  "max_model_calls": 2,
+  "bootstrap": {
+    "unit": "task",
+    "draws": 5000,
+    "seed": 42,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "second_cap": {
+    "truncated": 24576,
+    "syntax": 16384,
+    "public_failure": 16384
+  },
+  "modes": {
+    "single_model": "Resume the same stream on low-cap truncation unless the prefix passes public tests.",
+    "fallback": "Keep the first cap at 16k; on observable failure call a different model.",
+    "resume_then_fallback": "Continue one stream on truncation; if it still truncates, or the 16k completion fails syntax/public tests, call a different model."
+  },
+  "primary": {
+    "evidence": "public_prefix",
+    "first_model": "qwen3-1.7b-think",
+    "second_model": "qwen3-4b-original-think",
+    "mode": "fallback"
+  },
+  "notes": [
+    "24k answer text is never inspected. Its termination state is available only after continuing;",
+    "full-test verdicts of returned candidates are read only for scoring, never for routing.",
+    "Same-stream continuation counts as one call and needs a decoder that can preserve state.",
+    "Second model is prompt-only, same task/repeat seed; no counterfactual feedback-conditioned output.",
+    "Fallback returns the second model unconditionally; no unpurchased candidate selection.",
+    "8B public prefix evidence is not imputed when unavailable; all models have truncation-only results.",
+    "Sandbox traps and incomplete checks abstain. Public passes only verify sampled examples.",
+    "Fixed-cap cascade controls share the adaptive first-stage and trigger; only the second cap changes.",
+    "Matched controls are expectations of label-independent mixtures of the fixed policies, not new runs.",
+    "Nominal matching fixes expected allocated tokens; time matching fixes expected observed active time.",
+    "Match weights are recomputed within paired bootstrap draws; intervals are exploratory, unadjusted.",
+    "Elapsed time is archived GPU active time summed over purchased stages; excludes verification, pauses and model load/switch overhead. No new GPU calls or paid services.",
+    "An always-resume-on-truncation rule equals fixed 24k on the same stream unless a public-pass prefix can be accepted early; it does not itself improve cost or accuracy."
+  ],
+  "replay_cpu_elapsed_seconds": 44.98085059999721
+}

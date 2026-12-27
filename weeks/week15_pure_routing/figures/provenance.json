@@ -1,0 +1,57 @@
+{
+  "routing": {
+    "settings": {
+      "formats": [
+        "png"
+      ],
+      "dpi": 300.0,
+      "transparent": false,
+      "tiff_rgb": false,
+      "bbox_inches": null,
+      "pad_inches": 0.1,
+      "facecolor": "white",
+      "font_mode": "truetype",
+      "figure_size_inches": [
+        6.141732283464568,
+        2.0866141732283467
+      ]
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    },
+    "provenance": {
+      "source": "weeks/week15_pure_routing/results/adaptive/summary.json",
+      "sha256": "28a985722751f9e138b68ebee04fb85c0df1231b7a710b7422454249248a1666",
+      "rows": [
+        [
+          "Pilot",
+          6.166666666666667,
+          3.5175879396984926,
+          8.877721943048575
+        ],
+        [
+          "Grid",
+          6.0,
+          0.0,
+          14.0
+        ],
+        [
+          "Pair100",
+          6.0,
+          2.0,
+          11.0
+        ]
+      ],
+      "columns": [
+        "label",
+        "difference_pp",
+        "lower_pp",
+        "upper_pp"
+      ],
+      "uncertainty": "Paired percentile 95% CI; 5000 draws; seed 42; 199, 50 and 100 source groups respectively, original token limits",
+      "missing": "Required values must be present. No interpolation or smoothing.",
+      "destination": "Repository and mentor update; 156 mm. No journal target specified."
+    }
+  }
+}

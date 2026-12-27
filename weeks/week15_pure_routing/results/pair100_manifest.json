@@ -1,0 +1,53 @@
+{
+  "study": "pair100",
+  "primary": "Cascade minus fixed Qwen3-8B Thinking, full tests",
+  "repeats": 1,
+  "seed": "42 + task index",
+  "inputs": {
+    "pipeline/__init__.py": "13d6b681303fdcaade468af7af8d4d22c758923558b793204fee221c9a6574ce",
+    "pipeline/schema.py": "f6c3395ecfe926f9ea797ae282a40c4096782fdd8664985270085a269ec8061a",
+    "pipeline/prompts.py": "f2014abee8dff806bd6c25604923834fc52e56afacd39221091d18c92bdbf79f",
+    "pipeline/execution.py": "9937d33dd4e96ee9ffe6e48183dbe093ba6b011dda08f22344840043cf67e912",
+    "pipeline/week11.py": "e073544f65d96388cdec5528e95406e82780d26b69008bbbd0f517c40256f41b",
+    "pipeline/week11_decode.py": "bfb9608e39e75987d5c8e05f1960d8137e38c26186878b4a30103b13c1130a2f",
+    "pipeline/week11_grade.py": "2fc795dbc4b12dbf593440e5c91fe48603cb3db773451752da73cb18f970e567",
+    "pipeline/week11_weights.py": "8cb79b89d4f3c784cc80953be73b29ca062c1da506a382cc2967feb2b391d670",
+    "pipeline/week12_contract.py": "77974a6dd17246e0d6b02e43846272f8ae55ffbc2e63c46c6b0bd8477d7f5666",
+    "pipeline/week12_data.py": "15b56ac90795d4573e70cf9c34957212778faa79b1676ac09f0fd35fa0e97839",
+    "pipeline/week12_literal.py": "947f522b3f5b990d64fe4163b5aa88b0c654b369237ecbf530f4a02029e27b8d",
+    "pipeline/week12_policy.py": "fb05906c71c990a45b659e4afc09355006faf9f927cc47c56b6bb6e971baa072",
+    "pipeline/week12_replay.py": "7ac9eecf023c5ab4578398fe5aa5affee50362d015f91d42f73a3e5df3552d8b",
+    "pipeline/week13_verify.py": "af1a5e8780f688df4f44cc730e65999387f1b3ae312f358ae67782457cc79f0e",
+    "pipeline/week15_examples.py": "ccca47a9696d7761a36f021891deae77a906c5ac4c3057138f739399bdcd35a8",
+    "pipeline/week15_general.py": "726978843b9835bc8b3ae0fb19e4ad6b5fa776599b245856acc38462d5c1f86f",
+    "pipeline/week15_grid.py": "aaf61a5753b5c36c65fd252751f506eb2c768ad5b5f6e414bb1f045f3b1877ef",
+    "pipeline/week15_holdout.py": "4ebeb02a299569e9a420d4b089b727710294eef70d678fe3b49d284c8340e9f5",
+    "pipeline/week15_policy.py": "147de3d8d3131cc94a9b82f4e43ae152a40316f5fbbe94a3006e684e5cbc187c",
+    "pipeline/week15_review.py": "8f6e51391e5ac7f350bdb3ed80eb8f72ee2cbec8abb87aa77d05141a7fd62081",
+    "pipeline/week15_verify.py": "b384050f4a889c0e700c6accea9182d290fc2516ba3af47b29620962c2149d54",
+    "pipeline/week15_cascade.py": "c11024a4c3c997aec6f84037c97ab5b7aa9f6a1154aa7b2a615df70dc34b0bf2",
+    "pipeline/week15_pair.py": "4c4d2f599333f092bf89a837f88d95ad55cf1b8d4fe0e0828a34a691e8d13744"
+  },
+  "tasks": "174a21ca16cc9c7930a8bcf85941551e70879e0d1dadb36777fc4dbf77fef103",
+  "categories": {
+    "algorithm": 20,
+    "function_writing": 20,
+    "bug_fixing": 20,
+    "data_science": 20,
+    "code_reasoning": 20
+  },
+  "modes": [
+    "qwen3-8b-think",
+    "qwen3-8b",
+    "qwen3-4b-original-think",
+    "qwen3-4b"
+  ],
+  "comparison": "paired two-sided exact McNemar; stratified paired bootstrap 5000 seed 42",
+  "sources": {
+    "pipeline.week15_pair_algo": "827bc3544724a7cc8dc99426fb10b2b89e98afa560ea3f75c99e7e7fa3542ca3",
+    "pipeline.week15_pair_functions": "8babb6da36a4e40ebb64ad752a3a7a05aff82cf7ca422a45f149c6057a55c518",
+    "pipeline.week15_pair_repairs": "9c5fb35a901ff73ae8c16c0ccbcdeb30daea81ee5a6e2c8ad477f15f10003456",
+    "pipeline.week15_pair_data": "f01d6722e9d4b60ffe27dbd2697123c61b7a411322c777abd589adc9655e73e6",
+    "pipeline.week15_pair_reason": "86ed1625064ec5f0fbee52949dbf9f9f7b39e94b797d365d0e779c58664fa03f"
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "policy_sha256": "15439e1391d716d10a47eebbddb4f01e2ef1e8900020c8a5feb1178cf1762779",
+  "pilot_sha256": "34fb687922fe48bff3926e3b00d8fe94df61f153f7edf3868d49a9bc660a254e",
+  "grid_sha256": "9a374dd11b496a53834ff40df5fa9a1521c43bbb79bab9496ad41d04811fe521",
+  "pair_run": "938cd07f2d5ab033caef823335403302a2f7785f4e46f5dc0046f852a3dabba2",
+  "smoke_files": {
+    "tasks.jsonl": "da07c1023946e0236e97a48985636a0b823f58362b218318bbbc5abfd28e1f8e",
+    "runs_sandbox.jsonl": "675152ea7c744c463a64612e34731f98524dc440fde0a889dbaa125c7371cd15"
+  },
+  "smoke_raw_sha256": "aadfe9f3e7fe4a1ff5cf1c4af7a658dedec6bde06d3409c2e454642b26928998",
+  "smoke_groups_in_older_direct_pool": 37,
+  "design": "Development replay: pilot, grid, Pair100. Grid chat removes public checks. Archive transfer: smoke excluding development source groups and exact prompts; shorter caps, smoke_full adds four new 4B Thinking purchases. Guarded is post hoc on all cohorts. Paired bootstrap by group, 5000 draws seed 42.",
+  "pilot": {
+    "n": 600,
+    "groups": 199,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 473,
+    "first_passed": 446,
+    "expert": 447,
+    "tokens": 3015284,
+    "expert_tokens": 2706730,
+    "calls": 690,
+    "wins": 27,
+    "losses": 1,
+    "delta_pp": 4.333333333333334,
+    "ci95_pp": [
+      2.3330431177446105,
+      6.633499170812604
+    ],
+    "worst_leave_one_group_pp": 3.8525963149078724,
+    "by_kind": {
+      "algorithm": {
+        "passed": 76,
+        "expert": 73
+      },
+      "bug_fixing": {
+        "passed": 104,
+        "expert": 102
+      },
+      "code_reasoning": {
+        "passed": 105,
+        "expert": 100
+      },
+      "data_science": {
+        "passed": 98,
+        "expert": 83
+      },
+      "function_writing": {
+        "passed": 90,
+        "expert": 89
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 543,
+      "qwen3-4b-original-think": 57
+    },
+    "returned": {
+      "qwen3-8b-think": 499,
+      "qwen3-4b": 22,
+      "qwen3-4b-original-think": 68,
+      "qwen3-8b": 11
+    }
+  },
+  "pilot_reduced": {
+    "n": 600,
+    "groups": 199,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 463,
+    "first_passed": 447,
+    "expert": 447,
+    "tokens": 2934104,
+    "expert_tokens": 2706730,
+    "calls": 690,
+    "wins": 16,
+    "losses": 0,
+    "delta_pp": 2.666666666666667,
+    "ci95_pp": [
+      1.1666666666666667,
+      4.355108877721943
+    ],
+    "worst_leave_one_group_pp": 2.1775544388609713,
+    "by_kind": {
+      "algorithm": {
+        "passed": 76,
+        "expert": 73
+      },
+      "bug_fixing": {
+        "passed": 104,
+        "expert": 102
+      },
+      "code_reasoning": {
+        "passed": 100,
+        "expert": 100
+      },
+      "data_science": {
+        "passed": 93,
+        "expert": 83
+      },
+      "function_writing": {
+        "passed": 90,
+        "expert": 89
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 600
+    },
+    "returned": {
+      "qwen3-8b-think": 560,
+      "qwen3-4b": 29,
+      "qwen3-8b": 11
+    }
+  },
+  "grid": {
+    "n": 50,
+    "groups": 50,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 47,
+    "first_passed": 45,
+    "expert": 44,
+    "tokens": 187089,
+    "expert_tokens": 185509,
+    "calls": 53,
+    "wins": 3,
+    "losses": 0,
+    "delta_pp": 6.0,
+    "ci95_pp": [
+      0.0,
+      14.000000000000002
+    ],
+    "worst_leave_one_group_pp": 4.081632653061225,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9
+      },
+      "bug_fixing": {
+        "passed": 10,
+        "expert": 9
+      },
+      "code_reasoning": {
+        "passed": 10,
+        "expert": 9
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 45,
+      "qwen3-4b-original-think": 5
+    },
+    "returned": {
+      "qwen3-8b-think": 43,
+      "qwen3-4b": 1,
+      "qwen3-4b-original-think": 6
+    }
+  },
+  "chat": {
+    "n": 50,
+    "groups": 50,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 47,
+    "first_passed": 45,
+    "expert": 44,
+    "tokens": 187089,
+    "expert_tokens": 185509,
+    "calls": 53,
+    "wins": 3,
+    "losses": 0,
+    "delta_pp": 6.0,
+    "ci95_pp": [
+      0.0,
+      14.000000000000002
+    ],
+    "worst_leave_one_group_pp": 4.081632653061225,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9
+      },
+      "bug_fixing": {
+        "passed": 10,
+        "expert": 9
+      },
+      "code_reasoning": {
+        "passed": 10,
+        "expert": 9
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 45,
+      "qwen3-4b-original-think": 5
+    },
+    "returned": {
+      "qwen3-8b-think": 43,
+      "qwen3-4b": 1,
+      "qwen3-4b-original-think": 6
+    }
+  },
+  "pair100": {
+    "n": 100,
+    "groups": 100,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 80,
+    "first_passed": 79,
+    "expert": 78,
+    "tokens": 601455,
+    "expert_tokens": 581096,
+    "calls": 104,
+    "wins": 3,
+    "losses": 1,
+    "delta_pp": 2.0,
+    "ci95_pp": [
+      -2.0,
+      6.0
+    ],
+    "worst_leave_one_group_pp": 1.0101010101010102,
+    "by_kind": {
+      "algorithm": {
+        "passed": 15,
+        "expert": 15
+      },
+      "bug_fixing": {
+        "passed": 15,
+        "expert": 15
+      },
+      "code_reasoning": {
+        "passed": 14,
+        "expert": 12
+      },
+      "data_science": {
+        "passed": 18,
+        "expert": 18
+      },
+      "function_writing": {
+        "passed": 18,
+        "expert": 18
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 90,
+      "qwen3-4b-original-think": 10
+    },
+    "returned": {
+      "qwen3-8b-think": 89,
+      "qwen3-4b-original-think": 11
+    }
+  },
+  "smoke": {
+    "n": 37,
+    "groups": 37,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 27,
+    "first_passed": 26,
+    "expert": 26,
+    "tokens": 148247,
+    "expert_tokens": 140618,
+    "calls": 47,
+    "wins": 1,
+    "losses": 0,
+    "delta_pp": 2.7027027027027026,
+    "ci95_pp": [
+      0.0,
+      8.108108108108109
+    ],
+    "worst_leave_one_group_pp": 0.0,
+    "by_kind": {
+      "algorithm": {
+        "passed": 2,
+        "expert": 2
+      },
+      "bug_fixing": {
+        "passed": 3,
+        "expert": 2
+      },
+      "code_reasoning": {
+        "passed": 9,
+        "expert": 9
+      },
+      "data_science": {
+        "passed": 6,
+        "expert": 6
+      },
+      "function_writing": {
+        "passed": 7,
+        "expert": 7
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 37
+    },
+    "returned": {
+      "qwen3-8b-think": 34,
+      "qwen3-4b": 2,
+      "qwen3-8b": 1
+    }
+  },
+  "smoke_full_menu_bounds": {
+    "missing": 4,
+    "min_passed": 24,
+    "max_passed": 28
+  },
+  "guarded_sha256": "212553405ac6c992368fd9cb3d46862772b668238dd9b1d970b2cb1aa311224b",
+  "guarded_pilot": {
+    "n": 600,
+    "groups": 199,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 474,
+    "first_passed": 447,
+    "expert": 447,
+    "tokens": 3033630,
+    "expert_tokens": 2706730,
+    "calls": 690,
+    "wins": 27,
+    "losses": 0,
+    "delta_pp": 4.5,
+    "ci95_pp": [
+      2.5,
+      6.701805230774309
+    ],
+    "worst_leave_one_group_pp": 4.0201005025125625,
+    "by_kind": {
+      "algorithm": {
+        "passed": 76,
+        "expert": 73
+      },
+      "bug_fixing": {
+        "passed": 104,
+        "expert": 102
+      },
+      "code_reasoning": {
+        "passed": 106,
+        "expert": 100
+      },
+      "data_science": {
+        "passed": 98,
+        "expert": 83
+      },
+      "function_writing": {
+        "passed": 90,
+        "expert": 89
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 600
+    },
+    "returned": {
+      "qwen3-8b-think": 556,
+      "qwen3-4b": 22,
+      "qwen3-8b": 11,
+      "qwen3-4b-original-think": 11
+    }
+  },
+  "guarded_grid": {
+    "n": 50,
+    "groups": 50,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 46,
+    "first_passed": 44,
+    "expert": 44,
+    "tokens": 187485,
+    "expert_tokens": 185509,
+    "calls": 53,
+    "wins": 2,
+    "losses": 0,
+    "delta_pp": 4.0,
+    "ci95_pp": [
+      0.0,
+      10.0
+    ],
+    "worst_leave_one_group_pp": 2.0408163265306123,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9
+      },
+      "bug_fixing": {
+        "passed": 10,
+        "expert": 9
+      },
+      "code_reasoning": {
+        "passed": 9,
+        "expert": 9
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 50
+    },
+    "returned": {
+      "qwen3-8b-think": 48,
+      "qwen3-4b": 1,
+      "qwen3-4b-original-think": 1
+    }
+  },
+  "guarded_pair100": {
+    "n": 100,
+    "groups": 100,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 79,
+    "first_passed": 78,
+    "expert": 78,
+    "tokens": 607066,
+    "expert_tokens": 581096,
+    "calls": 105,
+    "wins": 1,
+    "losses": 0,
+    "delta_pp": 1.0,
+    "ci95_pp": [
+      0.0,
+      3.0
+    ],
+    "worst_leave_one_group_pp": 0.0,
+    "by_kind": {
+      "algorithm": {
+        "passed": 15,
+        "expert": 15
+      },
+      "bug_fixing": {
+        "passed": 15,
+        "expert": 15
+      },
+      "code_reasoning": {
+        "passed": 13,
+        "expert": 12
+      },
+      "data_science": {
+        "passed": 18,
+        "expert": 18
+      },
+      "function_writing": {
+        "passed": 18,
+        "expert": 18
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 100
+    },
+    "returned": {
+      "qwen3-8b-think": 98,
+      "qwen3-4b-original-think": 2
+    }
+  },
+  "supplement_sha256": "0c942dc5d521158f2ab8f15ce4f8c5e340cff0b84bf17d65994154767ac2e8fa",
+  "smoke_full": {
+    "n": 37,
+    "groups": 37,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 26,
+    "first_passed": 25,
+    "expert": 26,
+    "tokens": 145531,
+    "expert_tokens": 140618,
+    "calls": 47,
+    "wins": 1,
+    "losses": 1,
+    "delta_pp": 0.0,
+    "ci95_pp": [
+      -8.108108108108109,
+      8.108108108108109
+    ],
+    "worst_leave_one_group_pp": -2.7777777777777777,
+    "by_kind": {
+      "algorithm": {
+        "passed": 2,
+        "expert": 2
+      },
+      "bug_fixing": {
+        "passed": 3,
+        "expert": 2
+      },
+      "code_reasoning": {
+        "passed": 8,
+        "expert": 9
+      },
+      "data_science": {
+        "passed": 6,
+        "expert": 6
+      },
+      "function_writing": {
+        "passed": 7,
+        "expert": 7
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 33,
+      "qwen3-4b-original-think": 4
+    },
+    "returned": {
+      "qwen3-8b-think": 30,
+      "qwen3-4b": 2,
+      "qwen3-4b-original-think": 4,
+      "qwen3-8b": 1
+    }
+  },
+  "guarded_smoke": {
+    "n": 37,
+    "groups": 37,
+    "menu": [
+      "qwen3-8b-think",
+      "qwen3-4b-original-think",
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "passed": 27,
+    "first_passed": 26,
+    "expert": 26,
+    "tokens": 148247,
+    "expert_tokens": 140618,
+    "calls": 47,
+    "wins": 1,
+    "losses": 0,
+    "delta_pp": 2.7027027027027026,
+    "ci95_pp": [
+      0.0,
+      8.108108108108109
+    ],
+    "worst_leave_one_group_pp": 0.0,
+    "by_kind": {
+      "algorithm": {
+        "passed": 2,
+        "expert": 2
+      },
+      "bug_fixing": {
+        "passed": 3,
+        "expert": 2
+      },
+      "code_reasoning": {
+        "passed": 9,
+        "expert": 9
+      },
+      "data_science": {
+        "passed": 6,
+        "expert": 6
+      },
+      "function_writing": {
+        "passed": 7,
+        "expert": 7
+      }
+    },
+    "first": {
+      "qwen3-8b-think": 37
+    },
+    "returned": {
+      "qwen3-8b-think": 34,
+      "qwen3-4b": 2,
+      "qwen3-8b": 1
+    }
+  }
+}

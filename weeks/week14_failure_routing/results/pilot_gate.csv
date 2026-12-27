@@ -1,0 +1,2 @@
+dataset,policy,n,first_passed,any_qwen_passed,correct_gate,missed_failures,unnecessary,routed_passed,gate_pct,oracle_coverage_pct
+pilot,guarded_pure,600,416,492,530,67,3,466,88.33333333333333,94.71544715447155

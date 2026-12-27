@@ -1,0 +1,13 @@
+{
+  "actions": {
+    "fragment/qwen3-8b/flagged": "qwen3-4b",
+    "function/qwen3-4b/failed": "qwen3-8b",
+    "literal/qwen3-8b/cut": "",
+    "literal/qwen3-8b/failed": "qwen3-4b",
+    "program/qwen3-4b/cut": "qwen3-4b",
+    "program/qwen3-4b/failed": "qwen3-4b"
+  },
+  "check": "full",
+  "expert": "qwen3-8b",
+  "retry_only": false
+}

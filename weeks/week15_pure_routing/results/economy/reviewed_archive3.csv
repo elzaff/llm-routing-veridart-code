@@ -1,0 +1,4 @@
+task_id,group,repeat,kind,first,second,returned,reason,first_passed,passed,expert,tokens,expert_tokens,cost,expert_cost
+livecodebench/abc400_d,livecodebench/abc400_d,0,algorithm,qwen3-4b,qwen3-8b-think,qwen3-4b,failed,0,0,0,17597,16384,0.04030866650827184,0.03787734108620415
+livecodebench/arc190_a,livecodebench/arc190_a,0,algorithm,qwen3-4b,qwen3-8b,qwen3-4b,incomplete,0,0,0,9091,16384,0.02204447010164292,0.03787734108620415
+livecodebench/3771,livecodebench/3771,0,algorithm,qwen3-4b,,qwen3-4b,accept_first,0,0,0,285,16384,0.0005712512327199441,0.03787734108620415

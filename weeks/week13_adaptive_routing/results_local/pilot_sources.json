@@ -1,0 +1,404 @@
+{
+  "wasi_sha256": "e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763",
+  "public_sources": [
+    {
+      "request_sha256": "336bcfc517c26426a56a370b5f6b612c5de7151c42bd4a7c1dd593fe91febacf",
+      "method": "mutation",
+      "code": "def count_up_to(n):\n    primes = []\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, i):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n    return primes",
+      "public": "pass",
+      "seconds": 0.09065659996122122
+    },
+    {
+      "request_sha256": "a0fbbf039f18bad655a21e837ca842620aee16b37a1961f3541bd406943f6316",
+      "method": "mutation",
+      "code": "def by_length(arr):\n    dic = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'}\n    sorted_arr = sorted(arr, reverse=True)\n    new_arr = []\n    for var in sorted_arr:\n        try:\n            new_arr.append(dic[var])\n        except:\n            pass\n    return new_arr",
+      "public": "pass",
+      "seconds": 0.08323350001592189
+    },
+    {
+      "request_sha256": "b155bb675dc5767797bb3bd35fcc9ace176625bcd0793ed29a93e7e6aefddfeb",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.007248999958392233
+    },
+    {
+      "request_sha256": "fee90ca3a85ed69bf44d387153908f6b434c77daff7b7ea2bfbdee8f2fc7c95b",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.09760660002939403
+    },
+    {
+      "request_sha256": "247d45a66b4f9e0ac14cc3e6714af5b8cb359554251e305af589c6e0f467bc20",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.020909300015773624
+    },
+    {
+      "request_sha256": "a30708c630e6473a7c831bdae9dc94b68f4e0c1b340b173716a4303fde82a2bb",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.011582400009501725
+    },
+    {
+      "request_sha256": "17d916f75e79e8729195930398e9c39a0ed3b2f0a1c0fea3f3e7ffb56e1f01a1",
+      "method": "mutation",
+      "code": "def check_dict_case(dict):\n    if len(dict.keys()) == 0:\n        return False\n    else:\n        state = 'start'\n        for key in dict.keys():\n            if isinstance(key, str) == False:\n                state = 'mixed'\n                break\n            if state == 'start':\n                if key.isupper():\n                    state = 'upper'\n                elif key.islower():\n                    state = 'lower'\n                else:\n                    break\n            elif state == 'upper' and (not key.isupper()) or (state == 'lower' and (not key.islower())):\n                state = 'mixed'\n                break\n            else:\n                break\n        return state == 'upper' or state == 'lower'",
+      "public": "pass",
+      "seconds": 0.0998688000254333
+    },
+    {
+      "request_sha256": "a52a70bc198964205819cab948a8c19e1609110c99c482c766db9a268909408e",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.013757200038526207
+    },
+    {
+      "request_sha256": "d8add06c335b0599310f34dd3f33a7e7d685157df3edc5977f1bb1bee34347e6",
+      "method": "mutation",
+      "code": "def sum_squares(lst):\n    result = []\n    for i in range(len(lst)):\n        if i % 3 == 0:\n            result.append(lst[i] ** 2)\n        elif i % 4 == 0:\n            result.append(lst[i] ** 3)\n        else:\n            result.append(lst[i])\n    return sum(result)",
+      "public": "pass",
+      "seconds": 0.08828680001897737
+    },
+    {
+      "request_sha256": "124e62d44454fc9171b3be7bcd69cc2bc20e0325d2f8a46b185add0114ab666f",
+      "method": "mutation",
+      "code": "def get_max_triples(n):\n    A = [i * i for i in range(0, n + 1)]\n    ans = []\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                if (A[i] + A[j] + A[k]) % 3 == 0:\n                    ans += [(A[i], A[j], A[k])]\n    return len(ans)",
+      "public": "pass",
+      "seconds": 0.07995210000080988
+    },
+    {
+      "request_sha256": "163a6371bfe15f8177f298b6bc2b51bddb20ae4d80191a4728fd0c9a04761cbd",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00290829996811226
+    },
+    {
+      "request_sha256": "213e9d78768e052bd7cf4fb430765edd6e8b0902f2c21af62bff52c71118a17a",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.009472400008235127
+    },
+    {
+      "request_sha256": "7bf34886dcefe8d2f3fb3e8feeca8643779dcc996421119c6892b350ed0024a2",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.02940560004208237
+    },
+    {
+      "request_sha256": "cc6dc478b9d699991bcb71ead7f7430a0ab35fe3a85d2daa4f0bbd72a32735ec",
+      "method": "mutation",
+      "code": "def find_max(words):\n    return sorted(words, key=lambda item: (-len(item), item))[0]",
+      "public": "pass",
+      "seconds": 0.07414859998971224
+    },
+    {
+      "request_sha256": "2f0499b2646f8893a0081c00a7cb305b9154c8812a12b04bc51caeb7c1d73e57",
+      "method": "mutation",
+      "code": "def sort_array(array):\n    return [] if len(array) == 0 else sorted(array, reverse=(array[0] + array[-1]) % 2 == 0)",
+      "public": "pass",
+      "seconds": 0.07395049999468029
+    },
+    {
+      "request_sha256": "4b37cc55d3a915568d6ecbbc9617e92a1cdb5c2a263a3d4d3b5bda89bf82e90f",
+      "method": "mutation",
+      "code": "def will_it_fly(q, w):\n    if sum(q) > w:\n        return False\n    i, j = (0, len(q) - 1)\n    while i < j:\n        if q[i] != q[j]:\n            return False\n        i += 1\n        j -= 1\n    return True",
+      "public": "pass",
+      "seconds": 0.08035439997911453
+    },
+    {
+      "request_sha256": "57f1db0d198f385d949959fc430ce10bc73cb7428e30db8a6c369f64cdf0c670",
+      "method": "mutation",
+      "code": "def digitSum(s):\n    if s == '':\n        return 0\n    return sum((ord(char) if not char.islower() else 0 for char in s))",
+      "public": "pass",
+      "seconds": 0.08808389998739585
+    },
+    {
+      "request_sha256": "5683bb7a8dc8cd2d35f2e222c30604e65537258416f7e363557df911552eba55",
+      "method": "mutation",
+      "code": "def string_sequence(n: int) -> str:\n    return ' '.join([str(x) for x in range(n + 1)])",
+      "public": "pass",
+      "seconds": 0.08751809998648241
+    },
+    {
+      "request_sha256": "98c9203e09fc2629545b9ce46c81e89a7e365f09942732514c2535660bb9c01b",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0020252999966032803
+    },
+    {
+      "request_sha256": "bb77108769f1950336be523e9278bbd2bd423123b9033f1012aaf56d9c593d86",
+      "method": "mutation",
+      "code": "def intersection(interval1, interval2):\n\n    def is_prime(num):\n        if num == 1 or num == 0:\n            return False\n        if num == 2:\n            return True\n        for i in range(2, num):\n            if num % i == 0:\n                return False\n        return True\n    l = max(interval1[0], interval2[0])\n    r = min(interval1[1], interval2[1])\n    length = r - l\n    if length > 0 and is_prime(length):\n        return 'YES'\n    return 'NO'",
+      "public": "pass",
+      "seconds": 0.10131779999937862
+    },
+    {
+      "request_sha256": "b2e93177e7710c98b30779bffb8a98d608b2aa52f515644f7071890648379c68",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0014924000133760273
+    },
+    {
+      "request_sha256": "36a598d7f8cfaee93271d58edd80bf33a58427dace0e50f514d2b3665d5ea192",
+      "method": "synthesis",
+      "code": "def find_sum(arr):\n    return sum(dict.fromkeys(arr))\n",
+      "public": "pass",
+      "seconds": 0.19154879997950047
+    },
+    {
+      "request_sha256": "1d33b4790f196f7c07f03ec7f327f03be37ff16f56da3473e46e93b804171563",
+      "method": "synthesis",
+      "code": "def capital_words_spaces(str1):\n    return str1[:1] + ''.join(' ' + _item if _item.isupper() else _item for _item in str1[1:])\n",
+      "public": "pass",
+      "seconds": 0.08208970003761351
+    }
+  ],
+  "draft_sources": [
+    {
+      "request_sha256": "336bcfc517c26426a56a370b5f6b612c5de7151c42bd4a7c1dd593fe91febacf",
+      "draft_sha256": "9b8e8d404e5c69bd4fe25f2c4911cb28f6922af81ba333d7cb94f78cafaaa8d7",
+      "code": "def count_up_to(n):\n    primes = []\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, int(i ** 0.5) + 1):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n    return primes",
+      "public": "pass",
+      "seconds": 0.0803767999750562
+    },
+    {
+      "request_sha256": "a0fbbf039f18bad655a21e837ca842620aee16b37a1961f3541bd406943f6316",
+      "draft_sha256": "377e26673c7304df7c5279e23c9233a205cb10e267b821676665f422aa4ca3bb",
+      "code": "def by_length(arr):\n    dic = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine'}\n    sorted_arr = sorted(arr, reverse=True)\n    new_arr = []\n    for var in sorted_arr:\n        if var in dic:\n            new_arr.append(dic[var])\n    return new_arr",
+      "public": "pass",
+      "seconds": 0.10676019999664277
+    },
+    {
+      "request_sha256": "b155bb675dc5767797bb3bd35fcc9ace176625bcd0793ed29a93e7e6aefddfeb",
+      "draft_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "code": null,
+      "public": "abstain",
+      "seconds": 3.8300000596791506e-05
+    },
+    {
+      "request_sha256": "b155bb675dc5767797bb3bd35fcc9ace176625bcd0793ed29a93e7e6aefddfeb",
+      "draft_sha256": "2e747ea807c2555b972a3febc57fe9de8081b7e23bab50bed8218daee3995420",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00410700001521036
+    },
+    {
+      "request_sha256": "b155bb675dc5767797bb3bd35fcc9ace176625bcd0793ed29a93e7e6aefddfeb",
+      "draft_sha256": "d73e564abcc774191c854106e8e92da0f401a16d0da0581d22a85742654af004",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0047067999839782715
+    },
+    {
+      "request_sha256": "247d45a66b4f9e0ac14cc3e6714af5b8cb359554251e305af589c6e0f467bc20",
+      "draft_sha256": "6ce5544eafd435d1bdbbda398b6ceecc0bf7ebe2d8c6e9245b723010718f2214",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00041450001299381256
+    },
+    {
+      "request_sha256": "247d45a66b4f9e0ac14cc3e6714af5b8cb359554251e305af589c6e0f467bc20",
+      "draft_sha256": "7c6d6c19a8b04b17f404c18f0d31525f3966f6e6c462ab520b4c7d239983b834",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0004227000172249973
+    },
+    {
+      "request_sha256": "247d45a66b4f9e0ac14cc3e6714af5b8cb359554251e305af589c6e0f467bc20",
+      "draft_sha256": "af89be102d0584d72984badd19c9f89646bde0ff35f8bdf1fe6e28cd5f4a86cc",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0004173999768681824
+    },
+    {
+      "request_sha256": "247d45a66b4f9e0ac14cc3e6714af5b8cb359554251e305af589c6e0f467bc20",
+      "draft_sha256": "83fbfff776c76777a5c326f10673e0d47ba5147671917ee9234ab99fa392ad72",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00038569996831938624
+    },
+    {
+      "request_sha256": "a30708c630e6473a7c831bdae9dc94b68f4e0c1b340b173716a4303fde82a2bb",
+      "draft_sha256": "6216177d08723a7a5252b567b8cec450d23c96aa81cc53a558c473aeb10fa968",
+      "code": "def parabola_directrix(a, b, c):\n    return c - (b ** 2 + 1) * (4 * a)",
+      "public": "pass",
+      "seconds": 1.656710600014776
+    },
+    {
+      "request_sha256": "17d916f75e79e8729195930398e9c39a0ed3b2f0a1c0fea3f3e7ffb56e1f01a1",
+      "draft_sha256": "3a5f5195b9090eb252e87dff176f1b11dcd35176cbd5e09d38e3435c405950ed",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.03304579999530688
+    },
+    {
+      "request_sha256": "17d916f75e79e8729195930398e9c39a0ed3b2f0a1c0fea3f3e7ffb56e1f01a1",
+      "draft_sha256": "9396216221404e593d479aace0e048ef26ff33dc5bd56da847055e342f45869f",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.01891099999193102
+    },
+    {
+      "request_sha256": "d8add06c335b0599310f34dd3f33a7e7d685157df3edc5977f1bb1bee34347e6",
+      "draft_sha256": "727d6cc433c97041410dc893b78392c5d645d99f27aad809fd5352fed41597a5",
+      "code": "def sum_squares(lst):\n    result = []\n    for i in range(len(lst)):\n        if i % 3 == 0:\n            result.append(lst[i] ** 2)\n        elif i // 3 == 1:\n            result.append(lst[i] ** 3)\n        else:\n            result.append(lst[i])\n    return sum(result)",
+      "public": "pass",
+      "seconds": 0.08400140004232526
+    },
+    {
+      "request_sha256": "d8add06c335b0599310f34dd3f33a7e7d685157df3edc5977f1bb1bee34347e6",
+      "draft_sha256": "932d913323e477c227b5d99829b54df8e04ccaa49ce78c9a698920cea5990dfe",
+      "code": "def sum_squares(lst):\n    result = []\n    for i in range(len(lst)):\n        if i % 3 == 0:\n            result.append(lst[i] ** 2)\n        elif i // 3 == 1:\n            result.append(lst[i] ** 3)\n        else:\n            result.append(lst[i])\n    return sum(result)",
+      "public": "pass",
+      "seconds": 0.016491099959239364
+    },
+    {
+      "request_sha256": "124e62d44454fc9171b3be7bcd69cc2bc20e0325d2f8a46b185add0114ab666f",
+      "draft_sha256": "a7ed12282b84af901c289c18145b1175e2e897f16f24d6dd6ecd251f60cbb70c",
+      "code": "def get_max_triples(n):\n    A = [i * i for i in range(0, n + 1)]\n    ans = []\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                if (A[i] + A[j] + A[k]) % 3 == 0:\n                    ans.append((A[i], A[j], A[k]))\n    return len(ans)",
+      "public": "pass",
+      "seconds": 0.07897739997133613
+    },
+    {
+      "request_sha256": "cc6dc478b9d699991bcb71ead7f7430a0ab35fe3a85d2daa4f0bbd72a32735ec",
+      "draft_sha256": "5fa267851caef36b2e005b44ccdaae2ec25ef9b4d9023225ba3dd9a065cde83c",
+      "code": "def find_max(words):\n    return min(words, key=lambda item: (-len(item), item))",
+      "public": "pass",
+      "seconds": 0.08677220001118258
+    },
+    {
+      "request_sha256": "2f0499b2646f8893a0081c00a7cb305b9154c8812a12b04bc51caeb7c1d73e57",
+      "draft_sha256": "509aabd42f3a0b4528c4746b403c5578c8abbeffc7c46435c548bfe2077ba3fd",
+      "code": "def sort_array(array):\n    if not array:\n        return []\n    reverse = (array[0] + array[-1]) % 2 == 0\n    return sorted(array, reverse=reverse)",
+      "public": "pass",
+      "seconds": 0.10957889998098835
+    },
+    {
+      "request_sha256": "4b37cc55d3a915568d6ecbbc9617e92a1cdb5c2a263a3d4d3b5bda89bf82e90f",
+      "draft_sha256": "d32b07e3fe4260768441bb55ab9a72f5c11da4d5002adbfd43d5594088660b5c",
+      "code": "def will_it_fly(q, w):\n    if sum(q) > w:\n        return False\n    i, j = (0, len(q) - 1)\n    while i < j:\n        if q[i] != q[j]:\n            return False\n        i += 1\n        j -= 1\n    return True",
+      "public": "pass",
+      "seconds": 0.007135499967262149
+    },
+    {
+      "request_sha256": "4b37cc55d3a915568d6ecbbc9617e92a1cdb5c2a263a3d4d3b5bda89bf82e90f",
+      "draft_sha256": "cf9a09c26c746d6b0375d968d21be661977975394dea3df1b19cc6965080d8e2",
+      "code": "def will_it_fly(q, w):\n    if sum(q) > w:\n        return False\n    i, j = (0, len(q) - 1)\n    while i < j:\n        if q[i] != q[j]:\n            return False\n        i += 1\n        j -= 1\n    return True",
+      "public": "pass",
+      "seconds": 0.005647699988912791
+    },
+    {
+      "request_sha256": "57f1db0d198f385d949959fc430ce10bc73cb7428e30db8a6c369f64cdf0c670",
+      "draft_sha256": "794ef966714f1b1b294989b8595e14738cf1d23c07163b7cb8d8183e651fb466",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0039780999650247395
+    },
+    {
+      "request_sha256": "5683bb7a8dc8cd2d35f2e222c30604e65537258416f7e363557df911552eba55",
+      "draft_sha256": "f4a58186c1bb50bb2ba36a4e5e357bebfd1b82ff7e587fcd6d65b9de5f1821ea",
+      "code": "def string_sequence(n: int) -> str:\n    return ' '.join([str(x) for x in range(n + 1)])",
+      "public": "pass",
+      "seconds": 0.0016256999806500971
+    },
+    {
+      "request_sha256": "bb77108769f1950336be523e9278bbd2bd423123b9033f1012aaf56d9c593d86",
+      "draft_sha256": "fc4aeac5a2e1fc55a1c02740d22587ca9d1e806a43f357c8985ca7f7ab5e30f1",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.03518050001002848
+    },
+    {
+      "request_sha256": "bb77108769f1950336be523e9278bbd2bd423123b9033f1012aaf56d9c593d86",
+      "draft_sha256": "76263eacc7ed426fa3a4bcd430209c3760cd679e4db35fecba698f3d7fc0babc",
+      "code": "def intersection(interval1, interval2):\n\n    def is_prime(num):\n        if num == 1 or num == 0:\n            return False\n        if num == 2:\n            return True\n        for i in range(2, int(num ** 0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n    l = max(interval1[0], interval2[0])\n    r = min(interval1[1], interval2[1])\n    length = r - l\n    if length > 0 and is_prime(length):\n        return 'YES'\n    return 'NO'",
+      "public": "pass",
+      "seconds": 0.14492749999044463
+    },
+    {
+      "request_sha256": "bb77108769f1950336be523e9278bbd2bd423123b9033f1012aaf56d9c593d86",
+      "draft_sha256": "b758ab6d5d558304ebc4765a2a8b87b8d0160ef7282ade1d9d3233f61897e8d4",
+      "code": "def intersection(interval1, interval2):\n\n    def is_prime(num):\n        if num == 1 or num == 0:\n            return False\n        if num == 2:\n            return True\n        for i in range(2, int(num ** 0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n    l = max(interval1[0], interval2[0])\n    r = min(interval1[1], interval2[1])\n    length = r - l\n    if length > 0 and is_prime(length):\n        return 'YES'\n    return 'NO'",
+      "public": "pass",
+      "seconds": 0.007114899985026568
+    },
+    {
+      "request_sha256": "36a598d7f8cfaee93271d58edd80bf33a58427dace0e50f514d2b3665d5ea192",
+      "draft_sha256": "106e1397b8a3bf8ffb99aa7dde7790176a8cbf765c5f5ba8d97a0f4e4593f844",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0003236999618820846
+    },
+    {
+      "request_sha256": "1d33b4790f196f7c07f03ec7f327f03be37ff16f56da3473e46e93b804171563",
+      "draft_sha256": "80cfb7c60e3dc63161595c5e2de4e48f65fab1c155cedbbf014bf4f59657f43f",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0003315000212751329
+    },
+    {
+      "request_sha256": "1d33b4790f196f7c07f03ec7f327f03be37ff16f56da3473e46e93b804171563",
+      "draft_sha256": "15ffe2ee0bc030dc12bc9d86f7d1585ee8f6b910ba41ee6ab5dc2b160d3c7101",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00017439998919144273
+    }
+  ],
+  "probes": [
+    {
+      "request_sha256": "336bcfc517c26426a56a370b5f6b612c5de7151c42bd4a7c1dd593fe91febacf",
+      "agree": true,
+      "count": 8
+    },
+    {
+      "request_sha256": "a0fbbf039f18bad655a21e837ca842620aee16b37a1961f3541bd406943f6316",
+      "agree": true,
+      "count": 8
+    },
+    {
+      "request_sha256": "d8add06c335b0599310f34dd3f33a7e7d685157df3edc5977f1bb1bee34347e6",
+      "agree": true,
+      "count": 8
+    },
+    {
+      "request_sha256": "124e62d44454fc9171b3be7bcd69cc2bc20e0325d2f8a46b185add0114ab666f",
+      "agree": false,
+      "count": 2
+    },
+    {
+      "request_sha256": "cc6dc478b9d699991bcb71ead7f7430a0ab35fe3a85d2daa4f0bbd72a32735ec",
+      "agree": true,
+      "count": 8
+    },
+    {
+      "request_sha256": "2f0499b2646f8893a0081c00a7cb305b9154c8812a12b04bc51caeb7c1d73e57",
+      "agree": true,
+      "count": 8
+    },
+    {
+      "request_sha256": "4b37cc55d3a915568d6ecbbc9617e92a1cdb5c2a263a3d4d3b5bda89bf82e90f",
+      "agree": true,
+      "count": 8
+    },
+    {
+      "request_sha256": "5683bb7a8dc8cd2d35f2e222c30604e65537258416f7e363557df911552eba55",
+      "agree": true,
+      "count": 4
+    },
+    {
+      "request_sha256": "bb77108769f1950336be523e9278bbd2bd423123b9033f1012aaf56d9c593d86",
+      "agree": false,
+      "count": 8
+    }
+  ]
+}

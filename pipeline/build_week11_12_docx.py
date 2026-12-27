@@ -74,7 +74,7 @@ def absolute_interval():
     return np.percentile(100 * passed / sizes, [2.5, 97.5]).tolist()
 
 
-def chart(path, source, data, title, unit, force):
+def chart(path, source, data, title, unit, force, *, limits=(-1, 9), ticks=range(0, 10, 2)):
     from figure_export import export_figure
     from style_presets import style_context
 
@@ -83,8 +83,10 @@ def chart(path, source, data, title, unit, force):
     with style_context('default', palette_name='okabe_ito_on_white'):
         fig, ax = plt.subplots(figsize=(156 / 25.4, 53 / 25.4), layout='constrained')
         fig.suptitle(title, x=0.02, ha='left', fontsize=11, color=INK, weight='bold')
-        ax.set(xlim=(-1, 9), ylim=(len(data) - .45, -.55), yticks=range(len(data)),
-               yticklabels=labels, xticks=range(0, 10, 2))
+        if not all(limits[0] <= lo <= x <= hi <= limits[1] for _, x, lo, hi in data):
+            raise ValueError('Missing, inconsistent or clipped confidence interval')
+        ax.set(xlim=limits, ylim=(len(data) - .45, -.55), yticks=range(len(data)),
+               yticklabels=labels, xticks=ticks)
         ax.set_xlabel('Selisih akurasi (poin persentase)', color=INK, fontsize=9)
         ax.spines[:].set_visible(False)
         ax.tick_params(length=0, labelsize=9, colors=INK)

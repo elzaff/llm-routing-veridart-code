@@ -1,0 +1,12 @@
+{
+  "pilot_raw": "34fb687922fe48bff3926e3b00d8fe94df61f153f7edf3868d49a9bc660a254e",
+  "price": 0.004,
+  "risk": 0.1,
+  "max_calls": 2,
+  "bootstrap_seed": 42,
+  "bootstrap_replicates": 5000,
+  "threads": 2,
+  "pilot_seconds": 18.39172980003059,
+  "transfer_raw": "241a4393fa9ffe7667439e3eaee5ac6d85937f39fbd60a28ea847b4db0a4fb9c",
+  "transfer_seconds": 35.832193700014614
+}

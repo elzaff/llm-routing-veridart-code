@@ -1,0 +1,714 @@
+{
+  "wasi_sha256": "e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763",
+  "specialist_sha256": "2ee22d38839639bfe4cd247931cba8bd2322ec9fd509e142b4e09ace64ff690d",
+  "local": [
+    {
+      "request_sha256": "1716abaab32c3039f70229abfef07f02d7364cc9182e9213b2d40c8fa0b3de4a",
+      "method": "mutation",
+      "code": "from typing import List\n\ndef string_xor(a: str, b: str) -> str:\n\n    def xor(i, j):\n        if i != j:\n            return '1'\n        else:\n            return '0'\n    return ''.join((xor(x, y) for x, y in zip(a, b)))",
+      "public": "pass",
+      "seconds": 0.17170639999676496
+    },
+    {
+      "request_sha256": "9966ce3c9d1bda3506d5820d7b863236c59d7a420341eb5187687791e54da546",
+      "method": "mutation",
+      "code": "def tri(n):\n    if n == 0:\n        return [1]\n    my_tri = [1, 3]\n    for i in range(2, n + 1):\n        if i % 2 == 0:\n            my_tri.append(i / 2 + 1)\n        else:\n            my_tri.append(my_tri[i - 1] + my_tri[i - 2] + i + (i - 3) / 2)\n    return my_tri",
+      "public": "pass",
+      "seconds": 0.09697830001823604
+    },
+    {
+      "request_sha256": "69a9ef6f803c4b42e9ad8a605e6b9997b82d9a1cfc9d6db42630043e14ebad41",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.005833300005178899
+    },
+    {
+      "request_sha256": "9c34c37e99c767829217a32476eab235fb50c246e1ab22c6a48aab78d542f96a",
+      "method": "mutation",
+      "code": "def is_happy(s):\n    if len(s) < 3:\n        return False\n    for i in range(len(s) - 2):\n        if s[i] == s[i + 1] or s[i + 1] == s[i + 2] or s[i] == s[i + 2]:\n            return False\n    return True",
+      "public": "pass",
+      "seconds": 0.1030894999857992
+    },
+    {
+      "request_sha256": "76bf67a69dc6ded906e0be53eb521f53308a433326e62568357fc7166cc177c8",
+      "method": "mutation",
+      "code": "def get_row(lst, x):\n    coords = [(i, j) for i in range(len(lst)) for j in range(len(lst[i])) if lst[i][j] == x]\n    return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[0])",
+      "public": "pass",
+      "seconds": 0.1056568999774754
+    },
+    {
+      "request_sha256": "d74476b3d938e2421a30d1f3f0080522761d81e8b7b8cd57d55639f5f5f57ebb",
+      "method": "mutation",
+      "code": "def fizz_buzz(n: int):\n    ns = []\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            ns.append(i)\n    s = ''.join(list(map(str, ns)))\n    ans = 0\n    for c in s:\n        ans += c == '7'\n    return ans",
+      "public": "pass",
+      "seconds": 0.11408299999311566
+    },
+    {
+      "request_sha256": "eea2008683ba23e3a0e53591bd80266e763393c6273556b03efd3574c47107be",
+      "method": "mutation",
+      "code": "def even_odd_palindrome(n):\n\n    def is_palindrome(n):\n        return str(n) == str(n)[::-1]\n    even_palindrome_count = 0\n    odd_palindrome_count = 0\n    for i in range(1, n + 1):\n        if i % 2 == 1 and is_palindrome(i):\n            odd_palindrome_count += 1\n        elif i % 2 == 0 and is_palindrome(i):\n            even_palindrome_count += 1\n    return (even_palindrome_count, odd_palindrome_count)",
+      "public": "pass",
+      "seconds": 0.07557899999665096
+    },
+    {
+      "request_sha256": "19671c5206d9f56dd01853d7b370582688b5ffa5fb1fb386be50b65391456393",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.01414029998704791
+    },
+    {
+      "request_sha256": "9e827ff1cf8cd8fe7a0dab6b1781b862b70a932e7e0c3fdf1ae45000e3fda147",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.009685400000307709
+    },
+    {
+      "request_sha256": "59e05b4718906a1af0f93c07d3790d90aa898eec82343fe539a81847744e0c47",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.007686900033149868
+    },
+    {
+      "request_sha256": "f2c0370410b832aebbc1e25b1416a429f91430f9c37b4f44f380369120b5e796",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.006271299964282662
+    },
+    {
+      "request_sha256": "dd0bd3eb0c712ddf20b9f8075238341e4b6cb88ec12ceff053ff15f0ede38bf2",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.016335199994500726
+    },
+    {
+      "request_sha256": "1265c3effc9b1b163b3af3a55b7740c7e8f3844f89dad783a9fa4a65ca076290",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.02868240000680089
+    },
+    {
+      "request_sha256": "279da2d8771b9d66f65dd1e57eaa2ce8ba36bb2dabb3de1487f92ecc23232c80",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.010017699969466776
+    },
+    {
+      "request_sha256": "518f8109b2f9b4b2e93a610d9e82744bdfa2d4be0a5184ad2c476d6083ae2df9",
+      "method": "mutation",
+      "code": "def valid_date(date):\n    try:\n        date = date.strip()\n        day, month, year = date.split('-')\n        day, month, year = (int(day), int(month), int(year))\n        if month <= 1 or month > 12:\n            return False\n        if month in [1, 3, 5, 7, 8, 10, 12] and day < 1 or day > 31:\n            return False\n        if month in [4, 6, 9, 11] and day < 1 or day > 30:\n            return False\n        if month == 2 and day < 1 or day > 29:\n            return False\n    except:\n        return False\n    return True",
+      "public": "pass",
+      "seconds": 0.10459760000230744
+    },
+    {
+      "request_sha256": "476c92014f47b242e4db70575064fb48822eec85420b0ada206bca4ad7b891b5",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.011773900012485683
+    },
+    {
+      "request_sha256": "27ea58ac784062d90b9a7b6fdfe18e2b0975a0a3223a53920aadda4a6534d9ee",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.011588499997742474
+    },
+    {
+      "request_sha256": "d97972ba839e89bf66a759bacfe64628fca0a02d6205fb0833dcd8675ce5c390",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.04647529998328537
+    },
+    {
+      "request_sha256": "f263299f82f07fc28a30b8fde0fa05dd290390ae5f003fe2dfbc50c95062e28a",
+      "method": "mutation",
+      "code": "def fruit_distribution(s, n):\n    lis = list()\n    for i in s.split(' '):\n        if i.isdigit():\n            lis.append(int(i))\n    return n - sum(lis) - 0",
+      "public": "pass",
+      "seconds": 0.06909160001669079
+    },
+    {
+      "request_sha256": "f47f5a78e396f03a4d33d10fce542dcbf92395e7eef1882bb392cc78c69c22dc",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.01027179998345673
+    },
+    {
+      "request_sha256": "883b5138d84776dc464005bee0dfe7cb27a6a9bbbea3878a52b1e119f24df7b3",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.8484015999711119
+    },
+    {
+      "request_sha256": "6bd7769416564313a6cd26adecdcd1e48104a921a47b232ecbf5ab68c6c827e8",
+      "method": "mutation",
+      "code": "def add(lst):\n    return sum([lst[i] for i in range(1, len(lst), 2) if lst[i] % 2 == 0])",
+      "public": "pass",
+      "seconds": 0.06671009998535737
+    },
+    {
+      "request_sha256": "294aed5fe8c28297f3ce0e65c2fe485a17902a7cf81ed83567bc32737a73f8d0",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.013578800018876791
+    },
+    {
+      "request_sha256": "49101850149fa84945e551cdba18eccb0abc0351ebfb9f8e2dcd027cc0e88a24",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0006827000179328024
+    },
+    {
+      "request_sha256": "88eb1104e661fb1ca0c4d001c288009802e700d2c81f5ac170f39c83967cc63d",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.7731154999928549
+    },
+    {
+      "request_sha256": "a005fdc47594a507f529a0072b33595b08cfa5bd87de6b2817968c8df107d8c3",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.007229399983771145
+    },
+    {
+      "request_sha256": "528a91e561fe0ae7a155aee075d8a7a60ee134e1eb157c1fd2d14f1cffd0731a",
+      "method": "mutation",
+      "code": "def count_nums(arr):\n\n    def digits_sum(n):\n        neg = 1\n        if n < 0:\n            n, neg = (-1 * n, -1)\n        n = [int(i) for i in str(n)]\n        n[0] = (n[0] * neg) ** (-1)\n        return sum(n)\n    return len(list(filter(lambda x: x > 0, [digits_sum(i) for i in arr])))",
+      "public": "pass",
+      "seconds": 0.1252309000119567
+    },
+    {
+      "request_sha256": "41309c0b45a9a811d74efaeef386674a29c4e74a5d849d235f3e8a4a4254d912",
+      "method": "mutation",
+      "code": "def incr_list(l: list):\n    return [e + 1 for e in l]",
+      "public": "pass",
+      "seconds": 0.07461710000643507
+    },
+    {
+      "request_sha256": "d147c7bcf749cbbaa9cbaa9ec82c7120689cadfd8a40ed52065ebf67ab302d59",
+      "method": "mutation",
+      "code": "def solution(lst):\n    return sum([x for idx, x in enumerate(lst) if idx % 2 != 1 and x % 2 == 1])",
+      "public": "pass",
+      "seconds": 0.07854919997043908
+    },
+    {
+      "request_sha256": "98f29b851b94ab36fa63e802e5653d6a529dad36a161b9ec3883b26551e4a0c8",
+      "method": "mutation",
+      "code": "def make_a_pile(n):\n    return [n + 1 * i + i for i in range(n)]",
+      "public": "pass",
+      "seconds": 0.08230100001674145
+    },
+    {
+      "request_sha256": "dcc603f61ec03fd9ed21dfd01c53b8a4d9d59de11f009b869dc84e349d3d3082",
+      "method": "mutation",
+      "code": "def strange_sort_list(lst):\n    res, switch = ([], False)\n    while lst:\n        res.append(min(lst) if not switch else max(lst))\n        lst.remove(res[-1])\n        switch = not switch\n    return res",
+      "public": "pass",
+      "seconds": 0.09081269998569041
+    },
+    {
+      "request_sha256": "4331475ea013e639920aa8bc141c48960361c3668497738af00ee904e962d5db",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.017582800006493926
+    },
+    {
+      "request_sha256": "a2c8ea8ad2bfe7122ad00bfafad179d0cc0356b86ad8410d25f2b9c4a34a892c",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.028249399969354272
+    },
+    {
+      "request_sha256": "da14656369708196176f73411850044852bd3982e76991f572837d119c543e22",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.019076699973084033
+    },
+    {
+      "request_sha256": "edcac5c7473d6fdae100e65a26bfe0a5869977483370c55ad67984d954e251f0",
+      "method": "mutation",
+      "code": "def fib4(n: int):\n    results = [0, 0, 2, 0]\n    if n < 4:\n        return results[n]\n    for _ in range(3, n + 1):\n        results.append(results[-1] + results[-2] + results[-3] + results[-4])\n        results.pop(0)\n    return results[-2]",
+      "public": "pass",
+      "seconds": 0.0879310000455007
+    },
+    {
+      "request_sha256": "1f73823847f3be729392fe49da4b0b106a9571e8a0167b99e362a73d62405e44",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.016498300014063716
+    },
+    {
+      "request_sha256": "610c4b666212a203b0deafc15bf1e80daa26c684fbb88ebe306dca1ead2acc2e",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.023817700042854995
+    },
+    {
+      "request_sha256": "ea65cdfc73cf1922f3f038657ebb55f005b54063d18e470f523ddee7db9097a9",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0008970999624580145
+    },
+    {
+      "request_sha256": "9e3e80c76ba8edc499377bd88878c3c45c26fb996eca6c38de9ec1aed5f6a6c3",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.003058199945371598
+    },
+    {
+      "request_sha256": "15e224eeb7dc2f0a34ed105f0e218480f107f034ad862c1cfa5f4400a849f1af",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0017828000127337873
+    },
+    {
+      "request_sha256": "0cb58eee80b86ed9c669da878dc633a3355e4c5bfe0f870bc23885efb9ca3e32",
+      "method": "mutation",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0013102000229991972
+    },
+    {
+      "request_sha256": "de299588ca28741111b29b01d94f8567248f41eadfe069d856402573303e04d9",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0016319999704137444
+    },
+    {
+      "request_sha256": "433a16aa5bf8de98fcb4dcfae426911790361d9503c2b0fb388bf29ecec3ceda",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.000332699972204864
+    },
+    {
+      "request_sha256": "b095cc80b8e5aec80e3382d9c18a06e66705223c95cd3ee40f0083ce541dbbb8",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0008305999799631536
+    },
+    {
+      "request_sha256": "3e6cb19aaf6cf347080df2a750b964446403e4ee6a040eb3d3ed6f3132144a37",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00039359997026622295
+    },
+    {
+      "request_sha256": "df26f955ba64604ca88e4225a4f9f03d6a070d883191bbdd31bc4ab88cf294b5",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.000305800000205636
+    },
+    {
+      "request_sha256": "9c9d2d51a8b95f0d821d7e7287a52771c96f737370707c0bd61a2c52cd55d50c",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0023355999728664756
+    },
+    {
+      "request_sha256": "47211f3a23c0d2e3af7ecf8aab10d425a752bf3454685cd3cec36f53263b0a0a",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0005741000059060752
+    },
+    {
+      "request_sha256": "fdeb59c628218576d61648aff212d971428cf1098d207ed85eafadd6698f7246",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0003383000148460269
+    },
+    {
+      "request_sha256": "1e9c58dc3ff6636d9867b1038ee59aa5f93fd87b3a8f5a0503b1ee1b6de162f9",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00028639996889978647
+    },
+    {
+      "request_sha256": "d130648da9927366ccf336aa00b3d450fa2d1d37514a7fadbc7124cf8261f31f",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002269999822601676
+    },
+    {
+      "request_sha256": "63f4fad0994c863816a2bb694724ee6225385df684621a571a984a9d565d443a",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00034880003659054637
+    },
+    {
+      "request_sha256": "c6b73e51f0c6589ac3ae76a4fff1afdfdb3464365cd5e5470b0651fb41e2ae73",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 5.91999851167202e-05
+    },
+    {
+      "request_sha256": "9f641bc613de88c6fd681e872b670216d385c98f289a69a2ee2de1bc70b00c1e",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00033980002626776695
+    },
+    {
+      "request_sha256": "00c77b9063ddc6c8615b66369383394a0c330d9fad46a2c016f9f3ddc3a82aba",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0001778999576345086
+    },
+    {
+      "request_sha256": "203d47142a08e78a2be1b7cec1853882047396cba4f27a01380fad98e19522be",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00039540004217997193
+    },
+    {
+      "request_sha256": "67c1cc3a369d072e426d906ccf3cc3495d3436decee59ea0293298fc54abef3a",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00023090001195669174
+    },
+    {
+      "request_sha256": "17fa35f3ba755216e03c48f587dd893276b32071f8b02927451b1c28b7a59e44",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0023237999994307756
+    },
+    {
+      "request_sha256": "a06b0d7668d2b0b5949260d12439109120be7afb653ec9271828004d745b9afe",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00037640001391991973
+    },
+    {
+      "request_sha256": "c3a8c2674d17346fe4d07f7d8cde2dbf864717001be05bcb5e7930fc7de916dc",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002454000059515238
+    },
+    {
+      "request_sha256": "3c00c4864fa2c06418ad4060b0a6d003df50a695a542bea4dcd078c5ac6d445a",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00019489997066557407
+    },
+    {
+      "request_sha256": "1641a0bc8374ad9ec87370a22be1be374cda623765f3965bf1b0c4b75658bcaa",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00041779997991397977
+    },
+    {
+      "request_sha256": "6d317273f3f4bc89193bb3d8f1b630b68a223777f63c44d71ac319937905c571",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00019260001135990024
+    },
+    {
+      "request_sha256": "5cb0915d0e2bd837a40c4eb82a26cdbae2f4ad89cdc3d6a8421c376118ea8dc0",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002730999840423465
+    },
+    {
+      "request_sha256": "4cf8657516146e014c396a6696f32f1a1cfc237d57d2a97183de9d185342a2b8",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00023229996440932155
+    },
+    {
+      "request_sha256": "1e015ea285827fe488c5f4104ace011c074295f881cef5e57ef5ed2220a42a3f",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0003084999625571072
+    },
+    {
+      "request_sha256": "3b34865ce3e4e80ac9b63f0a107d00ee745cd05e6001690c6c62d3272b1f9a71",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0025724999723024666
+    },
+    {
+      "request_sha256": "1144602a8470e3139df10e6a8c5028f7a3dc7047845b5b3f202bf30c78229309",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0004141000099480152
+    },
+    {
+      "request_sha256": "4647febad739fdf015c295f4be4ae481d34e7f181fc2af7a7798e85b86e75e49",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002521999995224178
+    },
+    {
+      "request_sha256": "ad43cdaca913b3ade08ce4f8be482071e42a147e099a79aa9bf6d194493e9a7b",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00020710000535473228
+    },
+    {
+      "request_sha256": "52ff9889f471ff8269009da6ab4c2610e96b54f4aef4ad8cefd65fdcf5878d05",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00028790003852918744
+    },
+    {
+      "request_sha256": "b87fb23ade4d1b824cbcd53dd6df74b055e202d897fed997cc1997b4075d7252",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0007297000265680254
+    },
+    {
+      "request_sha256": "a6bcd4e49dadae6113f2920a214ca54d18bdec2a1010c723390951a888d48a96",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00025459995958954096
+    },
+    {
+      "request_sha256": "bef51858291af9252a7aa7723e184031155f372e991695c590380f2097e06ac0",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00034149998100474477
+    },
+    {
+      "request_sha256": "642d9f8b34952a966a97160b83d51590308d3fa73ae3acedcdceddca316357c8",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00028739997651427984
+    },
+    {
+      "request_sha256": "28eac26767a36ddb1d5e7f3542274564e2e3419daaf140eb227dcf7c47bf3501",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00016629998572170734
+    },
+    {
+      "request_sha256": "7f291c2073e9d0727b5d632a8b5f338acf27242139bc115560a1260a0726a1d4",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0005378999630920589
+    },
+    {
+      "request_sha256": "33266d3d4491f8caa22f9de4328690eadd02b4b654eb58eb3e62706da347fb96",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002595999976620078
+    },
+    {
+      "request_sha256": "ad0a2eee80412bfb27384594efd7c2df2a0baf7cbf824c5bc9ccdeac468f95bb",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00017089996254071593
+    },
+    {
+      "request_sha256": "abd6887e5ad2d3f0c94d33cceb1c68a1c02ef3e776ae34fc6680ae3acd2d0281",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00017600000137463212
+    },
+    {
+      "request_sha256": "5bf9be92580956d3e266d1a02bfa2ebbc9120cf6189b9a3583020b08c0b8ef7e",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00028420001035556197
+    },
+    {
+      "request_sha256": "f1bd45de29b014b36ac5e45fd88957109b478ad52a708fb0006f547c53d8e010",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.000229199999012053
+    },
+    {
+      "request_sha256": "3a6d2428ce5a829626e430d8a98759b95e8522204311112d30591377817e2c07",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002204999909736216
+    },
+    {
+      "request_sha256": "720509a3b9f65eb1e0d47b8a5828b5c78b9f68cf28c313aa2502d5eb69ed235b",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00034120003692805767
+    },
+    {
+      "request_sha256": "543c39256b9a5726494d18afa200f725cf1a8101990986459999ac4639c9763e",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0004040999920107424
+    },
+    {
+      "request_sha256": "64ddb6dd2275ec8bc10a8cd6e219abbccafdd6269adcd6e0aaba5b273f4b6747",
+      "method": "synthesis",
+      "code": "def pancake_sort(nums):\n    return sorted(nums)\n",
+      "public": "pass",
+      "seconds": 0.07220070000039414
+    },
+    {
+      "request_sha256": "4349f88736b625fdd569521d4138e11f942289224cf02f13c25ce27d72af18ca",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00038350000977516174
+    },
+    {
+      "request_sha256": "88e4f4aae8c7fc631fe49c7f7f9b9efbfe0293cb7d7d3cfcb3019584489892a2",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00029399996856227517
+    },
+    {
+      "request_sha256": "5bfe624f25b973dd61c2d0f23c5a007a71ae781878d80e502c9c77cbd9c58056",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002277999883517623
+    },
+    {
+      "request_sha256": "076d93c4ec50d710bf2b1b4b02e7aa86da118b110237d18c9a51f0ce7c0ded0f",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00018620002083480358
+    },
+    {
+      "request_sha256": "2c4e6b6ecb08e1b17599a9a3ff6cb23cc141926ea61b8fb74919c03051853fd1",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00014340004418045282
+    },
+    {
+      "request_sha256": "81bf917f483a0c5c48d8c422b0f1af3710898088ade2756383ae24a6166055cd",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00019320001592859626
+    },
+    {
+      "request_sha256": "ab810614ce43393b90aa365dee4be0291f17c652ed6e7566026a1af556f4ce2e",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00023599999258294702
+    },
+    {
+      "request_sha256": "a8d8365d944b6a8945b2823819b5a8717b05e55fb02a18364f6ee5a4c4b0f770",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002487999736331403
+    },
+    {
+      "request_sha256": "83254758a22539f5b2d4c37c3a49194810e7a8050037b7b5cd0111f3ce7f5e0a",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00040630000876262784
+    },
+    {
+      "request_sha256": "6a71e0a413ed0d82d66e701956f0588db728367f4c7b341f4bc085c8c0d554ab",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0003173999721184373
+    },
+    {
+      "request_sha256": "33c64cbcd388bbc305e6eb982f36df6dfbb45d63dc4051acedbc9b23af09c622",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0002177999704144895
+    },
+    {
+      "request_sha256": "5ea55c0e538e4ab69a66f8b18d7eb6ba52bb56fc1df586cdb6a29774c01e16f8",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00017529999604448676
+    },
+    {
+      "request_sha256": "75d69ccfdf667ff91a069f44e29f27439fb3849c5444d72b727ff7f90d2a02f9",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.00021540001034736633
+    },
+    {
+      "request_sha256": "72640a40dcca61102c79c1493943430a72487c3929ed985d42985cfb984d853a",
+      "method": "synthesis",
+      "code": null,
+      "public": "abstain",
+      "seconds": 0.0016376000130549073
+    },
+    {
+      "request_sha256": "2e441acafc146634c13edfd98a4ac6b9a72d10a7a9956d043d72c5c0acd1732b",
+      "method": "synthesis",
+      "code": "def comb_sort(nums):\n    return sorted(nums)\n",
+      "public": "pass",
+      "seconds": 0.07832969998707995
+    }
+  ],
+  "specialist_requests": 41
+}

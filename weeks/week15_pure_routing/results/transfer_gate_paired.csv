@@ -1,0 +1,2 @@
+dataset,policy,comparator,groups,runs,bootstrap_replicates,bootstrap_seed,delta_accuracy_pp,ci_low_accuracy_pp,ci_high_accuracy_pp,loo_worst_group_accuracy_pp,loo_worst_delta_accuracy_pp,loo_max_shift_group_accuracy_pp,loo_max_shift_accuracy_pp
+transfer,pure,v2,1479,10475,5000,42,12.200477326968974,10.720070500937972,13.739813023929981,Scipy/ds1000/77,12.074569789674952,Scipy/ds1000/77,-0.12590753729402238

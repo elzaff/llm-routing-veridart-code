@@ -1,0 +1,4 @@
+policy,task,n,passed,pass_pct,joint,first_passed,oracle,coverage_pct,gate_pct,missed,unnecessary,fixes,harms,calls,max_calls,api_usd_1k,gpu_usd_1k
+original,function_writing,16,2,12.5,2,1,2,100.0,43.75,9,0,0,0,22,2,0.0,0.0
+general,function_writing,16,2,12.5,2,1,2,100.0,43.75,9,0,0,0,22,2,0.0,0.0
+unguarded,function_writing,16,2,12.5,2,1,2,100.0,43.75,9,0,0,0,22,2,0.0,0.0

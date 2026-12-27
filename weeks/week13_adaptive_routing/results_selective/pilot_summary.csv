@@ -1,0 +1,4 @@
+dataset,policy,n,passed,accuracy_pct,joint_passed,fixes,harms,groups_changed,max_calls,mean_calls,specialist_calls,qwen_usd_1k,api_usd_1k,specialist_cap_usd_per_call
+pilot,guarded_hybrid,600,482,80.33333333333333,479,0,0,0,2,1.1083333333333334,0,4.821294083333334,4.821294083333334,
+pilot,specialist_all,600,503,83.83333333333334,500,21,0,8,2,1.1083333333333334,52,4.12614075,,0.010082991346153843
+pilot,specialist_selective,600,500,83.33333333333334,497,18,0,7,2,1.0733333333333333,31,4.12614075,,0.01691340483870967

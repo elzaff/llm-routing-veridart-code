@@ -1,0 +1,4 @@
+policy,n,passed,pass_pct,joint,first_passed,oracle,coverage_pct,gate_pct,missed,unnecessary,fixes,harms,calls,max_calls,api_usd_1k,gpu_usd_1k,brier,ece,ood,certain
+original,16,2,12.5,2,1,2,100.0,43.75,9,0,0,0,22,2,0.0,0.0,0.09972361093622742,0.16476894716928903,,
+general,16,2,12.5,2,1,2,100.0,43.75,9,0,0,0,22,2,0.0,0.0,0.1179601024028481,0.21048966033716787,0,6
+unguarded,16,2,12.5,2,1,2,100.0,43.75,9,0,0,0,22,2,0.0,0.0,0.1179601024028481,0.21048966033716787,0,6

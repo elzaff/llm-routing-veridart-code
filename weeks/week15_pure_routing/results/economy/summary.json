@@ -1,0 +1,828 @@
+{
+  "run": "8ef5ead04089bb0c78ca5a9643891416a1ea064ac644e5cbbb735cd9ad9f090f",
+  "bootstrap": "paired by source, 5000 samples, seed 42",
+  "development": [
+    "pilot",
+    "grid",
+    "grid_no_tests",
+    "smoke",
+    "pair100"
+  ],
+  "prospective": "blind24",
+  "reviewed": "Exploratory only. Adapted on Pair100 after the study; not scored on blind24.",
+  "reviewed_archive3": {
+    "n": 3,
+    "groups": 3,
+    "first_small": 3,
+    "first": {
+      "qwen3-4b": 3
+    },
+    "returned": {
+      "qwen3-4b": 3
+    },
+    "calls": 5,
+    "expert_calls": 1,
+    "first_passed": 0,
+    "passed": 0,
+    "expert": 0,
+    "tokens": 26973,
+    "expert_tokens": 49152,
+    "wins": 0,
+    "losses": 0,
+    "delta_pp": 0.0,
+    "delta_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "exact_p": 1.0,
+    "cost_unit": "batch_gpu_usd",
+    "cost": 0.06292438784263471,
+    "expert_cost": 0.11363202325861245,
+    "saved_pct": 44.62442361038791,
+    "saved_ci95_pct": [
+      -6.418944287916872,
+      98.49183914092637
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 0,
+        "expert": 0,
+        "cost": 0.06292438784263471,
+        "expert_cost": 0.11363202325861245
+      }
+    }
+  },
+  "pilot": {
+    "n": 600,
+    "groups": 199,
+    "first_small": 375,
+    "first": {
+      "qwen3-4b": 348,
+      "qwen3-8b-think": 225,
+      "qwen3-4b-original-think": 27
+    },
+    "returned": {
+      "qwen3-4b": 271,
+      "qwen3-8b-think": 279,
+      "qwen3-8b": 12,
+      "qwen3-4b-original-think": 38
+    },
+    "calls": 749,
+    "expert_calls": 325,
+    "first_passed": 389,
+    "passed": 470,
+    "expert": 447,
+    "tokens": 1909736,
+    "expert_tokens": 2706730,
+    "wins": 35,
+    "losses": 12,
+    "delta_pp": 3.8333333333333335,
+    "delta_ci95_pp": [
+      0.8375209380234506,
+      6.834191792294795
+    ],
+    "exact_p": null,
+    "cost_unit": "batch_gpu_usd",
+    "cost": 2.351116179331944,
+    "expert_cost": 3.484189287922384,
+    "saved_pct": 32.52042340288834,
+    "saved_ci95_pct": [
+      21.87581119369682,
+      43.46665556882363
+    ],
+    "meets_point_target": true,
+    "by_kind": {
+      "algorithm": {
+        "passed": 71,
+        "expert": 73,
+        "cost": 0.8871527951550053,
+        "expert_cost": 1.4918886635709294
+      },
+      "bug_fixing": {
+        "passed": 104,
+        "expert": 102,
+        "cost": 0.2950936194882308,
+        "expert_cost": 0.585954732130572
+      },
+      "code_reasoning": {
+        "passed": 105,
+        "expert": 100,
+        "cost": 0.48470768846964274,
+        "expert_cost": 0.42504909709164607
+      },
+      "data_science": {
+        "passed": 98,
+        "expert": 83,
+        "cost": 0.5044160286721767,
+        "expert_cost": 0.47637497886530444
+      },
+      "function_writing": {
+        "passed": 92,
+        "expert": 89,
+        "cost": 0.1797460475468883,
+        "expert_cost": 0.5049218162639315
+      }
+    }
+  },
+  "grid": {
+    "n": 50,
+    "groups": 50,
+    "first_small": 34,
+    "first": {
+      "qwen3-4b": 30,
+      "qwen3-8b-think": 16,
+      "qwen3-4b-original-think": 4
+    },
+    "returned": {
+      "qwen3-4b": 20,
+      "qwen3-8b-think": 26,
+      "qwen3-4b-original-think": 4
+    },
+    "calls": 62,
+    "expert_calls": 28,
+    "first_passed": 39,
+    "passed": 46,
+    "expert": 44,
+    "tokens": 101825,
+    "expert_tokens": 185509,
+    "wins": 2,
+    "losses": 0,
+    "delta_pp": 4.0,
+    "delta_ci95_pp": [
+      0.0,
+      10.0
+    ],
+    "exact_p": 0.5,
+    "cost_unit": "active_seconds",
+    "cost": 1993.0521254999912,
+    "expert_cost": 3706.9454954935936,
+    "saved_pct": 46.23465254822666,
+    "saved_ci95_pct": [
+      27.65619104833213,
+      62.83893228469539
+    ],
+    "meets_point_target": true,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 53.198119100299664,
+        "expert_cost": 1402.6753976982436
+      },
+      "bug_fixing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 284.83500140253454,
+        "expert_cost": 477.64709430141374
+      },
+      "code_reasoning": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 315.65207149949856,
+        "expert_cost": 346.0630619961303
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8,
+        "cost": 768.8835184993222,
+        "expert_cost": 768.8835184993222
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 570.4834149983362,
+        "expert_cost": 711.6764229984838
+      }
+    }
+  },
+  "grid_no_tests": {
+    "n": 50,
+    "groups": 50,
+    "first_small": 24,
+    "first": {
+      "qwen3-8b-think": 26,
+      "qwen3-4b": 20,
+      "qwen3-4b-original-think": 4
+    },
+    "returned": {
+      "qwen3-8b-think": 35,
+      "qwen3-4b": 11,
+      "qwen3-4b-original-think": 4
+    },
+    "calls": 63,
+    "expert_calls": 38,
+    "first_passed": 38,
+    "passed": 46,
+    "expert": 44,
+    "tokens": 168946,
+    "expert_tokens": 185509,
+    "wins": 2,
+    "losses": 0,
+    "delta_pp": 4.0,
+    "delta_ci95_pp": [
+      0.0,
+      10.0
+    ],
+    "exact_p": 0.5,
+    "cost_unit": "active_seconds",
+    "cost": 3346.1977868979448,
+    "expert_cost": 3706.9454954935936,
+    "saved_pct": 9.7316701590082,
+    "saved_ci95_pct": [
+      2.671678250481967,
+      18.98772412332741
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 1406.3437804982532,
+        "expert_cost": 1402.6753976982436
+      },
+      "bug_fixing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 284.83500140253454,
+        "expert_cost": 477.64709430141374
+      },
+      "code_reasoning": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 315.65207149949856,
+        "expert_cost": 346.0630619961303
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8,
+        "cost": 768.8835184993222,
+        "expert_cost": 768.8835184993222
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 570.4834149983362,
+        "expert_cost": 711.6764229984838
+      }
+    }
+  },
+  "smoke": {
+    "n": 37,
+    "groups": 37,
+    "first_small": 21,
+    "first": {
+      "qwen3-4b": 19,
+      "qwen3-4b-original-think": 2,
+      "qwen3-8b-think": 16
+    },
+    "returned": {
+      "qwen3-4b": 17,
+      "qwen3-8b": 2,
+      "qwen3-8b-think": 16,
+      "qwen3-4b-original-think": 2
+    },
+    "calls": 46,
+    "expert_calls": 23,
+    "first_passed": 26,
+    "passed": 27,
+    "expert": 26,
+    "tokens": 97085,
+    "expert_tokens": 140618,
+    "wins": 1,
+    "losses": 0,
+    "delta_pp": 2.7027027027027026,
+    "delta_ci95_pp": [
+      0.0,
+      8.108108108108109
+    ],
+    "exact_p": 1.0,
+    "cost_unit": "output_tokens",
+    "cost": 97085.0,
+    "expert_cost": 140618.0,
+    "saved_pct": 30.958341037420535,
+    "saved_ci95_pct": [
+      11.773307100777176,
+      50.37154459494051
+    ],
+    "meets_point_target": null,
+    "by_kind": {
+      "algorithm": {
+        "passed": 2,
+        "expert": 2,
+        "cost": 25769,
+        "expert_cost": 41495
+      },
+      "bug_fixing": {
+        "passed": 3,
+        "expert": 2,
+        "cost": 19598,
+        "expert_cost": 28560
+      },
+      "code_reasoning": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 23224,
+        "expert_cost": 25492
+      },
+      "data_science": {
+        "passed": 6,
+        "expert": 6,
+        "cost": 18485,
+        "expert_cost": 18382
+      },
+      "function_writing": {
+        "passed": 7,
+        "expert": 7,
+        "cost": 10009,
+        "expert_cost": 26689
+      }
+    }
+  },
+  "reviewed_pilot": {
+    "n": 600,
+    "groups": 199,
+    "first_small": 375,
+    "first": {
+      "qwen3-4b": 348,
+      "qwen3-8b-think": 225,
+      "qwen3-4b-original-think": 27
+    },
+    "returned": {
+      "qwen3-4b": 267,
+      "qwen3-8b-think": 283,
+      "qwen3-8b": 12,
+      "qwen3-4b-original-think": 38
+    },
+    "calls": 759,
+    "expert_calls": 335,
+    "first_passed": 389,
+    "passed": 470,
+    "expert": 447,
+    "tokens": 2029797,
+    "expert_tokens": 2706730,
+    "wins": 35,
+    "losses": 12,
+    "delta_pp": 3.8333333333333335,
+    "delta_ci95_pp": [
+      0.8375209380234506,
+      6.834191792294795
+    ],
+    "exact_p": null,
+    "cost_unit": "batch_gpu_usd",
+    "cost": 2.479737550169111,
+    "expert_cost": 3.484189287922384,
+    "saved_pct": 28.828850982210152,
+    "saved_ci95_pct": [
+      18.33205976486536,
+      40.01342601061239
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 71,
+        "expert": 73,
+        "cost": 1.015774165992172,
+        "expert_cost": 1.4918886635709294
+      },
+      "bug_fixing": {
+        "passed": 104,
+        "expert": 102,
+        "cost": 0.2950936194882308,
+        "expert_cost": 0.585954732130572
+      },
+      "code_reasoning": {
+        "passed": 105,
+        "expert": 100,
+        "cost": 0.48470768846964274,
+        "expert_cost": 0.42504909709164607
+      },
+      "data_science": {
+        "passed": 98,
+        "expert": 83,
+        "cost": 0.5044160286721767,
+        "expert_cost": 0.47637497886530444
+      },
+      "function_writing": {
+        "passed": 92,
+        "expert": 89,
+        "cost": 0.1797460475468883,
+        "expert_cost": 0.5049218162639315
+      }
+    }
+  },
+  "reviewed_grid": {
+    "n": 50,
+    "groups": 50,
+    "first_small": 34,
+    "first": {
+      "qwen3-4b": 30,
+      "qwen3-8b-think": 16,
+      "qwen3-4b-original-think": 4
+    },
+    "returned": {
+      "qwen3-4b": 20,
+      "qwen3-8b-think": 26,
+      "qwen3-4b-original-think": 4
+    },
+    "calls": 62,
+    "expert_calls": 28,
+    "first_passed": 39,
+    "passed": 46,
+    "expert": 44,
+    "tokens": 101825,
+    "expert_tokens": 185509,
+    "wins": 2,
+    "losses": 0,
+    "delta_pp": 4.0,
+    "delta_ci95_pp": [
+      0.0,
+      10.0
+    ],
+    "exact_p": 0.5,
+    "cost_unit": "active_seconds",
+    "cost": 1993.0521254999912,
+    "expert_cost": 3706.9454954935936,
+    "saved_pct": 46.23465254822666,
+    "saved_ci95_pct": [
+      27.65619104833213,
+      62.83893228469539
+    ],
+    "meets_point_target": true,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 53.198119100299664,
+        "expert_cost": 1402.6753976982436
+      },
+      "bug_fixing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 284.83500140253454,
+        "expert_cost": 477.64709430141374
+      },
+      "code_reasoning": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 315.65207149949856,
+        "expert_cost": 346.0630619961303
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8,
+        "cost": 768.8835184993222,
+        "expert_cost": 768.8835184993222
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 570.4834149983362,
+        "expert_cost": 711.6764229984838
+      }
+    }
+  },
+  "reviewed_grid_no_tests": {
+    "n": 50,
+    "groups": 50,
+    "first_small": 24,
+    "first": {
+      "qwen3-8b-think": 26,
+      "qwen3-4b": 20,
+      "qwen3-4b-original-think": 4
+    },
+    "returned": {
+      "qwen3-8b-think": 35,
+      "qwen3-4b": 11,
+      "qwen3-4b-original-think": 4
+    },
+    "calls": 63,
+    "expert_calls": 38,
+    "first_passed": 38,
+    "passed": 46,
+    "expert": 44,
+    "tokens": 168946,
+    "expert_tokens": 185509,
+    "wins": 2,
+    "losses": 0,
+    "delta_pp": 4.0,
+    "delta_ci95_pp": [
+      0.0,
+      10.0
+    ],
+    "exact_p": 0.5,
+    "cost_unit": "active_seconds",
+    "cost": 3346.1977868979448,
+    "expert_cost": 3706.9454954935936,
+    "saved_pct": 9.7316701590082,
+    "saved_ci95_pct": [
+      2.671678250481967,
+      18.98772412332741
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 1406.3437804982532,
+        "expert_cost": 1402.6753976982436
+      },
+      "bug_fixing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 284.83500140253454,
+        "expert_cost": 477.64709430141374
+      },
+      "code_reasoning": {
+        "passed": 10,
+        "expert": 9,
+        "cost": 315.65207149949856,
+        "expert_cost": 346.0630619961303
+      },
+      "data_science": {
+        "passed": 8,
+        "expert": 8,
+        "cost": 768.8835184993222,
+        "expert_cost": 768.8835184993222
+      },
+      "function_writing": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 570.4834149983362,
+        "expert_cost": 711.6764229984838
+      }
+    }
+  },
+  "reviewed_smoke": {
+    "n": 37,
+    "groups": 37,
+    "first_small": 21,
+    "first": {
+      "qwen3-4b": 19,
+      "qwen3-4b-original-think": 2,
+      "qwen3-8b-think": 16
+    },
+    "returned": {
+      "qwen3-4b": 17,
+      "qwen3-8b": 2,
+      "qwen3-8b-think": 16,
+      "qwen3-4b-original-think": 2
+    },
+    "calls": 46,
+    "expert_calls": 23,
+    "first_passed": 26,
+    "passed": 27,
+    "expert": 26,
+    "tokens": 97085,
+    "expert_tokens": 140618,
+    "wins": 1,
+    "losses": 0,
+    "delta_pp": 2.7027027027027026,
+    "delta_ci95_pp": [
+      0.0,
+      8.108108108108109
+    ],
+    "exact_p": 1.0,
+    "cost_unit": "output_tokens",
+    "cost": 97085.0,
+    "expert_cost": 140618.0,
+    "saved_pct": 30.958341037420535,
+    "saved_ci95_pct": [
+      11.773307100777176,
+      50.37154459494051
+    ],
+    "meets_point_target": null,
+    "by_kind": {
+      "algorithm": {
+        "passed": 2,
+        "expert": 2,
+        "cost": 25769,
+        "expert_cost": 41495
+      },
+      "bug_fixing": {
+        "passed": 3,
+        "expert": 2,
+        "cost": 19598,
+        "expert_cost": 28560
+      },
+      "code_reasoning": {
+        "passed": 9,
+        "expert": 9,
+        "cost": 23224,
+        "expert_cost": 25492
+      },
+      "data_science": {
+        "passed": 6,
+        "expert": 6,
+        "cost": 18485,
+        "expert_cost": 18382
+      },
+      "function_writing": {
+        "passed": 7,
+        "expert": 7,
+        "cost": 10009,
+        "expert_cost": 26689
+      }
+    }
+  },
+  "supplement_sha256": "f3b7f45e771435def5d07257d06fad1251950ca7b1bb7d42500b1a956c438e78",
+  "pair100": {
+    "n": 100,
+    "groups": 100,
+    "first_small": 69,
+    "first": {
+      "qwen3-4b": 60,
+      "qwen3-8b-think": 31,
+      "qwen3-4b-original-think": 9
+    },
+    "returned": {
+      "qwen3-4b": 26,
+      "qwen3-8b-think": 64,
+      "qwen3-4b-original-think": 10
+    },
+    "calls": 138,
+    "expert_calls": 67,
+    "first_passed": 53,
+    "passed": 74,
+    "expert": 78,
+    "tokens": 471661,
+    "expert_tokens": 581096,
+    "wins": 5,
+    "losses": 9,
+    "delta_pp": -4.0,
+    "delta_ci95_pp": [
+      -11.0,
+      3.0
+    ],
+    "exact_p": 0.4239501953125,
+    "cost_unit": "active_seconds",
+    "cost": 9234.105920386151,
+    "expert_cost": 11570.05476018088,
+    "saved_pct": 20.189609195576608,
+    "saved_ci95_pct": [
+      9.913074799749293,
+      30.83748966009213
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 14,
+        "expert": 15,
+        "cost": 2017.7966709989123,
+        "expert_cost": 3442.17008420208
+      },
+      "bug_fixing": {
+        "passed": 14,
+        "expert": 15,
+        "cost": 1383.8727419945644,
+        "expert_cost": 1677.3740473950747
+      },
+      "code_reasoning": {
+        "passed": 14,
+        "expert": 12,
+        "cost": 1771.263460402959,
+        "expert_cost": 1784.2199002011912
+      },
+      "data_science": {
+        "passed": 18,
+        "expert": 18,
+        "cost": 2257.3995356888045,
+        "expert_cost": 2257.3995356888045
+      },
+      "function_writing": {
+        "passed": 14,
+        "expert": 18,
+        "cost": 1803.7735113009112,
+        "expert_cost": 2408.891192693729
+      }
+    }
+  },
+  "blind24": {
+    "n": 24,
+    "groups": 24,
+    "first_small": 24,
+    "first": {
+      "qwen3-4b": 24
+    },
+    "returned": {
+      "qwen3-4b": 8,
+      "qwen3-8b-think": 16
+    },
+    "calls": 43,
+    "expert_calls": 19,
+    "first_passed": 6,
+    "passed": 17,
+    "expert": 18,
+    "tokens": 158402,
+    "expert_tokens": 191650,
+    "wins": 0,
+    "losses": 1,
+    "delta_pp": -4.166666666666667,
+    "delta_ci95_pp": [
+      -12.5,
+      0.0
+    ],
+    "exact_p": 1.0,
+    "cost_unit": "active_seconds",
+    "cost": 3144.7033993062796,
+    "expert_cost": 3835.0519341074396,
+    "saved_pct": 18.00102180263773,
+    "saved_ci95_pct": [
+      2.5746637483715453,
+      37.27710097313038
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 5,
+        "expert": 6,
+        "cost": 615.0597565030912,
+        "expert_cost": 1358.0926870041294
+      },
+      "bug_fixing": {
+        "passed": 7,
+        "expert": 7,
+        "cost": 914.1874219991732,
+        "expert_cost": 903.1755906995386
+      },
+      "function_writing": {
+        "passed": 5,
+        "expert": 5,
+        "cost": 1615.4562208040152,
+        "expert_cost": 1573.7836564037716
+      }
+    }
+  },
+  "blind24_two_draft_ceiling": 18,
+  "reviewed_pair100": {
+    "n": 100,
+    "groups": 100,
+    "first_small": 69,
+    "first": {
+      "qwen3-4b": 60,
+      "qwen3-8b-think": 31,
+      "qwen3-4b-original-think": 9
+    },
+    "returned": {
+      "qwen3-4b": 17,
+      "qwen3-8b-think": 73,
+      "qwen3-4b-original-think": 10
+    },
+    "calls": 147,
+    "expert_calls": 76,
+    "first_passed": 53,
+    "passed": 82,
+    "expert": 78,
+    "tokens": 519548,
+    "expert_tokens": 581096,
+    "wins": 5,
+    "losses": 1,
+    "delta_pp": 4.0,
+    "delta_ci95_pp": [
+      0.0,
+      9.0
+    ],
+    "exact_p": 0.21875,
+    "cost_unit": "active_seconds",
+    "cost": 10187.699429086526,
+    "expert_cost": 11570.05476018088,
+    "saved_pct": 11.947699122840994,
+    "saved_ci95_pct": [
+      2.7341156854459565,
+      21.650357015847014
+    ],
+    "meets_point_target": false,
+    "by_kind": {
+      "algorithm": {
+        "passed": 17,
+        "expert": 15,
+        "cost": 2477.5072247023927,
+        "expert_cost": 3442.17008420208
+      },
+      "bug_fixing": {
+        "passed": 15,
+        "expert": 15,
+        "cost": 1546.8818825941999,
+        "expert_cost": 1677.3740473950747
+      },
+      "code_reasoning": {
+        "passed": 14,
+        "expert": 12,
+        "cost": 1771.263460402959,
+        "expert_cost": 1784.2199002011912
+      },
+      "data_science": {
+        "passed": 18,
+        "expert": 18,
+        "cost": 2257.3995356888045,
+        "expert_cost": 2257.3995356888045
+      },
+      "function_writing": {
+        "passed": 18,
+        "expert": 18,
+        "cost": 2134.64732569817,
+        "expert_cost": 2408.891192693729
+      }
+    }
+  }
+}

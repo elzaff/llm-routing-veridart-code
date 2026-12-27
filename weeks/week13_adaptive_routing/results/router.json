@@ -1,0 +1,16 @@
+{
+  "actions": {
+    "fragment/qwen3-8b-think/cut": "",
+    "fragment/qwen3-8b-think/flagged": "qwen3-8b",
+    "function/qwen3-4b-original/failed": "qwen3-8b-think",
+    "function/qwen3-4b/failed": "qwen3-8b-think",
+    "literal/qwen3-4b-original-think/cut": "qwen3-8b-think",
+    "literal/qwen3-4b-original-think/failed": "qwen3-8b-think",
+    "program/qwen3-4b-original-think/cut": "qwen3-4b-original-think",
+    "program/qwen3-4b-original-think/failed": "qwen3-8b-think",
+    "unknown/qwen3-8b-think/cut": ""
+  },
+  "check": "full",
+  "expert": "qwen3-8b-think",
+  "retry_only": false
+}

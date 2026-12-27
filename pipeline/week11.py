@@ -60,12 +60,12 @@ def tasks() -> list[Task]:
     return [Task.from_dict(json.loads(line)) for line in data.splitlines()]
 
 
-def pressure(device, reserved=None):
-    if (ROOT / 'PAUSE').exists():
+def pressure(device, reserved=None, *, root=ROOT):
+    if (root / 'PAUSE').exists():
         return 'manual PAUSE'
     if psutil.virtual_memory().available < 6 * GIB:
         return 'RAM below 6 GiB'
-    if shutil.disk_usage(ROOT).free < 20 * GIB:
+    if shutil.disk_usage(root).free < 20 * GIB:
         return 'disk below 20 GiB'
     if nv.nvmlDeviceGetTemperature(device, nv.NVML_TEMPERATURE_GPU) >= 78:
         return 'GPU temperature'

@@ -1,0 +1,51 @@
+{
+  "routing": {
+    "settings": {
+      "formats": [
+        "png"
+      ],
+      "dpi": 300.0,
+      "transparent": false,
+      "tiff_rgb": false,
+      "bbox_inches": null,
+      "pad_inches": 0.1,
+      "facecolor": "white",
+      "font_mode": "truetype",
+      "figure_size_inches": [
+        6.141732283464568,
+        2.0866141732283467
+      ]
+    },
+    "versions": {
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    },
+    "provenance": {
+      "source": "weeks/week14_failure_routing/results/pilot_paired.csv",
+      "sha256": "19c34f921e39e9fee3dbba4894df1fe5fec2d0754798b764198f47eff6dc0256",
+      "rows": [
+        [
+          "Kuota 5%",
+          0.8333333333333334,
+          -1.8333333333333333,
+          3.6666666666666665
+        ],
+        [
+          "Tanpa kuota",
+          3.0,
+          0.6700167504187605,
+          5.638474295190713
+        ]
+      ],
+      "columns": [
+        "label",
+        "difference_pp",
+        "lower_pp",
+        "upper_pp"
+      ],
+      "uncertainty": "Paired percentile 95% CI; 5000 draws; seed 42; 199 source groups, 200 tasks, 3 repeats",
+      "missing": "Required values must be present. No interpolation or smoothing.",
+      "destination": "Repository and mentor update; 156 mm. No journal target specified."
+    }
+  }
+}

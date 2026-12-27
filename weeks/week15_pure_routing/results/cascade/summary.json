@@ -1,0 +1,125 @@
+{
+  "design": "Exploratory post-hoc replay, no independent test. Chat uses the same saved answers without access to sample checks. Paired bootstrap by source, 5000 draws, seed 42.",
+  "pilot_sha256": "34fb687922fe48bff3926e3b00d8fe94df61f153f7edf3868d49a9bc660a254e",
+  "grid_sha256": "9a374dd11b496a53834ff40df5fa9a1521c43bbb79bab9496ad41d04811fe521",
+  "pilot": {
+    "n": 600,
+    "groups": 199,
+    "expert": 447,
+    "first_passed": 450,
+    "passed": 471,
+    "joint": 468,
+    "oracle": 492,
+    "wins": 27,
+    "losses": 3,
+    "delta_pp": 4.0,
+    "ci95_pp": [
+      1.8425460636515913,
+      6.333333333333334
+    ],
+    "calls": 689,
+    "first": {
+      "qwen3-8b-think": 387,
+      "qwen3-4b-original-think": 213
+    },
+    "reasons": {
+      "no_public_warning": 511,
+      "incomplete": 43,
+      "missing_target": 1,
+      "size_not_visibility": 3,
+      "optimizer_record": 1,
+      "uneven_sections": 1,
+      "failed": 23,
+      "inverse_output_mismatch": 1,
+      "inverse_domain_error": 3,
+      "forbidden_dependency": 1,
+      "flat_coordinates": 2,
+      "series_as_key": 1,
+      "unknown_name": 3,
+      "dtype_as_value": 1,
+      "group_extrema_ties": 3,
+      "unguarded_normalization": 2
+    },
+    "output_tokens": 3106631,
+    "expert_output_tokens": 2706730,
+    "by_kind": {
+      "algorithm": 76,
+      "bug_fixing": 103,
+      "code_reasoning": 104,
+      "data_science": 96,
+      "function_writing": 92
+    }
+  },
+  "grid": {
+    "n": 50,
+    "groups": 50,
+    "expert": 44,
+    "first_passed": 44,
+    "passed": 47,
+    "joint": 47,
+    "oracle": 50,
+    "wins": 3,
+    "losses": 0,
+    "delta_pp": 6.0,
+    "ci95_pp": [
+      0.0,
+      14.000000000000002
+    ],
+    "calls": 53,
+    "first": {
+      "qwen3-8b-think": 30,
+      "qwen3-4b-original-think": 20
+    },
+    "reasons": {
+      "no_public_warning": 47,
+      "incomplete": 1,
+      "failed": 1,
+      "negative_zero_slice": 1
+    },
+    "output_tokens": 201117,
+    "expert_output_tokens": 185509,
+    "by_kind": {
+      "algorithm": 10,
+      "function_writing": 9,
+      "bug_fixing": 10,
+      "data_science": 8,
+      "code_reasoning": 10
+    }
+  },
+  "chat": {
+    "n": 50,
+    "groups": 50,
+    "expert": 44,
+    "first_passed": 45,
+    "passed": 47,
+    "joint": 47,
+    "oracle": 50,
+    "wins": 3,
+    "losses": 0,
+    "delta_pp": 6.0,
+    "ci95_pp": [
+      0.0,
+      14.000000000000002
+    ],
+    "calls": 53,
+    "first": {
+      "qwen3-8b-think": 40,
+      "qwen3-4b-original-think": 10
+    },
+    "reasons": {
+      "no_public_warning": 47,
+      "incomplete": 1,
+      "public_example_mismatch": 1,
+      "negative_zero_slice": 1
+    },
+    "output_tokens": 186547,
+    "expert_output_tokens": 185509,
+    "by_kind": {
+      "algorithm": 10,
+      "function_writing": 9,
+      "bug_fixing": 10,
+      "data_science": 8,
+      "code_reasoning": 10
+    }
+  }
+}

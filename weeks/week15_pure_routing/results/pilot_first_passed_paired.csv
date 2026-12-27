@@ -1,0 +1,2 @@
+dataset,policy,comparator,groups,runs,bootstrap_replicates,bootstrap_seed,delta_accuracy_pp,ci_low_accuracy_pp,ci_high_accuracy_pp,loo_worst_group_accuracy_pp,loo_worst_delta_accuracy_pp,loo_max_shift_group_accuracy_pp,loo_max_shift_accuracy_pp
+pilot,pure,guarded_pure,199,600,5000,42,0.0,0.0,0.0,Matplotlib/ds1000/140,0.0,Matplotlib/ds1000/140,0.0

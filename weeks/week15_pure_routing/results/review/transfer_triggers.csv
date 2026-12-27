@@ -1,0 +1,6 @@
+reason,groups,changed,n,passed,pass_pct,joint,first_passed,oracle,coverage_pct,gate_pct,missed,unnecessary,fixes,harms,calls,max_calls,api_usd_1k,gpu_usd_1k
+review:collection_disagreement,34,46,131,29,22.137404580152673,23,6,51,56.86274509803921,95.41984732824427,0,6,4,17,262,2,0.13285572519083969,0.14055414014365653
+review:group_extrema_ties,1,1,1,0,0.0,0,1,1,0.0,0.0,0,1,0,1,2,2,0.5146999999999999,0.07126262772135113
+review:optimizer_record,2,0,11,0,0.0,0,0,0,,100.0,0,0,0,0,22,2,0.56935,0.11647301836572267
+review:size_not_visibility,1,1,1,0,0.0,0,0,0,,100.0,0,0,0,0,2,2,0.3189,0.2565405507322562
+review:unguarded_normalization,3,10,15,5,33.333333333333336,5,10,10,50.0,33.333333333333336,0,10,0,5,30,2,0.2800633333333334,0.0637451570401671

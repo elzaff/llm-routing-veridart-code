@@ -40,6 +40,7 @@ class Case:
     truth: dict[str, int]
     api: dict[str, float]
     gpu: dict[str, float]
+    latency_ms: dict[str, float] | None = None
 
     @property
     def prompt(self):
@@ -113,7 +114,7 @@ def load_cases(root, trace, excluded=frozenset()):
     if pilot and set(trace) != requests.keys():
         raise ValueError('Historical task IDs do not match the pilot')
     cases = {(tid, i): Case(tid, groups[tid], folds[tid], i, tasks[tid]['task_type'],
-                            tasks[tid]['metadata']['sample_source'], req, {}, {}, {}, {})
+                            tasks[tid]['metadata']['sample_source'], req, {}, {}, {}, {}, {})
              for tid, req in requests.items() for i in range(repeats)}
     digest = sha256()
     for row in map(json.loads, _frozen(root / 'runs.jsonl')):
@@ -136,6 +137,8 @@ def load_cases(root, trace, excluded=frozenset()):
         rate = 0.50 if model.startswith(PLAIN) else 0.15 if model.startswith(FAST) else 0.05
         c.api[model] = rate * (d.prompt_tokens + 3 * d.output_tokens) / 1e6
         c.gpu[model] = row['cost_usd']
+        if row.get('total_latency_ms') is not None:
+            c.latency_ms[model] = row['total_latency_ms']
     expected = {FAST, PLAIN, TINY}
     if pilot:
         expected.update((THINK, EXPERT, 'qwen3-4b-original', TINY + '-think'))

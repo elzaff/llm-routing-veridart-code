@@ -35,6 +35,8 @@ runs/**/*.jsonl
 runs/**/*.zip
 runs/**/*.pyc
 runs/**/code/
+runs/week13/
+runs/week15/
 runs/week9/kaggle_200only_v4/
 runs/cli_test*/
 runs/demo/

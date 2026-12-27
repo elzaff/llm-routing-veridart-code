@@ -1,0 +1,16 @@
+policy,task_type,n,errors,alternative,no_candidate,cut,syntax,public_failure,flagged,unnoticed,tool,pass,violation,abstain
+week12_hybrid,algorithm,465,292,4,288,73,1,133,0,85,0,0,0,232
+week12_hybrid,bug_fixing,550,166,16,150,0,0,127,0,39,0,0,0,369
+week12_hybrid,code_reasoning,3695,1692,370,1322,8,0,1,0,1683,0,0,0,2871
+week12_hybrid,data_science,3460,2025,347,1678,3,9,0,0,2013,0,0,0,3448
+week12_hybrid,function_writing,2305,459,127,332,1,0,160,0,298,0,0,0,2060
+hybrid,algorithm,465,307,26,281,73,1,148,0,85,0,0,0,232
+hybrid,bug_fixing,550,166,16,150,0,0,127,0,39,0,0,0,369
+hybrid,code_reasoning,3695,1692,370,1322,8,0,1,0,1683,0,0,0,2871
+hybrid,data_science,3460,2012,334,1678,3,9,0,200,1800,0,0,0,3448
+hybrid,function_writing,2305,501,169,332,1,0,160,0,340,0,0,0,2060
+guarded_hybrid,algorithm,465,292,4,288,73,1,133,0,85,0,0,0,232
+guarded_hybrid,bug_fixing,550,166,16,150,0,0,127,0,39,0,0,0,369
+guarded_hybrid,code_reasoning,3695,1692,370,1322,8,0,1,0,1683,0,0,0,2871
+guarded_hybrid,data_science,3460,2012,334,1678,3,9,0,200,1800,0,0,0,3448
+guarded_hybrid,function_writing,2305,459,127,332,1,0,160,0,298,0,0,0,2060

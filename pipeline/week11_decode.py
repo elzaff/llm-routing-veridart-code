@@ -28,7 +28,9 @@ def _grouped_decode(module, query, key, value, attention_mask, scaling, **kwargs
 
 
 class Decoder:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, thinking=True):
+        self.thinking = thinking
+        self.temperature, self.top_p = (0.6, 0.95) if thinking else (0.7, 0.8)
         torch.set_num_threads(2)
         torch.cuda.set_per_process_memory_fraction(21 * 2**30 / torch.cuda.get_device_properties(0).total_memory)
         self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
@@ -51,10 +53,10 @@ class Decoder:
         self.model.set_attn_implementation('sdpa')
 
     def _sample(self, logits):
-        # Same temperature / top-k / top-p as the Week 9 thinking arms.
+        # Each mode captures a separate CUDA graph with its Week 9 sampling settings.
         values, ids = logits[0, -1].float().topk(20)
-        probs = (values / 0.6).softmax(-1)
-        probs = probs.masked_fill(probs.cumsum(0) - probs >= 0.95, 0)
+        probs = (values / self.temperature).softmax(-1)
+        probs = probs.masked_fill(probs.cumsum(0) - probs >= self.top_p, 0)
         cdf = probs.cumsum(0)
         index = (cdf <= self.draw * cdf[-1]).sum().clamp_max(19)
         return ids.gather(0, index.view(1))
@@ -81,7 +83,7 @@ class Decoder:
     def prompt(self, task: Task):
         text = self.tokenizer.apply_chat_template(
             [{'role': 'user', 'content': render_prompt(task)}], tokenize=False,
-            add_generation_prompt=True, enable_thinking=True,
+            add_generation_prompt=True, enable_thinking=self.thinking,
         )
         return self.tokenizer(text, return_tensors='pt', add_special_tokens=False).input_ids.cuda()
 
@@ -148,14 +150,16 @@ class Decoder:
                 block = time.perf_counter()
             if stopped or n in caps:
                 elapsed = time.perf_counter() - start
-                reasoning = tokens.index(self.end_think) + 1 if self.end_think in tokens else n
+                reasoning = 0
+                if self.thinking:
+                    reasoning = tokens.index(self.end_think) + 1 if self.end_think in tokens else n
                 row = dict(output_tokens=n, reasoning_tokens=reasoning, prompt_tokens=ids.shape[1],
                            finish_reason='stop' if stopped else 'length', seconds=elapsed - slept,
                            wall_seconds=elapsed, peak_vram_mib=torch.cuda.max_memory_reserved() / 2**20,
                            answer=self.tokenizer.decode(tokens[reasoning:], skip_special_tokens=True))
                 snapshots.append(dict(row, max_tokens=caps[len(snapshots)]))
                 if stopped:
-                    if len(snapshots) == 1:
-                        snapshots.append(dict(row, max_tokens=caps[1]))
+                    for cap in caps[len(snapshots):]:
+                        snapshots.append(dict(row, max_tokens=cap))
                     break
         return snapshots

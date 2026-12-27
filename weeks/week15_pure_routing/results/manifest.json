@@ -1,0 +1,66 @@
+{
+  "pilot": {
+    "groups": 199,
+    "draws": 600,
+    "reference": "guarded_pure",
+    "control_sha256": "41de3ece2472f290e9e49417f7a603026de4c68938d999e3ebd55f7cc046f368",
+    "triggers": {
+      "accept": 475,
+      "cut": 44,
+      "failed": 72,
+      "missing_target": 1,
+      "inverse_output_mismatch": 1,
+      "inverse_domain_error": 3,
+      "forbidden_dependency": 1,
+      "unknown_name": 3
+    },
+    "calibration": {
+      "brier": 0.08376239144710819,
+      "ece": 0.040664505709260904
+    },
+    "raw": "34fb687922fe48bff3926e3b00d8fe94df61f153f7edf3868d49a9bc660a254e",
+    "export": {
+      "bytes": 134514,
+      "cached_p50_us": 19.899976905435324,
+      "cached_p95_us": 30.019995756447297
+    }
+  },
+  "max_calls": 2,
+  "bootstrap_replicates": 5000,
+  "seed": 42,
+  "unit": "source_group",
+  "transfer": {
+    "groups": 1479,
+    "draws": 10475,
+    "reference": "v2",
+    "control_sha256": "5e052a474dc0230257c53574fd5e5a21a74837ecc78278e5bb30c52131bdb914",
+    "triggers": {
+      "accept": 8519,
+      "failed": 590,
+      "cut": 86,
+      "syntax": 14,
+      "inverse_output_mismatch": 942,
+      "inverse_domain_error": 20,
+      "inverse_arity_mismatch": 3,
+      "forward_type_mismatch": 5,
+      "syntax_error": 120,
+      "unknown_name": 129,
+      "forbidden_dependency": 5,
+      "missing_target": 13,
+      "estimated_risk": 7,
+      "fragment_missing_return": 1,
+      "public_example_mismatch": 21
+    },
+    "calibration": {
+      "brier": 0.1676162210953561,
+      "ece": 0.08136345028389826
+    },
+    "raw": "241a4393fa9ffe7667439e3eaee5ac6d85937f39fbd60a28ea847b4db0a4fb9c",
+    "export": {
+      "bytes": 25514,
+      "cached_p50_us": 11.499971151351929,
+      "cached_p95_us": 30.504999449476596
+    }
+  },
+  "wall_seconds": 251.24104390002321
+}

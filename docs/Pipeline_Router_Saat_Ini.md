@@ -4,7 +4,11 @@
 
 ## Ringkasnya
 
-Layanan memilih model berdasarkan hasil soal serupa. Dalam mode proksi, klien dapat meminta satu jawaban, verifikasi bertahap (*cascade*), atau pemeriksaan kesepakatan dua draf (*DART*). **V2 dan hibrida Week 12 masih eksperimen luring.** Skor 80,17% di [laporan Week 12](Update_Week_12.md) bukan kinerja endpoint.
+[Week 15](../weeks/week15_pure_routing/README.md) menyediakan layanan lokal terpisah melalui `pipeline.week15_service`. Router memilih satu atau dua konfigurasi, lalu mengembalikan salah satu jawaban tanpa mengubahnya. Panduan Week 15 mencakup kalibrasi model baru, konfigurasi endpoint dan batas pengujian langsung.
+
+[Laporan Week 13](Update_Week_13.md) memisahkan perbaikan lokal dari penggunaan spesialis. [Laporan Week 14](Update_Week_14.md) membandingkan kebijakan dengan dan tanpa kuota spesialis. Kedua sistem dapat menghasilkan jawaban di luar draf Qwen. [Laporan Week 15](Update_Week_15.md) menilai pemilihan jawaban asli. Hasil Adaptive (484 dari 600 keputusan) berasal dari uji ulang luring. Layanan lokal tidak mengaktifkan Adaptive secara bawaan.
+
+Bagian berikut menjelaskan layanan KNN lama (`pipeline.service`). Layanan ini memilih model berdasarkan hasil soal serupa. Dalam mode proksi, klien dapat meminta satu jawaban, verifikasi bertahap (*cascade*), atau pemeriksaan kesepakatan dua draf (*DART*). Skor 80,17% di [laporan Week 12](Update_Week_12.md) bukan kinerja endpoint.
 
 ## Gambaran alur
 

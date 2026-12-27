@@ -1,0 +1,23 @@
+{
+  "models": {
+    "qwen3-8b-think": {
+      "serving_id": "Qwen/Qwen3-8B",
+      "base_url": "http://127.0.0.1:8103/v1",
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": true}}
+    },
+    "qwen3-4b-original-think": {
+      "serving_id": "Qwen/Qwen3-4B",
+      "base_url": "http://127.0.0.1:8104/v1",
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": true}}
+    },
+    "qwen3-4b": {
+      "serving_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_url": "http://127.0.0.1:8102/v1"
+    },
+    "qwen3-8b": {
+      "serving_id": "Qwen/Qwen3-8B",
+      "base_url": "http://127.0.0.1:8103/v1",
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+    }
+  }
+}

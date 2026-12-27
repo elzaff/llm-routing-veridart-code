@@ -1,0 +1,47 @@
+{
+  "pilot": "34fb687922fe48bff3926e3b00d8fe94df61f153f7edf3868d49a9bc660a254e",
+  "full": [
+    "qwen3-1.7b",
+    "qwen3-1.7b-think",
+    "qwen3-4b",
+    "qwen3-4b-original",
+    "qwen3-4b-original-think",
+    "qwen3-8b",
+    "qwen3-8b-think"
+  ],
+  "matched": [
+    "qwen3-4b",
+    "qwen3-8b",
+    "qwen3-1.7b"
+  ],
+  "seed": 42,
+  "bootstrap_replicates": 5000,
+  "exports": {
+    "router": {
+      "bytes": 50148,
+      "sha256": "71886947bf5846a21e34ae017b35a263944bcc4ac72a90338cca36debf2bff56",
+      "risk_cut": 0.8762039922447691,
+      "distance_cut": 8.236673145097711
+    },
+    "router3": {
+      "bytes": 42631,
+      "sha256": "c1a28db56b70f13cee134f52cdf3f95b0b5b00f6042144492177dbad9c6ccfb9",
+      "risk_cut": 0.8441403494052309,
+      "distance_cut": 8.236673145097711
+    },
+    "expanded": {
+      "bytes": 43252,
+      "sha256": "34140135eb0940cb55979b5e50fe1696799ee1d353c842c0df3a072bfd87fe74",
+      "risk_cut": 0.8360473265553255,
+      "distance_cut": 2.5512128771182687
+    },
+    "fresh": {
+      "bytes": 40231,
+      "sha256": "a6b2ce7e308b43e7ed5cc236148091e46c54d4785f53cf97e21ff36e6565684f",
+      "risk_cut": 0.8762039922447691,
+      "distance_cut": 8.236673145097711
+    }
+  },
+  "transfer": "241a4393fa9ffe7667439e3eaee5ac6d85937f39fbd60a28ea847b4db0a4fb9c",
+  "wall_seconds": 83.59519319998799
+}

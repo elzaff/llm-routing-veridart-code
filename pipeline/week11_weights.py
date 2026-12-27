@@ -20,7 +20,11 @@ ROOT = Path('runs/week11')
 
 def fetch(model_id: str) -> Path:
     repo, revision = MODELS[model_id]
-    folder = ROOT / 'weights' / revision
+    return fetch_revision(ROOT, repo, revision)
+
+
+def fetch_revision(root: Path, repo: str, revision: str) -> Path:
+    folder = root / 'weights' / revision
     folder.mkdir(parents=True, exist_ok=True)
     response = requests.get(f'https://huggingface.co/api/models/{repo}/revision/{revision}?blobs=true', timeout=30)
     response.raise_for_status()

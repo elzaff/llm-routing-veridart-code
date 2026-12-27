@@ -1,0 +1,52 @@
+task_id,run_id,attempts,answer,method,passed,reference
+cruxeval_i/212,0,15,"ARGS = [1, -9, 7, 2, 6, -3, 3]",monty,1,1
+cruxeval_i/212,1,15,"ARGS = [1, -9, 7, 2, 6, -3, 3]",monty,1,1
+cruxeval_i/212,2,15,"ARGS = [1, -9, 7, 2, 6, -3, 3]",monty,1,1
+cruxeval_i/756,0,16,ARGS = 'a',monty,1,1
+cruxeval_i/756,1,16,ARGS = 'a123',monty,1,1
+cruxeval_i/756,2,16,ARGS = 'a',monty,1,1
+cruxeval_i/621,0,16,"ARGS = ('13:45:56', 'utf-8')",monty,1,1
+cruxeval_i/621,1,16,"ARGS = ('13:45:56', 'utf-8')",monty,1,1
+cruxeval_i/621,2,16,"ARGS = ('13:45:56', 'utf-8')",monty,1,1
+cruxeval_i/535,0,16,ARGS = 3,monty,1,1
+cruxeval_i/535,1,16,ARGS = 3,monty,1,1
+cruxeval_i/535,2,16,ARGS = 3,monty,1,1
+cruxeval_i/51,0,0,,abstain,1,1
+cruxeval_i/51,1,0,,abstain,1,1
+cruxeval_i/51,2,0,,abstain,1,1
+cruxeval_i/37,0,16,ARGS = '123',monty,1,1
+cruxeval_i/37,1,16,ARGS = '123',monty,1,1
+cruxeval_i/37,2,16,ARGS = '123',monty,1,1
+cruxeval_i/732,0,16,"ARGS = {'u': 20, 'v': 4, 'b': 6, 'w': 2, 'x': 2}",monty,1,1
+cruxeval_i/732,1,16,"ARGS = {'u': 20, 'v': 4, 'b': 6, 'w': 2, 'x': 2}",monty,1,1
+cruxeval_i/732,2,16,"ARGS = {'u': 20, 'v': 4, 'b': 6, 'w': 2, 'x': 2}",monty,1,1
+cruxeval_i/107,0,16,ARGS = 'UA6HAJQ',monty,1,1
+cruxeval_i/107,1,16,ARGS = 'UA6HAJQ',monty,1,1
+cruxeval_i/107,2,16,ARGS = 'UA6HAJQ',monty,1,1
+cruxeval_i/189,0,16,"ARGS = ('{{{{}}}}', {})",monty,1,1
+cruxeval_i/189,1,16,"ARGS = ('{{{{}}}}', {})",monty,1,1
+cruxeval_i/189,2,16,"ARGS = ('{{{{}}}}', {})",monty,1,1
+cruxeval_i/723,0,16,"ARGS = ('d g a   n q d k\nu l l   q c h a   k l', '')",monty,1,1
+cruxeval_i/723,1,16,"ARGS = ('d g a   n q d k\nu l l   q c h a   k l', '')",monty,1,1
+cruxeval_i/723,2,16,"ARGS = ('d g a   n q d k\nu l l   q c h a   k l', '')",monty,1,1
+cruxeval_i/146,0,16,ARGS = 5,monty,1,1
+cruxeval_i/146,1,16,ARGS = 5,monty,1,1
+cruxeval_i/146,2,16,ARGS = 5,monty,1,1
+cruxeval_i/13,0,16,"ARGS = ['a', 'b']",monty,1,1
+cruxeval_i/13,1,16,"ARGS = ['a', 'b']",monty,1,1
+cruxeval_i/13,2,16,"ARGS = ['a', 'b']",monty,1,1
+cruxeval_i/96,0,10,ARGS = '',monty,1,1
+cruxeval_i/96,1,16,ARGS = 'abc',monty,1,1
+cruxeval_i/96,2,10,ARGS = '',monty,1,1
+cruxeval_i/297,0,16,ARGS = 6174,monty,1,1
+cruxeval_i/297,1,16,ARGS = 6174,monty,1,1
+cruxeval_i/297,2,16,ARGS = 6174,monty,1,1
+cruxeval_i/15,0,16,"ARGS = ('zn kgd jw lnt', 'zn', 'ZN')",monty,1,1
+cruxeval_i/15,1,16,"ARGS = ('z kgd jw lnt', 'z', 'zn')",monty,1,1
+cruxeval_i/15,2,16,"ARGS = ('zn kgd jw lnt', 'zn', 'Zn')",monty,1,1
+cruxeval_i/420,0,16,ARGS = 'abc',monty,1,1
+cruxeval_i/420,1,16,ARGS = 'abc',monty,1,1
+cruxeval_i/420,2,13,ARGS = 'a',monty,1,1
+cruxeval_i/669,0,16,ARGS = 'fubar-baz',monty,1,1
+cruxeval_i/669,1,16,ARGS = 'fubarbaz',monty,1,1
+cruxeval_i/669,2,16,ARGS = 'fubarbaz',monty,1,1

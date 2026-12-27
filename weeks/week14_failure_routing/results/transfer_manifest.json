@@ -1,0 +1,21 @@
+{
+  "seconds": 169.02309580001747,
+  "wasi": "e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763",
+  "quota": 414,
+  "answers_sha256": "167b8f9a08d17754bf40d91711d096925af24b16115b048ee6f3a1799f41a5cc",
+  "triggers": {
+    "program:public_failure": 158,
+    "program:truncated": 74,
+    "program:syntax": 1,
+    "repair:public_failure": 181
+  },
+  "controls": {
+    "weeks\\week11_thinking_budget\\per_run.csv": "46a95170642a30e795cfad35008dc3803202242a6e05ec4f14d973ae99b7b7cb",
+    "weeks\\week13_adaptive_routing\\results\\pilot_decisions.csv": "41de3ece2472f290e9e49417f7a603026de4c68938d999e3ebd55f7cc046f368",
+    "weeks\\week13_adaptive_routing\\results\\transfer_decisions.csv": "3f2d1a7807eeef56b5923cda5214c0e44ad664363426b5d985f5c82e3606d127",
+    "weeks\\week13_adaptive_routing\\results_local\\pilot_changes.csv": "7ff8fb1092ad139857bd9fea419b56d7917dfe6b4fc1dd4a1eb8554cbe3703ca",
+    "weeks\\week13_adaptive_routing\\results_local\\transfer_changes.csv": "1ea85f95c18cd5e8d3ee7120e66519ec8e78c9bc7fd5d0f9f4313856b282fe1c",
+    "weeks\\week13_adaptive_routing\\results_selective\\pilot_changes.csv": "9f236ccbcc3a635c08786b570c63fe1b243b9ed6f3210ead9a6a83612f18286e",
+    "weeks\\week13_adaptive_routing\\results_selective\\transfer_changes.csv": "e93e0ee496b8245c740dacc7479b1f77c2b70729133bc34e873e888c43587846"
+  }
+}

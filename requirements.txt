@@ -11,6 +11,9 @@ pydantic>=2.0
 openai>=1.30
 modal>=1.5.0
 
+# Optional: training Week 15 generalization profiles (not needed at inference).
+# lightgbm==4.6.0
+
 # Optional: semantic embeddings. The pipeline falls back to TF-IDF/hashing.
 # sentence-transformers>=3.0
 
